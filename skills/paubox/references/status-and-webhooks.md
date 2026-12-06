@@ -4,13 +4,15 @@
 
 `GET https://api.paubox.com/v1/email/message_receipt?sourceTrackingId=<id>`
 
+The status strings are literal API values; some say "Secure Portal", which is how the API refers to the Paubox Secure Message Center. Match on them exactly, but use the product name when talking to people.
+
 Each recipient appears in `data.message.message_deliveries[]` with `status.deliveryStatus` set to one of:
 
 | Status | Meaning | Action |
 | :-- | :-- | :-- |
 | `processing` | Not finished yet | Check again later |
 | `delivered` | Delivered over TLS | Done |
-| `TLS not offered` / `sending via Secure Portal` / `delivered via secure portal` | The recipient's server lacks TLS, so Paubox used its secure portal | Normal; not a failure |
+| `TLS not offered` / `sending via Secure Portal` / `delivered via secure portal` | The recipient's server lacks TLS, so Paubox delivered through the Paubox Secure Message Center | Normal; not a failure |
 | `soft bounced` / `soft bounced - mailbox full` | Temporary failure | Paubox handles retries; tell the person if it persists |
 | `hard bounced` | Permanent failure | Stop sending to this address and flag it |
 | `Internal error. Please check back later.` | Transient error on Paubox's side | Check again later |

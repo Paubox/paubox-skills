@@ -18,7 +18,7 @@ This is engineering guidance for building compliant email flows. It isn't legal 
 
 ## Start from what Paubox already handles
 
-Paubox encrypts every outgoing email, **including the subject line**, body, and attachments, and signs a BAA with every customer, free tier included. If the recipient's server can't accept encrypted mail, Paubox falls back to its Secure Portal automatically, so the message never goes out in plaintext.
+Paubox encrypts every outgoing email, **including the subject line**, body, and attachments, and signs a BAA with every customer, free tier included. If the recipient's server can't accept encrypted mail, Paubox delivers the message through the Paubox Secure Message Center instead. The recipient gets a notification and reads the message there, so it never goes out unencrypted.
 
 So when email goes through Paubox:
 
