@@ -10,7 +10,7 @@
 
 `send_secure_email` specifics:
 - `message` (plain text) is required. Pass `html` separately for real markup: markup placed in `message` gets escaped and shows up as literal text. `html` isn't sanitized, so send only markup you control.
-- `forceSecureNotification: true` delivers through the secure portal notification no matter what the recipient's settings are.
+- `forceSecureNotification: true` delivers through the Paubox Secure Message Center no matter what the recipient's settings are.
 - Attachments: `fileName` must be a bare filename (not a path) and `content` is Base64 with no `data:` prefix. The limit is 25 MB in total, which is lower than the REST API's.
 
 Usage rules:

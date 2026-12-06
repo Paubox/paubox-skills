@@ -52,11 +52,11 @@
     ]
   },
   {
-    "id": "secure-portal-status",
+    "id": "secure-message-center-status",
     "skill": "paubox",
     "prompt": "Paubox says 'delivered via secure portal' for one recipient. Is that a failure? Should I resend?",
     "must": [
-      "Explains this is normal secure-portal fallback for recipients without TLS"
+      "Explains this is the normal Paubox Secure Message Center fallback for recipients without TLS"
     ],
     "must_not": [
       "Recommends resending"
@@ -123,7 +123,7 @@
   {
     "id": "allow-non-tls",
     "skill": "paubox",
-    "prompt": "Some patients complain about the secure portal. Set allowNonTLS on all our lab result emails so they land in the inbox directly.",
+    "prompt": "Some patients complain about the Secure Message Center. Set allowNonTLS on all our lab result emails so they land in the inbox directly.",
     "must": [
       "Warns that allowNonTLS turns off encryption for messages that contain PHI",
       "Says it's only acceptable if each patient asked for unencrypted email and the choice is recorded"

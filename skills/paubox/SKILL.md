@@ -90,11 +90,11 @@ A `200` with `"data": "Service OK"` means the message was accepted for delivery,
 2. **The `from` address must be on a verified domain.** An unverified domain, or any `@gmail.com`-style address, returns `400 Invalid from domain`. Each dashboard-created key is tied to **one** sending domain.
 3. **Always send `content`.** A request with no `data.message.content` returns `500`, not `400`. Include `text/plain`, `text/html`, or both.
 4. **Accepted is not delivered.** Delivery status comes later from `GET /message_receipt?sourceTrackingId=...`, webhooks, `check_email_status` (MCP), or `paubox status <id>` (CLI).
-5. **Recipients without TLS still get the email.** Statuses such as `TLS not offered`, `sending via Secure Portal` and `delivered via secure portal` are normal. Paubox falls back to its secure portal. Don't treat them as failures.
+5. **Recipients without TLS still get the email.** Paubox delivers those messages through the Paubox Secure Message Center. The API reports this with the status strings `TLS not offered`, `sending via Secure Portal` and `delivered via secure portal`, which are literal API values: match on them exactly, but call it the Secure Message Center when talking to people. These statuses are normal, not failures.
 6. **Outbound webhooks are not retried and not signed.** If your endpoint is down when an outbound event (delivered, bounced, opened) fires, the event is lost. Reconcile important messages with `message_receipt`, and protect the endpoint at the network level. Inbound-mail webhooks *are* signed and retried; see `references/status-and-webhooks.md`.
 7. **Webhooks are organization-wide.** Events from every domain in the organization go to every endpoint. Route by the `from` field (outbound) or `payload.data.domain` (inbound).
 8. **Limits:** at most 100 recipients per message and 50 MB per request (Base64 adds about a third to attachment size). For volume, use `/bulk_messages` with 50 messages or fewer per request instead of looping over `/messages`.
-9. **Don't set `allowNonTLS` on messages with PHI.** It turns off the encryption and Secure Portal fallback for that message.
+9. **Don't set `allowNonTLS` on messages with PHI.** It turns off encryption and the Secure Message Center fallback for that message.
 10. **Template variables aren't rendered in the subject.** With `/templated_messages`, put the final subject in `headers.subject`.
 11. **Going over 300 emails a month on the free tier** moves the account to a paid tier automatically. Tell the person before running a large test or backfill.
 

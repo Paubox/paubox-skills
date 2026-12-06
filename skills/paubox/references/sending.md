@@ -40,11 +40,11 @@ All of these sit under `https://api.paubox.com/v1/email`. Full reference: https:
 }
 ```
 
-- `allowNonTLS: true` on a message turns off TLS enforcement and the Secure Portal fallback. Use it only for messages with no PHI.
+- `allowNonTLS: true` on a message turns off TLS enforcement and the Secure Message Center fallback. Use it only for messages with no PHI.
 - If `reply-to` is different from `from`, it must also be on a verified domain.
 - Every attachment needs `fileName`, `contentType` and `content`. Inline images also need `contentId` and an `image/*` content type.
 - Request size is limited to 50 MB, Base64 included, which leaves roughly 37 MB of raw attachments.
-- Keep the plain-text part. Some recipients and secure-portal views depend on it.
+- Keep the plain-text part. Some recipients and Secure Message Center views depend on it.
 
 ## Templates
 
