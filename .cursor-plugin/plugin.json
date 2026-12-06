@@ -10,6 +10,6 @@
   },
   "homepage": "https://www.paubox.com",
   "repository": "https://github.com/Paubox/paubox-skills",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": ["email", "hipaa", "healthcare", "phi", "paubox"]
 }

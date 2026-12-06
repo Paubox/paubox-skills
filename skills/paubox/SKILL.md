@@ -1,7 +1,7 @@
 ---
 name: paubox
 description: Use when working with Paubox, the HIPAA compliant email API for healthcare. Covers sending encrypted transactional email (single, bulk, templated), checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple "send an email with Paubox": it covers gotchas that cause production failures, such as the 24-hour new-account review, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried.
-license: MIT
+license: Apache-2.0
 metadata:
   author: paubox
   version: "0.2.0"
