@@ -4,7 +4,7 @@ description: Use when working with Paubox, the HIPAA compliant email API for hea
 license: MIT
 metadata:
   author: paubox
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -26,7 +26,7 @@ references:
 
 Paubox sends HIPAA compliant, encrypted email for healthcare organizations. Every plan, including the free tier (300 emails a month), comes with a BAA.
 
-For HIPAA content rules (what may go in a subject line, minimum necessary, DNS authentication), also load the `hipaa-email` skill.
+Paubox encrypts the whole message, subject line and attachments included, so PHI can go anywhere in the email. For what still matters (sending to the right recipient, BAAs, TLS opt-out, marketing authorization), also load the `hipaa-email` skill.
 
 ## Pick the interface
 
@@ -49,8 +49,8 @@ const service = pbMail.emailService();
 const message = pbMail.message({
   from: 'no-reply@notify.example.com',   // must be on a verified domain
   to: ['recipient@example.com'],
-  subject: 'You have a new message from Example Clinic',  // no PHI
-  text_content: 'Log in to the patient portal to read it.',
+  subject: 'Your lab results from Example Clinic are ready', // PHI is fine: Paubox encrypts the subject too
+  text_content: 'Your A1C result is 5.4%, within the normal range.',
 });
 
 const res = await service.sendMessage(message);
@@ -70,12 +70,12 @@ curl --request POST \
       "message": {
         "recipients": ["recipient@example.com"],
         "headers": {
-          "subject": "You have a new message from Example Clinic",
+          "subject": "Your lab results from Example Clinic are ready",
           "from": "no-reply@notify.example.com"
         },
         "content": {
-          "text/plain": "Log in to the patient portal to read it.",
-          "text/html": "<p>Log in to the patient portal to read it.</p>"
+          "text/plain": "Your A1C result is 5.4%, within the normal range.",
+          "text/html": "<p>Your A1C result is 5.4%, within the normal range.</p>"
         }
       }
     }
@@ -94,7 +94,9 @@ A `200` with `"data": "Service OK"` means the message was accepted for delivery,
 6. **Outbound webhooks are not retried and not signed.** If your endpoint is down when an outbound event (delivered, bounced, opened) fires, the event is lost. Reconcile important messages with `message_receipt`, and protect the endpoint at the network level. Inbound-mail webhooks *are* signed and retried; see `references/status-and-webhooks.md`.
 7. **Webhooks are organization-wide.** Events from every domain in the organization go to every endpoint. Route by the `from` field (outbound) or `payload.data.domain` (inbound).
 8. **Limits:** at most 100 recipients per message and 50 MB per request (Base64 adds about a third to attachment size). For volume, use `/bulk_messages` with 50 messages or fewer per request instead of looping over `/messages`.
-9. **Going over 300 emails a month on the free tier** moves the account to a paid tier automatically. Tell the person before running a large test or backfill.
+9. **Don't set `allowNonTLS` on messages with PHI.** It turns off the encryption and Secure Portal fallback for that message.
+10. **Template variables aren't rendered in the subject.** With `/templated_messages`, put the final subject in `headers.subject`.
+11. **Going over 300 emails a month on the free tier** moves the account to a paid tier automatically. Tell the person before running a large test or backfill.
 
 ## Retries (summary)
 

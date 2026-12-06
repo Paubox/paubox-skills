@@ -22,7 +22,7 @@ The plugin installs the skills and registers the Paubox MCP server in one step.
 | Skill | What it covers | Source |
 | :-- | :-- | :-- |
 | [`paubox`](./skills/paubox) | Paubox Email API, SDKs, MCP server and CLI: sending, status, webhooks, receiving, errors and retries | Authored here |
-| [`hipaa-email`](./skills/hipaa-email) | Healthcare email best practices: PHI in subjects and previews, minimum necessary, BAAs (including with AI providers), marketing consent, SPF/DKIM/DMARC, untrusted inbound mail | Authored here |
+| [`hipaa-email`](./skills/hipaa-email) | Healthcare email best practices: what Paubox encryption already covers (PHI in subjects, bodies and attachments), and what still matters: sending to the right recipient, BAAs including with AI providers, TLS opt-out, marketing authorization, SPF/DMARC, untrusted inbound mail | Authored here |
 
 Planned: `paubox-setup` (synced from https://www.paubox.com/setup.md), `migrate-to-paubox`, `paubox-agent-inbox`, `paubox-forms`, and `paubox-cli` (to be synced from the CLI repo).
 

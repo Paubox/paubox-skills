@@ -1,35 +1,37 @@
-# PHI in email: what counts and how to rewrite it
+# PHI in email
 
-PHI is health information that can identify a person. In email, identity comes almost for free: the recipient address, the name in the greeting, and often the sender's name (for example, "Example Oncology") all identify the person. The question to ask is whether **health information** is attached to that identity.
+## What counts as PHI
 
-## Things that turn an email into PHI
+PHI is health information that can identify a person. An email to a patient's address about their care is PHI: the subject line, body, sender name, and attachments all count. For example:
 
 - A condition, diagnosis, procedure, test name, or result
-- A medication or prescription
-- The type of provider or service when it reveals a condition (oncology, behavioral health, fertility, addiction treatment, HIV clinic)
-- Appointment details that reveal any of the above
+- A medication or prescription, including shipping notices that name it
+- The type of provider or service when it reveals a condition (oncology, behavioral health, fertility)
+- Appointment details
 - Identifiers that come with clinical context: MRN, date of birth, insurance member ID, claim numbers
-- Billing details that reveal services received
 
-## Rewrites
+## Through Paubox: send it
 
-| Instead of | Write |
+Paubox encrypts the whole message, subject line included, and signs a BAA, so all of these are fine:
+
+| Fine through Paubox | Notes |
 | :-- | :-- |
-| Subject: `Your MRI results` | Subject: `You have a new message from Example Health` |
-| Subject: `Reminder: Dr. Lee, Behavioral Health, Tue 3pm` | Subject: `Appointment reminder`; body: `You have an appointment on Tuesday at 3pm. Details are in the portal.` |
-| From name: `Example Fertility Center` | From name: `Example Health` (an umbrella brand), if the organization allows it |
-| Attachment `jane_doe_A1C_results.pdf` | `lab-results.pdf`, or better, a portal link |
-| `Your prescription for sertraline is ready` | `Your prescription is ready for pickup` |
-| Body containing the full results | `Your results are ready. Log in to view them: <portal link>` |
+| Subject: `Your MRI results are ready` | A specific subject gets opened |
+| Subject: `Your semaglutide has shipped` | Sending patients their own information is permitted |
+| Subject: `Reminder: Dr. Lee, Behavioral Health, Tue 3pm` | |
+| Attachment: `jane-doe-a1c-results-2026-12-01.pdf` | File names are encrypted with the rest of the message |
+| The full results in the body | Minimum necessary doesn't apply when the patient is the recipient |
 
-## When the content itself must be in the email
+**Optional preferences, not requirements:** some organizations still choose generic subjects or an umbrella brand name ("Example Health" instead of "Example Fertility Center") because of shared family inboxes or lock-screen previews. Follow their preference if they've stated one. Don't introduce it as a compliance rule.
 
-Sometimes the message exists to deliver the information, such as a referral packet to another provider or a visit summary the patient asked for. In that case:
+## Things to flag
 
-- Send it through an encrypted channel under a BAA (for example, Paubox)
-- Keep the subject and file names generic
-- Double-check the recipient address; sending to the wrong person is the most common breach
-- Don't CC people who don't need it; use BCC for groups so recipients can't see each other
+- **Wrong recipient risk:** a recipient typed in by hand, autocomplete, a CC list of patients, or a group send without BCC
+- **TLS opt-out** (`allowNonTLS` / `allow_non_tls`) on a message that contains PHI
+- **A provider other than Paubox,** or a "secure email" product that doesn't encrypt subject lines
+- **PHI to a third party that isn't treating the patient,** such as a payer, a vendor, or an employer. Minimum necessary applies there, and so may authorization requirements. Flag it for compliance.
+- **PHI used to target marketing,** which may need authorization
+- **PHI leaking outside email:** logs, error trackers, analytics, test data, support tickets, AI context without a BAA
 
 ## If PHI went somewhere it shouldn't
 

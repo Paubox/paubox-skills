@@ -40,12 +40,15 @@ All of these sit under `https://api.paubox.com/v1/email`. Full reference: https:
 }
 ```
 
+- `allowNonTLS: true` on a message turns off TLS enforcement and the Secure Portal fallback. Use it only for messages with no PHI.
 - If `reply-to` is different from `from`, it must also be on a verified domain.
 - Every attachment needs `fileName`, `contentType` and `content`. Inline images also need `contentId` and an `image/*` content type.
 - Request size is limited to 50 MB, Base64 included, which leaves roughly 37 MB of raw attachments.
 - Keep the plain-text part. Some recipients and secure-portal views depend on it.
 
 ## Templates
+
+- Template variables aren't rendered in the subject line. Put the final subject in `headers.subject` on each send.
 
 - `404` means `template_name` doesn't exist.
 - `422` means the template couldn't be rendered with the `template_values` you sent, usually because of a missing or misnamed variable.

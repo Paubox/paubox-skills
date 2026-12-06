@@ -32,7 +32,7 @@ v=spf1 include:_spf.google.com include:spf.provider.example ~all
 
 ## DKIM
 
-If the provider supplies DKIM records (CNAME or TXT at `<selector>._domainkey.<domain>`), publish them exactly as given. DKIM is what keeps a message authenticated when it's forwarded.
+Paubox Email API domains need no DKIM record of their own. With other providers, publish any DKIM records they supply (CNAME or TXT at `<selector>._domainkey.<domain>`) exactly as given.
 
 ## DMARC: start in monitoring mode
 
