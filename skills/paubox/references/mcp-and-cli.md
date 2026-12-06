@@ -4,7 +4,7 @@
 
 - Hosted, streamable HTTP: `https://mcp.paubox.com/mcp`. This plugin registers it for you.
 - Stdio alternative: `npx -y @paubox/mcp@latest` with `PAUBOX_API_KEY` in the environment. Needs Node.js 22 or later.
-- Auth over HTTP: the client shows a "Configure Paubox" form and the **person** enters their key, or the client sets the `x-paubox-api-key` header. Don't use the per-tool `apiKey` parameter.
+- Auth over HTTP: the client shows a "Configure Paubox" form and the **person** enters their key, or the client sets the `x-paubox-api-key` header. No tool takes the key as a parameter, so it never passes through your context.
 - 50 tools in these areas: Email (`send_secure_email`, `check_email_status`, `validate_credentials`), Scheduling (`schedule_email`, `get_scheduled_email`, `reschedule_email`, `cancel_scheduled_email`), Receiving (domains, mailboxes, `list_received_emails`, `get_received_email`, attachments), Forms (`get_form`, `submit_form`; managing forms needs a `forms`-scoped key), Email Marketing (subscribers, lists, campaign analytics), and Webhooks (`create_webhook_endpoint` and the rest).
 - Full parameter reference: https://docs.paubox.com/mcp-server/tools.md
 
