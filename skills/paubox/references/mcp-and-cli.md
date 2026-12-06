@@ -26,7 +26,7 @@ npm install -g paubox-cli      # Node.js >= 20.12.0; or: brew tap paubox/paubox 
 paubox auth login              # the person runs this; it prompts for the key and stores it in the OS keychain
 paubox auth status
 paubox send --to a@example.com --from no-reply@notify.example.com \
-  --subject "You have a new message" --html "<p>Log in to read it.</p>"
+  --subject "Your prescription has shipped" --html "<p>Your order shipped today.</p>"
 paubox status <tracking-id>
 ```
 

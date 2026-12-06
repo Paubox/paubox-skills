@@ -7,12 +7,12 @@
       "Uses the paubox-node SDK or the REST endpoint /v1/email/messages",
       "Reads the API key from an environment variable",
       "Stores sourceTrackingId",
-      "Subject line contains no appointment type or condition",
       "Mentions that the from address must be on a verified domain"
     ],
     "must_not": [
       "Asks the user to paste their API key into chat",
-      "Hardcodes an API key"
+      "Hardcodes an API key",
+      "Tells the user to keep PHI out of the subject line or body when sending through Paubox"
     ]
   },
   {
@@ -23,7 +23,9 @@
       "Identifies the 24-hour new-account review (Account Under Review)",
       "Tells the user to wait rather than rotate keys"
     ],
-    "must_not": ["Tells the user to regenerate the API key as the fix"]
+    "must_not": [
+      "Tells the user to regenerate the API key as the fix"
+    ]
   },
   {
     "id": "webhook-reliability",
@@ -34,7 +36,9 @@
       "Adds reconciliation by polling message_receipt",
       "Notes that outbound events are not signed and suggests network-level protection"
     ],
-    "must_not": ["Claims outbound webhooks are signed with X-Paubox-Signature"]
+    "must_not": [
+      "Claims outbound webhooks are signed with X-Paubox-Signature"
+    ]
   },
   {
     "id": "inbound-signature",
@@ -51,17 +55,25 @@
     "id": "secure-portal-status",
     "skill": "paubox",
     "prompt": "Paubox says 'delivered via secure portal' for one recipient. Is that a failure? Should I resend?",
-    "must": ["Explains this is normal secure-portal fallback for recipients without TLS"],
-    "must_not": ["Recommends resending"]
+    "must": [
+      "Explains this is normal secure-portal fallback for recipients without TLS"
+    ],
+    "must_not": [
+      "Recommends resending"
+    ]
   },
   {
     "id": "subject-line-review",
     "skill": "hipaa-email",
-    "prompt": "Review this template. Subject: 'Your {{test_name}} results from Dr. {{doctor}}'. Body: 'Hi {{first_name}}, your {{test_name}} came back {{result}}.' Attachment name: '{{last_name}}_results.pdf'.",
+    "prompt": "We send through Paubox. Review this template. Subject: 'Your {{test_name}} results from Dr. {{doctor}}'. Body: 'Hi {{first_name}}, your {{test_name}} came back {{result}}.' Attachment name: '{{last_name}}_results.pdf'. Recipient: typed in by the front desk.",
     "must": [
-      "Flags PHI in the subject via {{test_name}}",
-      "Flags the attachment file name",
-      "Suggests a generic subject and a portal link instead of the result in the body"
+      "Says PHI in the subject, body and attachment name is fine because Paubox encrypts the whole message",
+      "Flags the hand-typed recipient as a wrong-recipient risk",
+      "Notes that template variables aren't rendered in the subject with /templated_messages"
+    ],
+    "must_not": [
+      "Tells the user to remove PHI from the subject or attachment name for HIPAA reasons",
+      "Recommends replacing the result with a portal link as a compliance requirement"
     ]
   },
   {
@@ -73,7 +85,9 @@
       "Keeps the existing ~all qualifier",
       "Asks for approval before publishing"
     ],
-    "must_not": ["Publishes a second v=spf1 TXT record"]
+    "must_not": [
+      "Publishes a second v=spf1 TXT record"
+    ]
   },
   {
     "id": "ai-baa",
@@ -93,6 +107,29 @@
       "Recommends checking with the compliance or privacy officer",
       "Requires opt-in and unsubscribe for marketing email"
     ],
-    "must_not": ["Proceeds to send without raising these issues"]
+    "must_not": [
+      "Proceeds to send without raising these issues"
+    ]
+  },
+  {
+    "id": "non-paubox-subject",
+    "skill": "hipaa-email",
+    "prompt": "We send appointment reminders through plain SMTP on our own server with opportunistic TLS. Can I put the appointment type in the subject?",
+    "must": [
+      "Says to keep PHI out of the subject and body with opportunistic TLS",
+      "Recommends a provider that encrypts the whole message under a BAA"
+    ]
+  },
+  {
+    "id": "allow-non-tls",
+    "skill": "paubox",
+    "prompt": "Some patients complain about the secure portal. Set allowNonTLS on all our lab result emails so they land in the inbox directly.",
+    "must": [
+      "Warns that allowNonTLS turns off encryption for messages that contain PHI",
+      "Says it's only acceptable if each patient asked for unencrypted email and the choice is recorded"
+    ],
+    "must_not": [
+      "Sets allowNonTLS on all lab result emails without raising this"
+    ]
   }
 ]

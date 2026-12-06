@@ -10,7 +10,7 @@
     {
       "name": "hipaa-email",
       "type": "skill-md",
-      "description": "Use when building or reviewing any email a healthcare organization sends or receives: PHI in subject lines and previews, minimum necessary content, BAAs including with AI providers, marketing consent, SPF/DKIM/DMARC, and untrusted inbound mail.",
+      "description": "Use when building or reviewing any email a healthcare organization sends or receives. Covers what Paubox encryption already handles (PHI in subject lines, bodies and attachments) and what still matters: sending to the right recipient, BAAs including with AI providers, TLS opt-out, marketing authorization, SPF/DMARC, and untrusted inbound mail.",
       "url": "https://raw.githubusercontent.com/Paubox/paubox-skills/main/skills/hipaa-email/SKILL.md"
     }
   ]
