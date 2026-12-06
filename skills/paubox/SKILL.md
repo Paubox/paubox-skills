@@ -4,7 +4,7 @@ description: Use when working with Paubox, the HIPAA compliant email API for hea
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt

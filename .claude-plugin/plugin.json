@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "paubox",
   "description": "HIPAA compliant email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
-  "version": "0.2.0",
-  "logo": "assets/app-icon.svg",
+  "version": "0.2.1",
+  "icon": ".claude-plugin/icon.png",
   "mcpServers": {
     "paubox": {
       "type": "http",
@@ -16,7 +16,16 @@
     "url": "https://www.paubox.com"
   },
   "homepage": "https://www.paubox.com",
+  "privacyPolicyUrl": "https://www.paubox.com/privacy-policy",
   "repository": "https://github.com/Paubox/paubox-skills",
   "license": "Apache-2.0",
-  "keywords": ["email", "hipaa", "healthcare", "phi", "encryption", "baa", "paubox"]
+  "keywords": [
+    "email",
+    "hipaa",
+    "healthcare",
+    "phi",
+    "encryption",
+    "baa",
+    "paubox"
+  ]
 }
