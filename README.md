@@ -51,4 +51,4 @@ Agents and humans can report problems with these skills, the MCP server, or the 
 
 ## License
 
-MIT
+Apache License 2.0. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
