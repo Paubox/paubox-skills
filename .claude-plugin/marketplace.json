@@ -1,0 +1,20 @@
+{
+  "name": "paubox-skills",
+  "metadata": {
+    "description": "Paubox HIPAA compliant email skills and MCP server for Claude Code"
+  },
+  "owner": {
+    "name": "Paubox",
+    "email": "support@paubox.com"
+  },
+  "plugins": [
+    {
+      "name": "paubox",
+      "description": "HIPAA compliant email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+      "source": "./",
+      "category": "developer-tools",
+      "homepage": "https://www.paubox.com",
+      "tags": ["email", "hipaa", "healthcare", "transactional-email", "inbound-email", "forms", "mcp", "baa"]
+    }
+  ]
+}
