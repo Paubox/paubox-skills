@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "paubox",
+  "version": "0.1.0",
+  "description": "HIPAA compliant email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+  "author": {
+    "name": "Paubox",
+    "email": "support@paubox.com",
+    "url": "https://www.paubox.com"
+  },
+  "homepage": "https://www.paubox.com",
+  "repository": "https://github.com/Paubox/paubox-skills",
+  "license": "MIT",
+  "keywords": ["email", "hipaa", "healthcare", "phi", "encryption", "baa", "paubox", "inbound-email", "forms"]
+}

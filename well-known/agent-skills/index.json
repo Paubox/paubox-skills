@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "paubox",
+      "type": "skill-md",
+      "description": "Use when working with Paubox, the HIPAA compliant email API: sending encrypted email, delivery status, webhooks, receiving inbound email, Paubox Forms, the MCP server, the CLI and the SDKs. Covers production gotchas such as the 24-hour new-account review, unverified from domains and unretried outbound webhooks.",
+      "url": "https://raw.githubusercontent.com/Paubox/paubox-skills/main/skills/paubox/SKILL.md"
+    },
+    {
+      "name": "hipaa-email",
+      "type": "skill-md",
+      "description": "Use when building or reviewing any email a healthcare organization sends or receives: PHI in subject lines and previews, minimum necessary content, BAAs including with AI providers, marketing consent, SPF/DKIM/DMARC, and untrusted inbound mail.",
+      "url": "https://raw.githubusercontent.com/Paubox/paubox-skills/main/skills/hipaa-email/SKILL.md"
+    }
+  ]
+}

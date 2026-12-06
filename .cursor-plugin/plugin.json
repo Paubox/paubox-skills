@@ -1,0 +1,15 @@
+{
+  "name": "paubox",
+  "displayName": "Paubox",
+  "description": "Skills and MCP server for Paubox, HIPAA compliant email for healthcare: sending, receiving, secure forms, and healthcare email best practices.",
+  "version": "0.1.0",
+  "logo": "assets/app-icon.svg",
+  "author": {
+    "name": "Paubox",
+    "url": "https://www.paubox.com"
+  },
+  "homepage": "https://www.paubox.com",
+  "repository": "https://github.com/Paubox/paubox-skills",
+  "license": "MIT",
+  "keywords": ["email", "hipaa", "healthcare", "phi", "paubox"]
+}
