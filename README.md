@@ -45,9 +45,13 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 
 Paubox's BAA covers email delivery. If you put PHI into an AI assistant's context, you need a BAA with that AI provider too.
 
+## Privacy
+
+The plugin itself collects nothing. It loads two skills and registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp`; your Paubox API key is entered in the connector's sign-in form and sent only to that server. Paubox's privacy policy: https://www.paubox.com/privacy-policy
+
 ## Feedback
 
-Agents and humans can report problems with these skills, the MCP server, or the CLI to agent-feedback@paubox.com.
+Report problems with these skills by opening an issue in this repository, or email support@paubox.com. Never include PHI, recipient addresses or message content.
 
 ## License
 

@@ -32,4 +32,21 @@ paubox status <tracking-id>
 
 - `paubox auth set-forms-key` stores a separate `forms`-scoped key.
 - On Linux without `libsecret`, credentials go to `~/.config/paubox/config.json` (mode 0600). Keep that file out of backups and source control.
+
+Other commands:
+
+| Command | What it does |
+| :-- | :-- |
+| `paubox schedule send` / `status` / `reschedule` / `cancel` | Schedule email for later delivery and manage it before it goes out |
+| `paubox receiving domains` / `mailboxes` / `emails` | Manage receiving domains and mailboxes, and read inbound email |
+| `paubox forms get` / `submit` | Public form fetch and submit; no key needed |
+| `paubox forms list` / `submissions` / `export-csv` / `export-pdf` / `create` / `update` / `archive` / `copy` | Form management; needs the `forms`-scoped key |
+| `paubox webhooks list` / `create` / `get` / `update` / `delete` | Webhook subscriptions. `create` prints the signing secret once; save it then |
+| `paubox doctor` | Checks Node.js, where credentials are stored, base-URL overrides, and whether each API is reachable. Run it first when something fails in a way that isn't an API error |
+
+For scripts and agents:
+- Add `--json` to any command for machine-readable output. Results go to stdout and errors to stderr, even with `--json`, so stdout always parses.
+- Exit codes are stable: `0` success, `2` auth, `3` validation (fix the command; nothing was sent), `4` API error, `5` network, `6` config.
+- Every failure that reached Paubox prints a `Request ID: pbcli-…`. Report it to the person; support can find the request with it.
+- A timed-out send may already have been accepted. Check with `paubox status` before retrying, so the recipient doesn't get it twice.
 - Command reference: https://docs.paubox.com/cli/commands.md
