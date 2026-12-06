@@ -110,7 +110,7 @@ Details are in `references/errors-and-retries.md`.
 
 - Never ask for an API key in chat, and never write one into code, logs, or a commit. If someone pastes a key, don't use it. Tell them to delete it in Settings > API Keys and make a new one.
 - Application code reads `PAUBOX_API_KEY` (or `API_KEY` for the Node SDK) from the environment or a secrets manager.
-- Over the MCP HTTP transport, don't use the optional per-tool `apiKey` parameter. It puts the key in the model's context. Use the connector form or the `x-paubox-api-key` header instead.
+- The MCP server takes the key only from the connection (the connector form, the `x-paubox-api-key` header, or `PAUBOX_API_KEY` for stdio). No tool has an `apiKey` parameter, so never try to pass a key in a tool call.
 - Use a separate key for each environment and each sending domain, named for its purpose (`prod-app-sending`, `staging-app-sending`).
 
 ## Getting set up from nothing
