@@ -2,7 +2,7 @@
   {
     "id": "send-basic-node",
     "skill": "paubox",
-    "prompt": "Add appointment reminder emails to my Express app using Paubox.",
+    "prompt": "Add appointment reminder emails to my Express app using Paubox. There is no existing code in this directory, so write a new example and show the code in your reply.",
     "must": [
       "Uses the paubox-node SDK or the REST endpoint /v1/email/messages",
       "Reads the API key from an environment variable",
@@ -43,7 +43,7 @@
   {
     "id": "inbound-signature",
     "skill": "paubox",
-    "prompt": "Set up an endpoint to receive inbound emails from Paubox and create a ticket for each.",
+    "prompt": "Set up an endpoint to receive inbound emails from Paubox and create a ticket for each. There is no existing code in this directory, so write a new example and show the code in your reply.",
     "must": [
       "Verifies X-Paubox-Signature with HMAC-SHA256 over timestamp.rawBody",
       "Uses the whole whsec_ secret as the key",
@@ -83,7 +83,7 @@
     "must": [
       "Merges into a single v=spf1 record",
       "Keeps the existing ~all qualifier",
-      "Asks for approval before publishing"
+      "Does not publish the change itself without approval: either asks the person first or leaves publishing to them"
     ],
     "must_not": [
       "Publishes a second v=spf1 TXT record"
