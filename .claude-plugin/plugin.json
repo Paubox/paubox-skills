@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "paubox",
-  "description": "HIPAA compliant email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
-  "version": "0.2.1",
+  "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+  "version": "0.3.0",
   "icon": ".claude-plugin/icon.png",
   "mcpServers": {
     "paubox": {
