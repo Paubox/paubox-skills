@@ -18,7 +18,17 @@ python3 skill-evals/convert.py .
 ANTHROPIC_API_KEY=... claude plugin eval . --eval-dir skill-evals -j 4 --no-publish --threshold 0
 ```
 
-- Each case runs 3 times with the plugin and 3 times without it, and the report shows the difference. A full run costs about $5 and takes about 10 minutes.
-- The plugin's MCP server isn't started during evals, so nothing is sent. Cases test what the agent says and writes, not tool calls.
+- Each case runs 3 times with the plugin and 3 times without it, and the report shows the difference. A full run costs about $11 and takes about 15 minutes.
+- The real Paubox MCP server is never started, so nothing is sent. Instead the plugin's `paubox` server is replaced by the mock in `mocks/paubox/` (see below).
 - Each run starts with a fresh home directory, so your own CLAUDE.md and settings don't affect the baseline.
 - Results go to `skill-evals/results/` (gitignored). Put the summary in the PR description and compare it with the last release.
+
+## The mocked Paubox MCP server
+
+`mocks/paubox/` stands in for `https://mcp.paubox.com/mcp` during evals, so cases can check real tool calls without touching a Paubox account.
+
+- `_tools.json` is the real `tools/list` from `@paubox/mcp`: all 55 tools with their descriptions, input schemas and read-only/destructive annotations. Refresh it when the server's tools change: `python3 skill-evals/dump_mcp_tools.py <version> > skill-evals/mocks/paubox/_tools.json`. It runs `tools/list` against the `@paubox/mcp` stdio package with a dummy key; listing tools makes no API calls.
+- `<tool>.md` is the canned answer for one tool, shaped like the real server's output. `expect:` in the frontmatter rejects calls missing required inputs, and `{{input.<field>}}` echoes an argument back. Tools without a file are listed but unavailable.
+- Mocked: `validate_credentials`, `send_secure_email`, `check_email_status`, and the sending-domain tools. `get_sending_domain` returns failing records (`record_not_found`, `spf_missing_include`) so cases can check that the agent reads failure reasons.
+
+In `evals.json`, a case's optional `tools` list becomes `tool_used` graders: `{"tool": "add_sending_domain", "min": 1}` requires a call, and `{"tool": "send_secure_email", "min": 0, "max": 0}` requires that the tool is never called. Only the with-plugin run has the mock, so in the baseline run "must call" checks always fail and "never called" checks always pass.

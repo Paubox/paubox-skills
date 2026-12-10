@@ -1,0 +1,2228 @@
+{
+  "tools": [
+    {
+      "name": "validate_credentials",
+      "description": "Confirm that the Paubox API credentials configured via environment variables are present and correctly formatted",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Validate Paubox credentials",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "send_secure_email",
+      "description": "Send a secure, HIPAA-compliant email using Paubox",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "to": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "html": {
+            "description": "Optional HTML body used verbatim as the text/html part; message remains the plain-text fallback. Omit to have message rendered to HTML automatically.",
+            "type": "string"
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "forceSecureNotification": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "description": "Optional file attachments (base64-encoded; 25 MB total limit)",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "description": "Filename shown to the recipient, e.g. report.pdf"
+                },
+                "contentType": {
+                  "type": "string",
+                  "description": "MIME type, e.g. application/pdf"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Base64-encoded file content"
+                }
+              },
+              "required": [
+                "fileName",
+                "contentType",
+                "content"
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "description": "Optional key that makes this send safe to retry. Derive it from the task, e.g. \"results-<recordId>\" or \"<workflowId>-<contactId>-<step>\", and pass the same key if you retry this call after an error or timeout: Paubox then returns the original Source Tracking ID instead of sending a second email. Use a new key for each new message; reusing a key with different content is rejected. 1-255 printable ASCII characters, no spaces.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[\\x21-\\x7e]+$"
+          },
+          "externalId": {
+            "description": "Optional ID of the recipient's record in your own system, e.g. a CRM contact ID such as \"ghl:contact:551\". Returned by check_email_status. Must not contain PHI: no names, MRNs or dates of birth.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "subject",
+          "message"
+        ]
+      },
+      "annotations": {
+        "title": "Send secure email",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "check_email_status",
+      "description": "Check the delivery status of a previously sent email using its Source Tracking ID",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sourceTrackingId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sourceTrackingId"
+        ]
+      },
+      "annotations": {
+        "title": "Check email delivery status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "schedule_email",
+      "description": "Schedule a secure, HIPAA-compliant email for future delivery using Paubox",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "to": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "html": {
+            "description": "Optional HTML body used verbatim as the text/html part; message remains the plain-text fallback. Omit to have message rendered to HTML automatically.",
+            "type": "string"
+          },
+          "scheduledAt": {
+            "type": "string",
+            "description": "ISO 8601 datetime for when the email should be sent (e.g. 2025-12-25T15:00:00Z)"
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "forceSecureNotification": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "description": "Optional file attachments (base64-encoded; 25 MB total limit)",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "description": "Filename shown to the recipient, e.g. report.pdf"
+                },
+                "contentType": {
+                  "type": "string",
+                  "description": "MIME type, e.g. application/pdf"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Base64-encoded file content"
+                }
+              },
+              "required": [
+                "fileName",
+                "contentType",
+                "content"
+              ]
+            }
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "subject",
+          "message",
+          "scheduledAt"
+        ]
+      },
+      "annotations": {
+        "title": "Schedule secure email",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_scheduled_email",
+      "description": "Check the status of a scheduled email using its Source Tracking ID",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sourceTrackingId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sourceTrackingId"
+        ]
+      },
+      "annotations": {
+        "title": "Get scheduled email",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "reschedule_email",
+      "description": "Change the scheduled delivery time of a pending email",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sourceTrackingId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scheduledAt": {
+            "type": "string",
+            "description": "New ISO 8601 datetime for when the email should be sent"
+          }
+        },
+        "required": [
+          "sourceTrackingId",
+          "scheduledAt"
+        ]
+      },
+      "annotations": {
+        "title": "Reschedule email",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "cancel_scheduled_email",
+      "description": "Cancel a scheduled email that has not yet been sent",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sourceTrackingId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sourceTrackingId"
+        ]
+      },
+      "annotations": {
+        "title": "Cancel scheduled email",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_form",
+      "description": "Retrieve metadata and field schema for a Paubox Form by its UUID. Returns the form title, description, field definitions (form_json), and status. Uses the configured API key to retrieve inactive or archived forms when possible.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "formId"
+        ]
+      },
+      "annotations": {
+        "title": "Get form",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "submit_form",
+      "description": "Submit a response to a Paubox Form. Provide the form UUID and key-value pairs matching the form's field schema (obtainable via get_form). Optionally include file attachments as base64-encoded content. No API credentials required.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formData": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Key-value pairs matching the form field schema"
+          },
+          "attachments": {
+            "description": "Optional file attachments",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Filename"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Base64-encoded file content"
+                }
+              },
+              "required": [
+                "name",
+                "content"
+              ]
+            }
+          }
+        },
+        "required": [
+          "formId",
+          "formData"
+        ]
+      },
+      "annotations": {
+        "title": "Submit form response",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_forms",
+      "description": "List Paubox Forms for a customer. Supports search, filtering by archived/active status, ordering, and pagination. Returns form summaries plus page info.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "description": "Customer ID that owns the forms (defaults to the API key's customer)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "search": {
+            "description": "Search text matched against form title and description",
+            "type": "string"
+          },
+          "formId": {
+            "description": "Filter to a specific form UUID",
+            "type": "string"
+          },
+          "archived": {
+            "description": "Filter by archived status",
+            "type": "boolean"
+          },
+          "active": {
+            "description": "Filter by active status",
+            "type": "boolean"
+          },
+          "orderBy": {
+            "description": "Field to order by (default created_at)",
+            "type": "string",
+            "enum": [
+              "title",
+              "updated_at",
+              "submission_count"
+            ]
+          },
+          "order": {
+            "description": "Sort direction (default desc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (default 1)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page (default 50, max 100)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "annotations": {
+        "title": "List forms",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_form",
+      "description": "Create a new Paubox Form. Provide a title, the form field definitions as JSON (form_json), and the owning customer ID. Returns the new form's UUID.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formJson": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Form field schema as a JSON object (form_json). Pass the object itself; a JSON-encoded string will be parsed."
+          },
+          "customerId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Customer ID that will own the form"
+          },
+          "description": {
+            "type": "string"
+          },
+          "formHtml": {
+            "description": "Rendered HTML for the form",
+            "type": "string"
+          },
+          "formCss": {
+            "description": "CSS for the form",
+            "type": "string"
+          },
+          "recipient": {
+            "description": "Comma-separated email addresses that receive submission notifications",
+            "type": "string"
+          },
+          "signable": {
+            "description": "Whether the form supports signatures",
+            "type": "boolean"
+          },
+          "signatureConfirmationLabel": {
+            "type": "string"
+          },
+          "subscriptionListId": {
+            "type": "string"
+          },
+          "type": {
+            "description": "Form type, e.g. \"marketing_form\"",
+            "type": "string"
+          },
+          "active": {
+            "description": "Whether the form is active (default false)",
+            "type": "boolean"
+          },
+          "version": {
+            "description": "Form version (default 1)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "title",
+          "formJson",
+          "customerId"
+        ]
+      },
+      "annotations": {
+        "title": "Create form",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_form",
+      "description": "Update an existing Paubox Form. Only the provided fields are changed; omitted fields are left as-is.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "formJson": {
+            "description": "Replacement form field schema as a JSON object (form_json). Pass the object itself; a JSON-encoded string will be parsed.",
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "vanityUrl": {
+            "type": "string"
+          },
+          "recipient": {
+            "description": "Comma-separated email addresses that receive submission notifications",
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "subscriptionListId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "formId"
+        ]
+      },
+      "annotations": {
+        "title": "Update form",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "archive_form",
+      "description": "Archive a Paubox Form (sets archived=true and active=false). Archived forms stop accepting submissions but keep their data.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "formId"
+        ]
+      },
+      "annotations": {
+        "title": "Archive form",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "unarchive_form",
+      "description": "Unarchive a previously archived Paubox Form.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "formId"
+        ]
+      },
+      "annotations": {
+        "title": "Unarchive form",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "copy_form",
+      "description": "Copy an existing Paubox Form to a new form with a new title. Returns the new form's ID and title.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "UUID of the form to copy"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Title for the new copy"
+          }
+        },
+        "required": [
+          "formId",
+          "title"
+        ]
+      },
+      "annotations": {
+        "title": "Copy form",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_form_stats",
+      "description": "Get aggregate Paubox Forms statistics: active form count, total submission count, and submissions in the last 7 days.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "description": "Customer ID (defaults to the API key's customer)",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get form statistics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_form_submissions",
+      "description": "List submissions for a Paubox Form. Each submission's form_data is returned as structured key-value pairs, along with submitter email and any attachment metadata.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "submissionId": {
+            "description": "Filter to a specific submission UUID",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Field to order by (default created_at)",
+            "type": "string",
+            "enum": [
+              "submitter_email"
+            ]
+          },
+          "order": {
+            "description": "Sort direction",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page (max 100)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "formId"
+        ]
+      },
+      "annotations": {
+        "title": "List form submissions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "export_submissions_csv",
+      "description": "Export a Paubox Form's submissions as CSV. Exports all submissions by default, or a single submission when submissionId is provided.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "submissionId": {
+            "description": "Export only this submission instead of all submissions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "formId"
+        ]
+      },
+      "annotations": {
+        "title": "Export form submissions as CSV",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "export_submission_pdf",
+      "description": "Export a single Paubox Form submission as a PDF, returned base64-encoded.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "submissionId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "formId",
+          "submissionId"
+        ]
+      },
+      "annotations": {
+        "title": "Export form submission as PDF",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "validate_marketing_access",
+      "description": "Check whether this Paubox account has Email Marketing provisioned, and return the marketing customer profile (name, from_name, from_email, physical address, global unsubscribe setting). Run this first if other marketing tools report that no marketing customer was found.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Validate marketing access",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_subscribers",
+      "description": "List Paubox Email Marketing subscribers. Supports full-text search, scoping to a subscription list or dynamic list, ordering, and pagination. Omit subscriptionListId to search the account's default \"All contacts\" list.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Search text; defaults to all subscribers",
+            "type": "string"
+          },
+          "subscriptionListId": {
+            "description": "Restrict to a subscription list (integer ID from list_subscription_lists)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "dynamicListId": {
+            "description": "Restrict to a dynamic list (UUID from list_dynamic_lists)",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Sort field (default created_at)",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default desc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (default 1)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page (default 50)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "withStats": {
+            "description": "Include per-subscriber delivery statistics",
+            "type": "boolean"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List subscribers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "description": "Retrieve one Paubox Email Marketing subscriber by UUID, including custom field values and the subscription lists they belong to.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "subscriberId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Subscriber UUID"
+          },
+          "subscriptionListId": {
+            "description": "Report subscribed/unsubscribed relative to this subscription list",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "dynamicListId": {
+            "description": "Report subscribed/unsubscribed relative to this dynamic list (UUID)",
+            "type": "string"
+          },
+          "withStats": {
+            "description": "Include this subscriber's delivery statistics",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "subscriberId"
+        ]
+      },
+      "annotations": {
+        "title": "Get subscriber",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_subscriber",
+      "description": "Add a subscriber to Paubox Email Marketing. Requires an email or a phone number. The subscriber always joins the default \"All contacts\" list, plus subscriptionListId when given. An existing subscriber with the same email or phone is updated rather than duplicated. Custom field names that do not exist yet are created automatically.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "email": {
+            "description": "Subscriber email address",
+            "type": "string"
+          },
+          "phoneNumber": {
+            "description": "Subscriber phone number (normalized to E.164)",
+            "type": "string"
+          },
+          "firstName": {
+            "description": "First name",
+            "type": "string"
+          },
+          "lastName": {
+            "description": "Last name",
+            "type": "string"
+          },
+          "customFields": {
+            "description": "Custom field name/value pairs",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {}
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          },
+          "subscriptionListId": {
+            "description": "Additional subscription list to subscribe them to",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "annotations": {
+        "title": "Create subscriber",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_subscriber",
+      "description": "Update an existing Paubox Email Marketing subscriber by UUID. Only the fields you provide are changed; omitted fields stay unchanged.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "subscriberId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Subscriber UUID"
+          },
+          "email": {
+            "description": "New email address",
+            "type": "string"
+          },
+          "phoneNumber": {
+            "description": "New phone number (normalized to E.164)",
+            "type": "string"
+          },
+          "firstName": {
+            "description": "New first name",
+            "type": "string"
+          },
+          "lastName": {
+            "description": "New last name",
+            "type": "string"
+          },
+          "customFields": {
+            "description": "Custom field name/value pairs to set",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {}
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          },
+          "subscriptionListId": {
+            "description": "Subscription list to also subscribe them to",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "subscriberId"
+        ]
+      },
+      "annotations": {
+        "title": "Update subscriber",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_subscribed_count",
+      "description": "Get the number of currently subscribed (not unsubscribed, not deleted) contacts on a Paubox Email Marketing subscription list. Defaults to the \"All contacts\" list.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "subscriptionListId": {
+            "description": "Subscription list ID (defaults to the account's default list)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get subscribed count",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_marketing_lists",
+      "description": "List all Paubox Email Marketing audiences \u2014 both static subscription lists and filter-based dynamic lists \u2014 in one view, with subscriber counts. Use list_subscription_lists or list_dynamic_lists when you need one kind specifically.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Search text matched against list names",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Sort field: name, created_at, updated_at, or subscriber_count (default name)",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default asc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (enables pagination)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page (enables pagination)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      },
+      "annotations": {
+        "title": "List marketing lists",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_subscription_lists",
+      "description": "List Paubox Email Marketing subscription lists (static audiences) with their integer IDs, subscriber counts, and which one is the default \"All contacts\" list. The IDs returned here are what subscriptionListId expects elsewhere.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "orderBy": {
+            "description": "Sort field (default name)",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default asc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (enables pagination)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page (enables pagination)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      },
+      "annotations": {
+        "title": "List subscription lists",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_subscription_list",
+      "description": "Create a new (empty) Paubox Email Marketing subscription list. Returns the list's integer ID for use with create_subscriber and list_subscribers.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name for the new subscription list"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "title": "Create subscription list",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_dynamic_lists",
+      "description": "List Paubox Email Marketing dynamic lists \u2014 filter-based segments that recompute their membership \u2014 with their UUIDs, filter definitions, and subscriber counts.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "orderBy": {
+            "description": "Sort field (default name)",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default asc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (enables pagination)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page (enables pagination)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      },
+      "annotations": {
+        "title": "List dynamic lists",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_subscriber_custom_fields",
+      "description": "List the custom subscriber field types defined for this Paubox Email Marketing account. Use this to discover which custom field names create_subscriber and update_subscriber can set.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List subscriber custom fields",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_campaign_sends",
+      "description": "List Paubox Email Marketing campaign sends (each time a marketing email went out to a list), with per-send counts for delivered, viewed, clicked, bounced, and unsubscribed.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Search text matched against the send",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Sort field (default created_at)",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default desc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (default 1)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      },
+      "annotations": {
+        "title": "List campaign sends",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_campaign_deliveries",
+      "description": "List individual Paubox Email Marketing deliveries \u2014 one row per recipient per campaign \u2014 showing what happened to each message. Scope with campaignMailingId or campaignMailingSendId.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "campaignMailingId": {
+            "description": "Restrict to one campaign mailing (integer ID)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "campaignMailingSendId": {
+            "description": "Restrict to one send of a campaign mailing (integer ID from list_campaign_sends)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "search": {
+            "description": "Search text",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Sort field (default created_at)",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default desc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (default 1)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Items per page",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      },
+      "annotations": {
+        "title": "List campaign deliveries",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_campaign_analytics",
+      "description": "Run a Paubox Email Marketing analytics report. Reports: campaign_mailing_sends_table (per-send performance rows), campaign_mailing_send_totals (aggregate totals, optionally bucketed by date), campaign_mailing_deliveries_table (per-recipient detail for one campaign or send), subscribers_by_tracking_link (who clicked a link), tracking_links_by_unique_link (click counts per link).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "report": {
+            "type": "string",
+            "enum": [
+              "campaign_mailing_sends_table",
+              "campaign_mailing_send_totals",
+              "campaign_mailing_deliveries_table",
+              "subscribers_by_tracking_link",
+              "tracking_links_by_unique_link"
+            ],
+            "description": "Which analytics report to run"
+          },
+          "campaignMailingId": {
+            "description": "Scope to one campaign mailing (integer ID)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "campaignMailingSendId": {
+            "description": "Scope to one campaign send (integer ID)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "dripCampaignId": {
+            "description": "Scope to one drip campaign (integer ID)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "trackingLinkId": {
+            "description": "Scope to one tracking link (integer ID)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "emailType": {
+            "description": "Filter by email type",
+            "type": "string"
+          },
+          "search": {
+            "description": "Search text",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Sort field, e.g. marketing_email_id, sent_at, subscription_list_name",
+            "type": "string"
+          },
+          "order": {
+            "description": "Sort direction (default desc)",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "byDate": {
+            "description": "For campaign_mailing_send_totals: bucket by date",
+            "type": "boolean"
+          },
+          "startDate": {
+            "description": "Start of the date range (parseable timestamp); pair with endDate",
+            "type": "string"
+          },
+          "endDate": {
+            "description": "End of the date range (parseable timestamp); pair with startDate",
+            "type": "string"
+          },
+          "dateOffset": {
+            "description": "For campaign_mailing_send_totals with byDate: look back this many days instead of giving startDate/endDate",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "withStats": {
+            "description": "Include summed delivery statistics columns",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "report"
+        ]
+      },
+      "annotations": {
+        "title": "Get campaign analytics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_marketing_bulk_job",
+      "description": "Check the progress of an asynchronous Paubox Email Marketing bulk job. Bulk subscriber imports and CSV exports return a job ID (jid/bid) instead of a result; pass it here to see total, pending, and failed counts.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bulkJobId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The bid/jid returned by a bulk operation"
+          }
+        },
+        "required": [
+          "bulkJobId"
+        ]
+      },
+      "annotations": {
+        "title": "Get marketing bulk job status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_sending_domains",
+      "description": "List the domains this Paubox account sends email from, with each domain's status: not_started (never verified), pending (verification running), verified, or failed. An API key limited to one domain only sees that domain.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List sending domains",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "add_sending_domain",
+      "description": "Add a domain to send email from and get the DNS records to publish: a DKIM TXT record (Paubox generates the key; it also proves ownership), an SPF TXT record (merged with any existing SPF), and a recommended DMARC record. Adding a domain that's already on the account returns it again with created=false. Needs a full-access API key. After the records are published at the DNS provider, call verify_sending_domain.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The domain or subdomain to send from, e.g. mail.example.com"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "title": "Add sending domain",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_sending_domain",
+      "description": "Get one sending domain by ID with the status of each DNS record. A record that failed its last check has a failure_reason (record_not_found, value_mismatch, spf_missing_include, multiple_spf_records) and observed, the values Paubox found in DNS, so you can say exactly what to fix. A domain that's failed has failure_reason verification_timed_out or records_missing.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Domain ID from list_sending_domains or add_sending_domain"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Get sending domain",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "verify_sending_domain",
+      "description": "Ask Paubox to check a sending domain's DNS records. Returns at once with the domain pending; the check runs in the background within about a minute, so call get_sending_domain afterwards for the result. The first call starts a 72-hour window to find the records.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Domain ID from list_sending_domains or add_sending_domain"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Verify sending domain",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "delete_sending_domain",
+      "description": "Remove a sending domain by ID. Paubox stops signing its mail at once and the account can no longer send from it. Needs a full-access API key. Domains that other Paubox products also use can't be removed this way.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Domain ID from list_sending_domains"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete sending domain",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_receiving_domains",
+      "description": "List receiving (inbound email) domains configured for this Paubox account.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List receiving domains",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_receiving_domain",
+      "description": "Create a new receiving (inbound email) domain. Optionally provide a slug; one is generated if omitted.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "description": "Domain slug (generated if omitted)",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Create receiving domain",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_receiving_domain",
+      "description": "Get details of a specific receiving (inbound email) domain by ID.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Get receiving domain",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "delete_receiving_domain",
+      "description": "Delete a receiving (inbound email) domain by ID.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete receiving domain",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_receiving_mailboxes",
+      "description": "List mailboxes under a receiving (inbound email) domain.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domainId"
+        ]
+      },
+      "annotations": {
+        "title": "List receiving mailboxes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_receiving_mailbox",
+      "description": "Create a mailbox under a receiving (inbound email) domain.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quota_bytes": {
+            "description": "Mailbox quota in bytes",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "domainId",
+          "name",
+          "password"
+        ]
+      },
+      "annotations": {
+        "title": "Create receiving mailbox",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_receiving_mailbox",
+      "description": "Get details of a specific mailbox under a receiving (inbound email) domain.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mailboxId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domainId",
+          "mailboxId"
+        ]
+      },
+      "annotations": {
+        "title": "Get receiving mailbox",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "delete_receiving_mailbox",
+      "description": "Delete a mailbox under a receiving (inbound email) domain.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mailboxId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domainId",
+          "mailboxId"
+        ]
+      },
+      "annotations": {
+        "title": "Delete receiving mailbox",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_received_emails",
+      "description": "List received (inbound) emails. Returns { object: \"list\", data, has_more }; each item is identified by email_id, a Paubox UUID. Paginate by passing an email_id from the previous page as after or before.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of results to return (default 25, max 100)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "after": {
+            "description": "email_id from a previous page; returns emails after it",
+            "type": "string"
+          },
+          "before": {
+            "description": "email_id from a previous page; returns emails before it",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List received emails",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_received_email",
+      "description": "Get a received (inbound) email by its email_id (a Paubox UUID from list_received_emails). Returns headers, bodies, authentication results, and attachments; each attachment's id is the attachmentId for get_received_email_attachment.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "emailId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "email_id (UUID) of the received email"
+          }
+        },
+        "required": [
+          "emailId"
+        ]
+      },
+      "annotations": {
+        "title": "Get received email",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_received_email_attachment",
+      "description": "Download an attachment from a received (inbound) email. Returns JSON with filename, content_type, size, and the file content base64-encoded in content_base64. Attachments over 1 MB are refused; fetch those from the attachment's download_url instead.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "emailId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "email_id (UUID) of the received email"
+          },
+          "attachmentId": {
+            "description": "Attachment UUID: the id of an entry in get_received_email's attachments",
+            "type": "string",
+            "minLength": 1
+          },
+          "blobId": {
+            "description": "Deprecated alias for attachmentId",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "emailId"
+        ]
+      },
+      "annotations": {
+        "title": "Get received email attachment",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_webhook_endpoints",
+      "description": "List the webhook endpoints this API key can act on. Endpoints carrying an event the key is not scoped for are filtered out by the service. Returns 'data' plus 'page_info', where page_info.count is the total matching, not the length of this page.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "1-based page number",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "description": "Page size",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "annotations": {
+        "title": "List webhook endpoints",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_webhook_endpoint",
+      "description": "Subscribe a URL to Paubox events. Which events a key may subscribe to follows from its scopes: an event the key is not scoped for is refused with 403, an unrecognised one with 422. The response carries signing_secret, which Paubox returns ONLY here \u2014 store it when you receive it, because it cannot be read back and a lost secret means replacing the endpoint.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "target_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "events": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "forms.submission.created",
+                "api_mail_log_delivered",
+                "api_mail_log_opened",
+                "api_mail_log_temporary_failure",
+                "api_mail_log_permanent_failure",
+                "email.inbound.received"
+              ]
+            }
+          }
+        },
+        "required": [
+          "target_url",
+          "events"
+        ]
+      },
+      "annotations": {
+        "title": "Create webhook endpoint",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_webhook_endpoint",
+      "description": "Get a webhook endpoint by its UUID. The response does not include the signing secret.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "description": "Endpoint UUID"
+          }
+        },
+        "required": [
+          "endpoint_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get webhook endpoint",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_webhook_endpoint",
+      "description": "Update a webhook endpoint. Only the provided fields are changed. Use status 'disabled' to pause deliveries without losing the subscription, and 'active' to resume. Supplying events replaces the list rather than adding to it.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "description": "Endpoint UUID"
+          },
+          "target_url": {
+            "description": "New target URL",
+            "type": "string",
+            "format": "uri"
+          },
+          "events": {
+            "description": "Replacement set of events",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "forms.submission.created",
+                "api_mail_log_delivered",
+                "api_mail_log_opened",
+                "api_mail_log_temporary_failure",
+                "api_mail_log_permanent_failure",
+                "email.inbound.received"
+              ]
+            }
+          },
+          "status": {
+            "description": "Whether Paubox delivers to this endpoint",
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ]
+          }
+        },
+        "required": [
+          "endpoint_id"
+        ]
+      },
+      "annotations": {
+        "title": "Update webhook endpoint",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "delete_webhook_endpoint",
+      "description": "Delete a webhook endpoint by its UUID. This stops every event on that endpoint and discards its signing secret.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "description": "Endpoint UUID"
+          }
+        },
+        "required": [
+          "endpoint_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete webhook endpoint",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
