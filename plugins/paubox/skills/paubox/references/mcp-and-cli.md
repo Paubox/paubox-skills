@@ -3,7 +3,7 @@
 ## MCP server
 
 - Hosted, streamable HTTP: `https://mcp.paubox.com/mcp`. This plugin registers it for you.
-- Stdio alternative: `npx -y @paubox/mcp@latest` with `PAUBOX_API_KEY` in the environment. Needs Node.js 22 or later.
+- Stdio alternative: the `@paubox/mcp` npm package, run with `PAUBOX_API_KEY` in the environment. Needs Node.js 22 or later. Setup: https://docs.paubox.com/mcp-server/quickstart
 - Auth over HTTP: the client shows a "Configure Paubox" form and the **person** enters their key, or the client sets the `x-paubox-api-key` header. No tool takes the key as a parameter, so it never passes through your context.
 - Auth with Sign In with Paubox: on the Configure Paubox page, a Paubox account admin approves the connection, which creates a key just for it.
 - 55 tools in these areas: Email (`send_secure_email`, `check_email_status`, `validate_credentials`), Scheduling (`schedule_email`, `get_scheduled_email`, `reschedule_email`, `cancel_scheduled_email`), Sending domains (`add_sending_domain`, `verify_sending_domain`, `get_sending_domain`, `list_sending_domains`, `delete_sending_domain`; adding and deleting need a full-access key), Receiving (domains, mailboxes, `list_received_emails`, `get_received_email`, attachments), Forms (`get_form`, `submit_form`; managing forms needs a `forms`-scoped key), Email Marketing (subscribers, lists, campaign analytics), and Webhooks (`create_webhook_endpoint` and the rest).
@@ -26,7 +26,7 @@ Usage rules:
 ## CLI
 
 ```bash
-npm install -g paubox-cli      # Node.js >= 20.12.0; or: brew tap paubox/paubox && brew install paubox-cli
+# Install the CLI as shown at https://docs.paubox.com/cli/installation (Node.js >= 20.12.0 or Homebrew)
 paubox auth login              # the person runs this; it prompts for the key and stores it in the OS keychain
 paubox auth status
 paubox send --to a@example.com --from no-reply@notify.example.com \

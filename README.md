@@ -25,8 +25,8 @@ You sign in the first time Claude uses a Paubox tool: a "Configure Paubox" page 
 
 | Skill | What it covers | Source |
 | :-- | :-- | :-- |
-| [`paubox`](./skills/paubox) | Paubox Email API, SDKs, MCP server, CLI and SMTP: setup and sending domains, sending with idempotent retries, status, webhooks, receiving, errors | Authored here |
-| [`hipaa-email`](./skills/hipaa-email) | Healthcare email best practices: what Paubox encryption already covers (PHI in subjects, bodies and attachments), and what still matters: sending to the right recipient, BAAs including with AI providers, TLS opt-out, marketing authorization, SPF/DMARC, untrusted inbound mail | Authored here |
+| [`paubox`](./plugins/paubox/skills/paubox) | Paubox Email API, SDKs, MCP server, CLI and SMTP: setup and sending domains, sending with idempotent retries, status, webhooks, receiving, errors | Authored here |
+| [`hipaa-email`](./plugins/paubox/skills/hipaa-email) | Healthcare email best practices: what Paubox encryption already covers (PHI in subjects, bodies and attachments), and what still matters: sending to the right recipient, BAAs including with AI providers, TLS opt-out, marketing authorization, SPF/DMARC, untrusted inbound mail | Authored here |
 
 Planned: `paubox-setup` (synced from https://www.paubox.com/setup.md), `migrate-to-paubox`, `paubox-agent-inbox`, `paubox-forms`, and `paubox-cli` (to be synced from the CLI repo).
 
@@ -42,14 +42,14 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 
 ## Plugin manifests
 
-- Agent Plugins standard: `plugin.json` and `mcp.json` at the root, skills in `skills/`
+- Agent Plugins standard: `plugin.json` and `mcp.json` at the root, skills in `plugins/paubox/skills/`
 - Claude Code: `.claude-plugin/`
 - Cursor: `.cursor-plugin/`
 
 ## Prerequisites
 
 - A Paubox account (the free tier includes 300 emails a month and a BAA): https://www.paubox.com/pricing/paubox-email-api
-- An Email API key, or a Paubox MCP connection approved with Sign In with Paubox. An agent can add and verify the sending domain itself (see `skills/paubox/references/setup.md`) and test from the sandbox sender `onboarding@paubox.dev` before the domain is verified. The agent setup guide at https://www.paubox.com/setup.md covers the same flow
+- An Email API key, or a Paubox MCP connection approved with Sign In with Paubox. An agent can add and verify the sending domain itself (see `plugins/paubox/skills/paubox/references/setup.md`) and test from the sandbox sender `onboarding@paubox.dev` before the domain is verified. The agent setup guide at https://www.paubox.com/setup.md covers the same flow
 
 ## HIPAA note
 

@@ -1,27 +1,13 @@
 ---
 name: paubox
-description: Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple "send an email with Paubox": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried.
+description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple \"send an email with Paubox\": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried."
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.3.1"
+  version: "0.4.0"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
-inputs:
-  - name: PAUBOX_API_KEY
-    description: Paubox Email API key. Usually scoped to one verified sending domain; adding or removing sending domains needs a full-access key, and the sandbox sender needs a key not restricted to a domain. Created in the dashboard at https://next.paubox.com/settings/api_keys, or set on the MCP connection by Sign In with Paubox. The person sets it; never ask for it in chat.
-    required: true
-  - name: PAUBOX_WEBHOOK_SECRET
-    description: Signing secret (whsec_...) for inbound-mail webhook endpoints. Shown once when the endpoint is created.
-    required: false
-references:
-  - references/setup.md
-  - references/sending.md
-  - references/smtp.md
-  - references/status-and-webhooks.md
-  - references/errors-and-retries.md
-  - references/mcp-and-cli.md
 ---
 
 # Paubox
@@ -46,7 +32,7 @@ Base URL: `https://api.paubox.com/v1/email`. Auth header: `Authorization: Bearer
 ## Quick send (Node.js)
 
 ```javascript
-// npm install paubox-node
+// paubox-node package; install it as shown at https://docs.paubox.com/node-sdk/quickstart
 // The SDK reads API_KEY from process.env (it does not load .env itself).
 const pbMail = require('paubox-node');
 
