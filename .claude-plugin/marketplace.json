@@ -1,7 +1,7 @@
 {
   "name": "paubox-skills",
   "metadata": {
-    "description": "Paubox HIPAA compliant email skills and MCP server for Claude Code"
+    "description": "Paubox HIPAA compliant, HITRUST r2 certified email skills and MCP server for Claude Code"
   },
   "owner": {
     "name": "Paubox",
@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "paubox",
-      "description": "HIPAA compliant email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+      "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
       "source": "./",
       "category": "developer-tools",
       "homepage": "https://www.paubox.com",
