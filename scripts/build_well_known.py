@@ -12,6 +12,8 @@ so the same digests. Run it after changing anything in skills/:
     python3 scripts/build_well_known.py
 
 With --check it changes nothing and exits 1 if the committed files are stale.
+An existing archive whose contents still match its skill is kept byte for byte,
+so the check passes on any machine, whatever its zlib build.
 """
 
 import gzip
@@ -47,8 +49,40 @@ def frontmatter(text):
     return fields
 
 
+def skill_members(skill_dir):
+    """The (path, bytes) pairs a skill's archive holds; None marks a directory."""
+    members = []
+    for path in sorted(skill_dir.rglob("*")):
+        if path.name.startswith(".") or path.is_symlink():
+            continue
+        rel = path.relative_to(skill_dir).as_posix()
+        members.append((rel, None if path.is_dir() else path.read_bytes()))
+    return members
+
+
+def archive_members(data):
+    """The (path, bytes) pairs inside an existing .tar.gz, or None if unreadable."""
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+            out = []
+            for m in tar.getmembers():
+                name = m.name[2:] if m.name.startswith("./") else m.name
+                if name in ("", "."):
+                    continue
+                out.append((name, None if m.isdir() else tar.extractfile(m).read()))
+            return sorted(out)
+    except (tarfile.TarError, OSError, EOFError):
+        return None
+
+
 def build_archive(skill_dir):
-    """Deterministic .tar.gz of the skill directory, files at the archive root."""
+    """Deterministic .tar.gz of the skill directory, files at the archive root.
+
+    The tar stream is deterministic, but gzip output depends on the zlib build
+    (zlib vs zlib-ng), so the same files can compress to different bytes on
+    different machines. build() therefore reuses an existing archive whenever
+    its contents still match the skill, and digests whatever bytes it serves.
+    """
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w", format=tarfile.PAX_FORMAT) as tar:
         for path in sorted(skill_dir.rglob("*")):
@@ -92,7 +126,11 @@ def build():
 
         others = [p for p in skill_dir.rglob("*") if p.is_file() and p != skill_md and not p.name.startswith(".")]
         if others:
-            rel, data, kind = f"{name}.tar.gz", build_archive(skill_dir), "archive"
+            rel, kind = f"{name}.tar.gz", "archive"
+            current = OUT / rel
+            data = current.read_bytes() if current.is_file() else None
+            if data is None or archive_members(data) != sorted(skill_members(skill_dir)):
+                data = build_archive(skill_dir)
         else:
             rel, data, kind = f"{name}/SKILL.md", skill_md.read_bytes(), "skill-md"
         files[rel] = data
