@@ -32,7 +32,11 @@ v=spf1 include:_spf.google.com include:spf.provider.example ~all
 
 ## DKIM
 
-Paubox Email API domains need no DKIM record of their own. With other providers, publish any DKIM records they supply (CNAME or TXT at `<selector>._domainkey.<domain>`) exactly as given.
+When you add a sending domain, Paubox generates a DKIM key and gives you a DKIM TXT record to publish. It also proves you own the domain, so verification needs it. Publish it exactly as given, along with the SPF record. Get the records from Settings > Domains, the `add_sending_domain` MCP tool, or `paubox domains add`.
+
+Mailbox providers expect both SPF and DKIM from bulk senders, and DMARC alignment usually depends on DKIM.
+
+With other providers, publish any DKIM records they supply (CNAME or TXT at `<selector>._domainkey.<domain>`) exactly as given.
 
 ## DMARC: start in monitoring mode
 

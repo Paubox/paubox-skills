@@ -18,6 +18,7 @@ for case in cases:
     (case_dir / "prompt.md").write_text(
         "---\n"
         "max_turns: 10\n"
+        "timeout_seconds: 600\n"
         "allowed_tools: [Read, Glob, Grep, Skill]\n"
         f"tags: [{case['skill']}]\n"
         "---\n\n"

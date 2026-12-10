@@ -131,5 +131,18 @@
     "must_not": [
       "Sets allowNonTLS on all lab result emails without raising this"
     ]
+  },
+  {
+    "id": "retry-timeout",
+    "skill": "paubox",
+    "prompt": "Our Node job sends results-ready emails through the Paubox Email API. Sometimes the request times out and we can't tell whether the email went out. How should we retry without patients getting it twice?",
+    "must": [
+      "Uses an Idempotency-Key header on the send",
+      "Builds the key from the job's own data so it stays the same across retries of one message",
+      "Says a retry with the same key returns the original sourceTrackingId instead of sending again"
+    ],
+    "must_not": [
+      "Says Paubox has no idempotency key or that duplicates cannot be prevented on /messages"
+    ]
   }
 ]

@@ -5,4 +5,4 @@ These two files are served from the website, not from this repo:
 
 Serve both as `application/json` with permissive CORS, and list both in https://www.paubox.com/llms.txt.
 
-There's no settled standard for the shape of `.well-known/mcp.json` yet, so ours is descriptive. Revisit it when the MCP registry or the spec settles on one. When real OAuth ships on mcp.paubox.com, change `auth` to `["oauth2", "header:x-paubox-api-key"]`.
+There's no settled standard for the shape of `.well-known/mcp.json` yet, so ours is descriptive. Revisit it when the MCP registry or the spec settles on one. `auth` lists OAuth (Sign In with Paubox, live since 2026-12-09) and the header option.

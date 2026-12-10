@@ -4,13 +4,15 @@
 
 - Hosted, streamable HTTP: `https://mcp.paubox.com/mcp`. This plugin registers it for you.
 - Stdio alternative: `npx -y @paubox/mcp@latest` with `PAUBOX_API_KEY` in the environment. Needs Node.js 22 or later.
-- Auth over HTTP: the client shows a "Configure Paubox" form and the **person** enters their key, or the client sets the `x-paubox-api-key` header. No tool takes the key as a parameter, so it never passes through your context.
-- 50 tools in these areas: Email (`send_secure_email`, `check_email_status`, `validate_credentials`), Scheduling (`schedule_email`, `get_scheduled_email`, `reschedule_email`, `cancel_scheduled_email`), Receiving (domains, mailboxes, `list_received_emails`, `get_received_email`, attachments), Forms (`get_form`, `submit_form`; managing forms needs a `forms`-scoped key), Email Marketing (subscribers, lists, campaign analytics), and Webhooks (`create_webhook_endpoint` and the rest).
+- Auth over HTTP: connecting opens a "Configure Paubox" page. The **person** clicks **Sign In with Paubox** and approves the connection in their Paubox account, choosing its scopes and sending domain, or pastes an existing key instead. Only an account admin can approve. Each approval creates an API key named for the connection, which the person can delete in Settings > API Keys to revoke access. Clients can also set the `x-paubox-api-key` header. No tool takes the key as a parameter, so it never passes through your context.
+- 55 tools in these areas: Email (`send_secure_email`, `check_email_status`, `validate_credentials`), Sending domains (`list_sending_domains`, `add_sending_domain`, `get_sending_domain`, `verify_sending_domain`, `delete_sending_domain`), Scheduling (`schedule_email`, `get_scheduled_email`, `reschedule_email`, `cancel_scheduled_email`), Receiving (domains, mailboxes, `list_received_emails`, `get_received_email`, attachments), Forms (`get_form`, `submit_form`; managing forms needs a `forms`-scoped key), Email Marketing (subscribers, lists, campaign analytics), and Webhooks (`create_webhook_endpoint` and the rest).
 - Full parameter reference: https://docs.paubox.com/mcp-server/tools.md
 
 `send_secure_email` specifics:
 - `message` (plain text) is required. Pass `html` separately for real markup: markup placed in `message` gets escaped and shows up as literal text. `html` isn't sanitized, so send only markup you control.
 - `forceSecureNotification: true` delivers through the Paubox Secure Message Center no matter what the recipient's settings are.
+- Always pass `idempotencyKey`, derived from the task (for example `<workflowId>-<contactId>-<step>`). If the call times out, retry with the same key: Paubox returns the original tracking ID instead of sending twice. Use a new key for each different message.
+- `externalId` takes the recipient's record ID in the person's system. `check_email_status` returns it. Never put PHI in it.
 - Attachments: `fileName` must be a bare filename (not a path) and `content` is Base64 with no `data:` prefix. The limit is 25 MB in total, which is lower than the REST API's.
 
 Usage rules:
@@ -48,5 +50,5 @@ For scripts and agents:
 - Add `--json` to any command for machine-readable output. Results go to stdout and errors to stderr, even with `--json`, so stdout always parses.
 - Exit codes are stable: `0` success, `2` auth, `3` validation (fix the command; nothing was sent), `4` API error, `5` network, `6` config.
 - Every failure that reached Paubox prints a `Request ID: pbcli-…`. Report it to the person; support can find the request with it.
-- A timed-out send may already have been accepted. Check with `paubox status` before retrying, so the recipient doesn't get it twice.
+- `paubox send` (2.3.0 and later) sends an idempotency key every time and retries timeouts and `502`/`503`/`504` itself without sending twice. In scripts, pass `--idempotency-key` built from your own data (for example `results-$RECORD_ID`) so re-running the whole script is safe too, and `--external-id` for your record ID.
 - Command reference: https://docs.paubox.com/cli/commands.md

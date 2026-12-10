@@ -4,7 +4,7 @@ description: Use when working with Paubox, the HIPAA compliant email API for hea
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.2.2"
+  version: "0.3.0"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -104,7 +104,7 @@ A `200` with `"data": "Service OK"` means the message was accepted for delivery,
 
 - `5xx` and timeouts: retry with exponential backoff and jitter. Retry `429` the same way.
 - `4xx` (other than `429`): don't retry. Fix the request.
-- Paubox doesn't document an idempotency key. If a send timed out, it may have gone through, and a retry can send a duplicate. Put your own ID in a custom header so duplicates can be traced, and keep retries for patient-facing messages to a small number.
+- Send an `Idempotency-Key` header, built from your own data (for example `results-<recordId>`), on every `/messages` and `/templated_messages` call. A retry with the same key returns the first send's `sourceTrackingId` instead of sending a second email, so a send that timed out is safe to retry. `/bulk_messages` and `/schedule` don't support the key yet. With them, a timed-out request may already have gone through, so check before retrying.
 
 Details are in `references/errors-and-retries.md`.
 
