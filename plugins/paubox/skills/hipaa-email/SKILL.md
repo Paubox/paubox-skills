@@ -1,15 +1,12 @@
 ---
 name: hipaa-email
-description: Use when building, writing, or reviewing any email that a healthcare organization sends or receives, such as appointment reminders, results notifications, prescription and shipping updates, referrals, intake follow-ups, billing notices, patient newsletters, or inbound email pipelines. Always use this skill when email contains or may contain protected health information (PHI), or when the user mentions HIPAA, a BAA, patients, a clinic, a practice, a pharmacy, or a covered entity alongside email. It covers what Paubox encryption already handles (PHI in subject lines, bodies, and attachments), what still matters (sending to the right recipient, BAAs including with AI providers, opting out of TLS, marketing authorization, SPF/DKIM/DMARC, logs), and handling untrusted inbound mail.
+description: "Use when building, writing, or reviewing any email that a healthcare organization sends or receives, such as appointment reminders, results notifications, prescription and shipping updates, referrals, intake follow-ups, billing notices, patient newsletters, or inbound email pipelines. Always use this skill when email contains or may contain protected health information (PHI), or when the user mentions HIPAA, a BAA, patients, a clinic, a practice, a pharmacy, or a covered entity alongside email. It covers what Paubox encryption already handles (PHI in subject lines, bodies, and attachments), what still matters (sending to the right recipient, BAAs including with AI providers, opting out of TLS, marketing authorization, SPF/DKIM/DMARC, logs), and handling untrusted inbound mail."
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.3.1"
+  version: "0.4.0"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
-references:
-  - references/phi-in-email.md
-  - references/dns-authentication.md
 ---
 
 # HIPAA email best practices

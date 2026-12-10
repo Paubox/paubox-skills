@@ -11,7 +11,7 @@
     {
       "name": "paubox",
       "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
-      "source": "./",
+      "source": "./plugins/paubox",
       "category": "developer-tools",
       "homepage": "https://www.paubox.com",
       "tags": ["email", "hipaa", "healthcare", "transactional-email", "inbound-email", "forms", "mcp", "baa"]

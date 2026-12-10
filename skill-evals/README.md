@@ -15,7 +15,7 @@ Run these on every skill change, and weekly alongside the agent-visibility harne
 python3 skill-evals/convert.py .
 
 # eval runs don't use your /login session, so they need an API key in the environment
-ANTHROPIC_API_KEY=... claude plugin eval . --eval-dir skill-evals -j 4 --no-publish --threshold 0
+ANTHROPIC_API_KEY=... claude plugin eval plugins/paubox --eval-dir skill-evals -j 4 --no-publish --threshold 0
 ```
 
 - Each case runs 3 times with the plugin and 3 times without it, and the report shows the difference. A full run costs about $11 and takes about 15 minutes.

@@ -27,7 +27,7 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "skills"
+SKILLS = ROOT / "plugins" / "paubox" / "skills"
 OUT = ROOT / "well-known" / "agent-skills"
 URL_BASE = "/.well-known/agent-skills"
 SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
@@ -43,8 +43,12 @@ def frontmatter(text):
         km = re.match(r"^([A-Za-z_-]+):\s*(.*)$", line)
         if km:
             value = km.group(2).strip()
-            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-                value = value[1:-1]
+            if len(value) >= 2 and value[0] == value[-1] == '"':
+                # YAML double-quoted: \" and \\ are escapes (the plugin directory
+                # requires descriptions in this form).
+                value = re.sub(r'\\(["\\])', r"\1", value[1:-1])
+            elif len(value) >= 2 and value[0] == value[-1] == "'":
+                value = value[1:-1].replace("''", "'")
             fields[km.group(1)] = value
     return fields
 

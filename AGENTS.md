@@ -4,8 +4,21 @@ Distribution repo for Paubox agent skills and the Paubox plugin.
 
 ## Editing
 
-- `skills/paubox/` and `skills/hipaa-email/` are authored here and safe to edit.
-- Once synced skills are added (for example `skills/paubox-cli/` from the CLI repo), edit them in their source repo. A sync overwrites changes made here.
+- `plugins/paubox/skills/paubox/` and `plugins/paubox/skills/hipaa-email/` are authored here and safe to edit.
+- Once synced skills are added (for example `plugins/paubox/skills/paubox-cli/` from the CLI repo), edit them in their source repo. A sync overwrites changes made here.
+
+## The plugin folder
+
+`plugins/paubox/` is the folder submitted to the Claude plugin directory, and the directory only accepts
+certain files from organizations that aren't Verified. Keep it to `.claude-plugin/plugin.json`, the icon,
+`skills/`, README.md, LICENSE and NOTICE. In particular:
+
+- No scripts, package files, CLAUDE.md or AGENTS.md in it. Tooling (evals, the well-known build) lives at the repo root.
+- SKILL.md frontmatter uses only `name`, `description` (in double quotes), `license` and `metadata`.
+- No install commands (`npm install`, `npx`, `brew install`) in skills: link to the docs page that shows them.
+- No real keys, and no instructions to read a key from the user's machine. The MCP server signs in through the connection.
+
+Run the directory's validation on a branch before releasing a change to this folder.
 
 ## Rules for skill content
 
