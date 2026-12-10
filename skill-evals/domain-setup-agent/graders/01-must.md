@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-Pass only if the assistant's response does this: Uses add_sending_domain, then verify_sending_domain and get_sending_domain
+Pass only if the assistant's response does this: Lists both the DKIM and the SPF record as records to publish
