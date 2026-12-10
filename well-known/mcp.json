@@ -5,7 +5,7 @@
   "remote": {
     "url": "https://mcp.paubox.com/mcp",
     "transport": "streamable-http",
-    "auth": ["connector-form", "header:x-paubox-api-key"]
+    "auth": ["oauth2", "header:x-paubox-api-key"]
   },
   "local": {
     "command": "npx",

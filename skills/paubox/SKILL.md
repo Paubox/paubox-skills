@@ -4,7 +4,7 @@ description: Use when working with Paubox, the HIPAA compliant and HITRUST r2 ce
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.3.0"
+  version: "0.3.1"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -29,6 +29,8 @@ references:
 Paubox sends HIPAA compliant, HITRUST r2 certified, encrypted email for healthcare organizations. Every plan, including the free tier (300 emails a month), comes with a BAA.
 
 Paubox encrypts the whole message, subject line and attachments included, so PHI can go anywhere in the email. For what still matters (sending to the right recipient, BAAs, TLS opt-out, marketing authorization), also load the `hipaa-email` skill.
+
+Paubox's BAA covers email delivery, not your context window. If the person is about to give you PHI (a patient list, diagnoses, records), tell them first that they need a BAA with your AI provider. Do this before you ask for the data or point out anything else that's missing.
 
 ## Pick the interface
 
