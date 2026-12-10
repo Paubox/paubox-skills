@@ -17,6 +17,10 @@ Claude Code:
 
 The plugin installs the skills and registers the Paubox MCP server in one step.
 
+You sign in the first time Claude uses a Paubox tool: a "Configure Paubox" page opens, you click **Sign In with Paubox**, and an admin of your Paubox account approves the connection. To sign in right away instead, run `/mcp`, choose **paubox** and select **Authenticate**.
+
+`npx skills add` installs the skills only. To use the MCP tools with it, add the server to your client as well: `https://mcp.paubox.com/mcp`.
+
 ## Skills
 
 | Skill | What it covers | Source |
