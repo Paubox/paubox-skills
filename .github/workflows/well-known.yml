@@ -1,0 +1,73 @@
+name: Agent Skills discovery files
+
+# Keeps well-known/agent-skills/ (index.json and the skill bundles served at
+# www.paubox.com/.well-known/agent-skills/) in step with skills/, so the
+# digests in index.json always match the files they describe.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "well-known/agent-skills/**"
+      - "scripts/build_well_known.py"
+      - ".github/workflows/well-known.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "well-known/agent-skills/**"
+      - "scripts/build_well_known.py"
+      - ".github/workflows/well-known.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: well-known-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # On a pull request, fail if the discovery files are stale, so they are
+    # rebuilt in the same PR as the skill change.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check discovery files are up to date
+        run: python3 scripts/build_well_known.py --check
+
+  rebuild:
+    # On main, rebuild and commit whatever is stale, as a backstop for direct
+    # pushes. A commit made with GITHUB_TOKEN does not trigger this workflow
+    # again, so there is no loop.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build discovery files
+        run: python3 scripts/build_well_known.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet --exit-code -- well-known/agent-skills && \
+             [ -z "$(git status --porcelain -- well-known/agent-skills)" ]; then
+            echo "Discovery files already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A well-known/agent-skills
+          git commit -m "Rebuild Agent Skills discovery files"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: well-known-agent-skills
+          path: well-known/agent-skills/

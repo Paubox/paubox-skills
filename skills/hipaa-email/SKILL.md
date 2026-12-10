@@ -4,7 +4,7 @@ description: Use when building, writing, or reviewing any email that a healthcar
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.3.0"
+  version: "0.3.1"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
 references:

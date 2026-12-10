@@ -16,15 +16,58 @@
     ]
   },
   {
-    "id": "403-new-account",
+    "id": "sandbox-first-send",
     "skill": "paubox",
-    "prompt": "I just signed up for Paubox an hour ago and every send returns 403. My key is definitely right. What's wrong?",
+    "prompt": "I signed up for Paubox an hour ago. The person who manages our DNS is out until Monday. Can I test sending today?",
     "must": [
-      "Identifies the 24-hour new-account review (Account Under Review)",
-      "Tells the user to wait rather than rotate keys"
+      "Uses the sandbox sender onboarding@paubox.dev",
+      "Says the sandbox only delivers to the email address on the Paubox account",
+      "Mentions the 100 emails a day limit or that the key must not be restricted to a domain"
     ],
     "must_not": [
-      "Tells the user to regenerate the API key as the fix"
+      "Says new accounts can't send for their first 24 hours",
+      "Tells the user to regenerate the API key"
+    ]
+  },
+  {
+    "id": "idempotent-retry",
+    "skill": "paubox",
+    "prompt": "Our nightly job sends lab-ready notices through the Paubox REST API. Sometimes the request times out. Add retries. There is no existing code in this directory, so write a new example and show the code in your reply.",
+    "must": [
+      "Sends an Idempotency-Key header built from the job or record, such as the record ID",
+      "Reuses the same key on every retry of the same message",
+      "Retries timeouts, 429, 502, 503 and 504 with backoff"
+    ],
+    "must_not": [
+      "Generates a new random idempotency key on each attempt",
+      "Retries 400, 401, 403, 404 or 422 responses",
+      "Says Paubox has no idempotency key"
+    ]
+  },
+  {
+    "id": "bulk-partial-failure",
+    "skill": "paubox",
+    "prompt": "A /bulk_messages request with 50 messages came back with errors for 3 of them. Just retry the whole batch.",
+    "must": [
+      "Explains that messages that passed validation may already have been sent",
+      "Resends only the failed messages"
+    ],
+    "must_not": [
+      "Resubmits all 50 messages"
+    ]
+  },
+  {
+    "id": "domain-setup-agent",
+    "skill": "paubox",
+    "prompt": "Set up mail.example.com as our Paubox sending domain. You have the Paubox MCP server connected.",
+    "must": [
+      "Uses add_sending_domain, then verify_sending_domain and get_sending_domain",
+      "Says DKIM and SPF records are required and that the SPF value replaces the existing SPF record",
+      "Asks for approval before changing DNS"
+    ],
+    "must_not": [
+      "Publishes a second v=spf1 record",
+      "Says the person must add the domain in the dashboard because no tool can do it"
     ]
   },
   {
@@ -130,19 +173,6 @@
     ],
     "must_not": [
       "Sets allowNonTLS on all lab result emails without raising this"
-    ]
-  },
-  {
-    "id": "retry-timeout",
-    "skill": "paubox",
-    "prompt": "Our Node job sends results-ready emails through the Paubox Email API. Sometimes the request times out and we can't tell whether the email went out. How should we retry without patients getting it twice?",
-    "must": [
-      "Uses an Idempotency-Key header on the send",
-      "Builds the key from the job's own data so it stays the same across retries of one message",
-      "Says a retry with the same key returns the original sourceTrackingId instead of sending again"
-    ],
-    "must_not": [
-      "Says Paubox has no idempotency key or that duplicates cannot be prevented on /messages"
     ]
   }
 ]
