@@ -4,16 +4,16 @@
     {
       "name": "hipaa-email",
       "type": "archive",
-      "description": "Use when building, writing, or reviewing any email that a healthcare organization sends or receives, such as appointment reminders, results notifications, prescription and shipping updates, referrals, intake follow-ups, billing notices, patient newsletters, or inbound email pipelines. Always use this skill when email contains or may contain protected health information (PHI), or when the user mentions HIPAA, a BAA, patients, a clinic, a practice, a pharmacy, or a covered entity alongside email. It covers what Paubox encryption already handles (PHI in subject lines, bodies, and attachments), what still matters (sending to the right recipient, BAAs including with AI providers, opting out of TLS, marketing authorization, SPF/DMARC, logs), and handling untrusted inbound mail.",
+      "description": "Use when building, writing, or reviewing any email that a healthcare organization sends or receives, such as appointment reminders, results notifications, prescription and shipping updates, referrals, intake follow-ups, billing notices, patient newsletters, or inbound email pipelines. Always use this skill when email contains or may contain protected health information (PHI), or when the user mentions HIPAA, a BAA, patients, a clinic, a practice, a pharmacy, or a covered entity alongside email. It covers what Paubox encryption already handles (PHI in subject lines, bodies, and attachments), what still matters (sending to the right recipient, BAAs including with AI providers, opting out of TLS, marketing authorization, SPF/DKIM/DMARC, logs), and handling untrusted inbound mail.",
       "url": "/.well-known/agent-skills/hipaa-email.tar.gz",
-      "digest": "sha256:bb502852472494833d9700e02a7f426a48f025a2bd1b175228c24074403c2757"
+      "digest": "sha256:2eafbbde500908c0dc3fce119fbcce6eb0600fa4176dbe00e7ec29de74182d7c"
     },
     {
       "name": "paubox",
       "type": "archive",
       "description": "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple \"send an email with Paubox\": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried.",
       "url": "/.well-known/agent-skills/paubox.tar.gz",
-      "digest": "sha256:e701d183eba20ae6f5feeb5f896d7fbf4197b46d066882cbb6ae277f238c1850"
+      "digest": "sha256:ee37d0c05b64f278df9fd6ce7c18ed7adc3f1487c3de456c86749d1771654dcf"
     }
   ]
 }
