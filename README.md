@@ -1,6 +1,6 @@
 # Paubox Skills
 
-Agent skills and an MCP server for [Paubox](https://www.paubox.com), HIPAA compliant email for healthcare. The skills follow the [Agent Skills](https://agentskills.io) format, and the repo works as a plugin for Claude Code, Cursor, and any [Agent Plugins](https://agent-plugins.org) client.
+Agent skills and an MCP server for [Paubox](https://www.paubox.com), HIPAA compliant, HITRUST r2 certified email for healthcare. The skills follow the [Agent Skills](https://agentskills.io) format, and the repo works as a plugin for Claude Code, Cursor, and any [Agent Plugins](https://agent-plugins.org) client.
 
 ## Install
 
@@ -21,14 +21,20 @@ The plugin installs the skills and registers the Paubox MCP server in one step.
 
 | Skill | What it covers | Source |
 | :-- | :-- | :-- |
-| [`paubox`](./skills/paubox) | Paubox Email API, SDKs, MCP server and CLI: sending, status, webhooks, receiving, errors and retries | Authored here |
+| [`paubox`](./skills/paubox) | Paubox Email API, SDKs, MCP server, CLI and SMTP: setup and sending domains, sending with idempotent retries, status, webhooks, receiving, errors | Authored here |
 | [`hipaa-email`](./skills/hipaa-email) | Healthcare email best practices: what Paubox encryption already covers (PHI in subjects, bodies and attachments), and what still matters: sending to the right recipient, BAAs including with AI providers, TLS opt-out, marketing authorization, SPF/DMARC, untrusted inbound mail | Authored here |
 
 Planned: `paubox-setup` (synced from https://www.paubox.com/setup.md), `migrate-to-paubox`, `paubox-agent-inbox`, `paubox-forms`, and `paubox-cli` (to be synced from the CLI repo).
 
+## Talks
+
+Written talks that go with these skills:
+
+- [Paubox Email API, Anywhere: One Integration Playbook for Every Environment](./talks/2026-12-no-humans-allowed-paubox-email-api-anywhere.md), Hoala Greevy, No Humans Allowed, December 2026. Its material is folded into the `paubox` skill.
+
 ## MCP server
 
-The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` (streamable HTTP). On first connect, your client shows a Paubox configuration form where you enter an Email API key. The key travels with the connection, not through the model. Tools cover email, scheduling, receiving, forms, marketing and webhooks. See the [MCP docs](https://docs.paubox.com/mcp-server/index.md).
+The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` (streamable HTTP). On first connect, your client shows a Paubox configuration form where you click Sign In with Paubox or enter an Email API key. The key travels with the connection, not through the model. Tools cover email (with idempotent sends), scheduling, sending domains, receiving, forms, marketing and webhooks. See the [MCP docs](https://docs.paubox.com/mcp-server/index.md).
 
 ## Plugin manifests
 
@@ -39,7 +45,7 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 ## Prerequisites
 
 - A Paubox account (the free tier includes 300 emails a month and a BAA): https://www.paubox.com/pricing/paubox-email-api
-- A verified sending domain and an Email API key, or follow the agent setup guide at https://www.paubox.com/setup.md
+- An Email API key, or a Paubox MCP connection approved with Sign In with Paubox. An agent can add and verify the sending domain itself (see `skills/paubox/references/setup.md`) and test from the sandbox sender `onboarding@paubox.dev` before the domain is verified. The agent setup guide at https://www.paubox.com/setup.md covers the same flow
 
 ## HIPAA note
 

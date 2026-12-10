@@ -4,7 +4,7 @@
     {
       "name": "paubox",
       "type": "skill-md",
-      "description": "Use when working with Paubox, the HIPAA compliant email API: sending encrypted email, delivery status, webhooks, receiving inbound email, Paubox Forms, the MCP server, the CLI and the SDKs. Covers production gotchas such as the 24-hour new-account review, unverified from domains and unretried outbound webhooks.",
+      "description": "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API: setup, sending encrypted email, delivery status, webhooks, receiving inbound email, Paubox Forms, the MCP server, the CLI and the SDKs. Covers production gotchas such as retries that send twice without an idempotency key, unverified from domains and unretried outbound webhooks.",
       "url": "https://raw.githubusercontent.com/Paubox/paubox-skills/main/skills/paubox/SKILL.md"
     },
     {

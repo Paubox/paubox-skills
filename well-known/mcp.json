@@ -1,6 +1,6 @@
 {
   "name": "paubox",
-  "description": "HIPAA compliant email, inbound mail, secure forms and email marketing for healthcare, through the Model Context Protocol.",
+  "description": "HIPAA compliant, HITRUST r2 certified email, inbound mail, secure forms and email marketing for healthcare, through the Model Context Protocol.",
   "documentation": "https://docs.paubox.com/mcp-server/index.md",
   "remote": {
     "url": "https://mcp.paubox.com/mcp",
