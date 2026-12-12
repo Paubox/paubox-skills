@@ -28,7 +28,11 @@ You sign in the first time Claude uses a Paubox tool: a "Configure Paubox" page 
 | [`paubox`](./plugins/paubox/skills/paubox) | Paubox Email API, SDKs, MCP server, CLI and SMTP: setup and sending domains, sending with idempotent retries, status, webhooks, receiving, errors | Authored here |
 | [`hipaa-email`](./plugins/paubox/skills/hipaa-email) | Healthcare email best practices: what Paubox encryption already covers (PHI in subjects, bodies and attachments), and what still matters: sending to the right recipient, BAAs including with AI providers, TLS opt-out, marketing authorization, SPF/DMARC, untrusted inbound mail | Authored here |
 
-Planned: `paubox-setup` (synced from https://www.paubox.com/setup.md), `migrate-to-paubox`, `paubox-agent-inbox`, `paubox-forms`, and `paubox-cli` (to be synced from the CLI repo).
+Planned: `paubox-setup` (built from [`setup.md`](./setup.md)), `migrate-to-paubox`, `paubox-agent-inbox`, `paubox-forms`, and `paubox-cli` (to be synced from the CLI repo).
+
+## Agent setup guide
+
+[`setup.md`](./setup.md) is the source of the agent setup guide served at https://www.paubox.com/setup.md. Edit it here, not in HubSpot. Until a sync is in place, after a change merges, replace `agent-files/setup.txt` in HubSpot File Manager with this file (paubox.com/setup.md proxies to it).
 
 ## Talks
 
