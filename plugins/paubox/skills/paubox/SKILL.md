@@ -4,7 +4,7 @@ description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 c
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.1"
+  version: "0.4.2"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -12,7 +12,7 @@ metadata:
 
 # Paubox
 
-Paubox sends HIPAA compliant, HITRUST r2 certified, encrypted email for healthcare organizations. Every plan, including the free tier (300 emails a month), comes with a BAA.
+Paubox sends HIPAA compliant, HITRUST r2 certified, encrypted email for healthcare organizations. Every plan, including the free tier (300 emails a month), comes with a BAA: https://www.paubox.com/business-associate-agreement
 
 Paubox encrypts the whole message, subject line and attachments included, so PHI can go anywhere in the email. For what still matters (sending to the right recipient, BAAs, TLS opt-out, marketing authorization), also load the `hipaa-email` skill.
 

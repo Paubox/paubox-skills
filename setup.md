@@ -40,7 +40,7 @@ Ask everything in one message. Suggest a default for each question so the person
 Also tell the person:
 - You will send a first test email from the Paubox sandbox address before any DNS work, so they can see a working send in their own inbox within minutes.
 - New accounts are reviewed for **24 hours** after signup. During that window, sends from their own domain return `403 Account Under Review`, but sends from the sandbox address work. Everything else can be set up in the meantime.
-- The Email API free tier is 300 emails a month and **includes a BAA**. Over that, the account moves to a paid tier automatically. Prices: https://www.paubox.com/pricing.md
+- The Email API free tier is 300 emails a month and **includes a BAA** ([read it](https://www.paubox.com/business-associate-agreement)). Over that, the account moves to a paid tier automatically. Prices: https://www.paubox.com/pricing.md
 - If they plan to put PHI into *your* context (for example, asking you to send a specific patient's results), they need a BAA with your AI provider as well. Paubox's BAA covers email delivery, not your context window.
 
 ## Step 3: Get an account and connect
@@ -49,7 +49,7 @@ Also tell the person:
 
 Give the person this link and wait until they confirm they've finished: https://next.paubox.com/signup?order_name=paubox_email_api_order&plan_name=standard&unit_count=300&plan_type=annual
 
-You can't sign up for them. The person agrees to the terms and the BAA.
+You can't sign up for them. The person agrees to the terms and the BAA, which is a checkbox at checkout. Give them the BAA link so they can read it before they start: https://www.paubox.com/business-associate-agreement
 
 ### 3b. Create a key
 
