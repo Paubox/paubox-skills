@@ -13,7 +13,7 @@
       "type": "archive",
       "description": "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple \"send an email with Paubox\": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried.",
       "url": "/.well-known/agent-skills/paubox.tar.gz",
-      "digest": "sha256:42c0a145e7ea7b2e13833e81bbbb5b9fe3d429c7750c3f4cf47a31e9a48e97d0"
+      "digest": "sha256:cbb955992572299494afd55870f3576f9031f3c992d25758fd8ecc287dd8a3dd"
     }
   ]
 }
