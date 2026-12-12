@@ -1,0 +1,6 @@
+# Agent-facing facts served from paubox.com (setup.md now; pricing.md and
+# llms.txt once they move here) need Engineering approval. Enable "Require
+# review from Code Owners" in the main branch protection rule to enforce it.
+/setup.md     @Paubox/engineering
+/pricing.md   @Paubox/engineering
+/llms.txt     @Paubox/engineering
