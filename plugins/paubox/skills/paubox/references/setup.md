@@ -14,7 +14,15 @@ If you can't reach their DNS provider, they also publish the DNS records you giv
 - MCP: `validate_credentials` (no parameters) makes a live check and returns a masked key, or says what's wrong.
 - CLI: `paubox auth status`, or `paubox doctor` for a fuller check.
 
-## 2. Add the sending domain
+## 2. Send a test from the sandbox first
+
+Before touching DNS, prove the integration works. Send from the sandbox address `onboarding@paubox.dev` to the email address on the Paubox account. It delivers for real, needs no verified domain, allows up to 100 emails a day, and needs a key that isn't restricted to a domain (**All Domains** when the key is created). See `sending.md`.
+
+If the person is creating a key in Settings > API Keys, ask them to choose **All Domains** so the sandbox works now and the same key works after the domain is verified.
+
+## 3. Add the sending domain
+
+To send to anyone other than the account's own address, or more than 100 a day, the account needs its own verified domain.
 
 Needs a **full-access** key. Use whichever you have:
 
@@ -36,11 +44,11 @@ Adding a domain that's already there returns it again (`200` instead of `201`), 
 - **DMARC is recommended** and never blocks verification.
 - The SPF `value` already merges the domain's current SPF record with Paubox's include. **Replace** the existing SPF record with it. Never publish a second `v=spf1` record. For more on SPF and DMARC, load the `hipaa-email` skill's `references/dns-authentication.md`.
 
-## 3. Publish the records
+## 4. Publish the records
 
 If you have the DNS provider's API (Cloudflare, Route 53 and so on) and the person's approval, publish each record exactly as returned. Otherwise give the person the records as a table of host, type and value, and wait.
 
-## 4. Verify
+## 5. Verify
 
 - MCP: `verify_sending_domain` with `id`, then `get_sending_domain` with `id` for the result.
 - CLI: `paubox domains verify <id>`, then `paubox domains get <id>`.
@@ -62,11 +70,11 @@ A failed domain has a domain-level `failure_reason`:
 - `verification_timed_out`: the records weren't found within 72 hours. Fix them and verify again.
 - `records_missing`: the domain was verified, but a required record is gone. Sending from it stops 72 hours after the record disappears unless it comes back.
 
-## 5. Test while DNS propagates
+## 6. Switch `from` to the verified domain
 
-Send from the sandbox address `onboarding@paubox.dev`. It delivers for real, but only to the email address on the Paubox account, up to 100 emails a day, and needs a key that isn't restricted to a domain (**All Domains** when the key is created). See `sending.md`.
+Once the domain is `verified`, change `from` to an address on it and send to any recipient.
 
-## 6. Optional: inbound mail and webhooks
+## 7. Optional: inbound mail and webhooks
 
 - Inbound: MCP `create_receiving_domain` (optional `slug`) creates a domain under `inbound.paubox.email` with DNS set up automatically. Then `create_receiving_mailbox`. See `status-and-webhooks.md`.
 - Delivery events: MCP `create_webhook_endpoint`, `paubox webhooks create`, or `POST /webhook_endpoints`. See `status-and-webhooks.md`.
