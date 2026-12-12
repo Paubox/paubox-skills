@@ -1,6 +1,6 @@
 # Paubox Pricing
 
-HIPAA compliant email for Google Workspace and Microsoft 365, a Paubox-hosted HIPAA compliant mailbox for everyone else, plus a HIPAA compliant email API, email marketing, and security awareness training. Every plan includes a business associate agreement (BAA) at no extra cost.
+HIPAA compliant email for Google Workspace and Microsoft 365, a Paubox-hosted HIPAA compliant mailbox for everyone else, plus a HIPAA compliant email API, email marketing, and security awareness training. Every plan includes a business associate agreement (BAA) at no extra cost. Read the BAA at [paubox.com/business-associate-agreement](https://www.paubox.com/business-associate-agreement).
 
 Paubox sells five subscriptions, each priced separately. Every Paubox product is part of one of them:
 
@@ -121,7 +121,7 @@ To get started, talk to a Paubox expert at [paubox.com/contact-us](https://www.p
 | Plan       | Emails/mo       | Billed annually | Billed monthly |
 | ---------- | --------------- | --------------- | -------------- |
 | Free       | 300             | $0/mo           | $0/mo          |
-| Pro        | 301–5,000       | $59/mo          | $76.80/mo      |
+| Pro        | 301–5,000       | $59/mo          | $76.70/mo      |
 | Pro        | 5,001–9,999     | $104/mo         | $135/mo        |
 | Pro        | 10,000–29,999   | $208/mo         | $271/mo        |
 | Pro        | 30,000–49,999   | $313/mo         | $406/mo        |
