@@ -39,7 +39,6 @@ Ask everything in one message. Suggest a default for each question so the person
 
 Also tell the person:
 - You will send a first test email from the Paubox sandbox address before any DNS work, so they can see a working send in their own inbox within minutes.
-- New accounts are reviewed for **24 hours** after signup. During that window, sends from their own domain return `403 Account Under Review`, but sends from the sandbox address work. Everything else can be set up in the meantime.
 - The Email API free tier is 300 emails a month and **includes a BAA**. Over that, the account moves to a paid tier automatically. Prices: https://www.paubox.com/pricing.md
 - If they plan to put PHI into *your* context (for example, asking you to send a specific patient's results), they need a BAA with your AI provider as well. Paubox's BAA covers email delivery, not your context window.
 
@@ -85,7 +84,7 @@ Before any DNS work, prove the connection works end to end. Every account can se
 - Needs the All Domains key from Step 3b.
 - Delivery is real. Ask the person to confirm the email arrived, and check its status with the `sourceTrackingId`.
 
-Get approval before this first send. The sandbox works during the 24-hour account review, so a brand-new account can do this test right away.
+Get approval before this first send. A brand-new account can do this test right away.
 
 ## Step 5: Verify the sending domain
 
@@ -137,13 +136,13 @@ The sandbox only reaches the person's own inbox. To send to anyone else, or more
 
 ## Step 7: Test and report
 
-1. **Send through the real code path**, not a one-off curl, once the domain is verified and the 24-hour review is over. Send to an address the person controls.
+1. **Send through the real code path**, not a one-off curl, once the domain is verified. Send to an address the person controls.
 2. **Check status** with the `sourceTrackingId` (MCP `check_email_status`, CLI `paubox status <id>`, or the API).
 3. **Check the content:** no unfilled template variables, links work, the from name and address are right, and there's no PHI in the subject.
 4. **Check failure handling:** confirm that a 4xx error is surfaced and a 5xx error is retried.
 5. **Report to the person** in this format:
   - **Done:** what you set up (sandbox test, domain, keys by name and scope, code changes, webhooks)
-  - **Waiting on:** anything pending, such as DNS propagation, the 24-hour review, or a dashboard step
+  - **Waiting on:** anything pending, such as DNS propagation or a dashboard step
   - **Next:** at most two recommended next steps
 
 ## If something goes wrong
@@ -152,10 +151,9 @@ Work through these in order. Stop as soon as one explains the problem:
 
 1. Status page: https://status.paubox.com
 2. Match the error code and message against https://docs.paubox.com/email-api/errors.md
-3. `403 Account Under Review`: the account is less than 24 hours old. Wait. Sends from the sandbox address still work in the meantime.
-4. `403 Sandbox Recipient Not Allowed`: a send from `onboarding@paubox.dev` went to someone other than the account's own address. Verify a domain to send to others.
-5. Check the message's status by `sourceTrackingId`.
-6. Check that the key's scope and domain match what you're calling and sending from (`validate_credentials` or `paubox auth status`). The sandbox needs a key that isn't restricted to a domain.
+3. `403 Sandbox Recipient Not Allowed`: a send from `onboarding@paubox.dev` went to someone other than the account's own address. Verify a domain to send to others.
+4. Check the message's status by `sourceTrackingId`.
+5. Check that the key's scope and domain match what you're calling and sending from (`validate_credentials` or `paubox auth status`). The sandbox needs a key that isn't restricted to a domain.
 
 If you still need help:
 - **To contact support,** draft the request and have the person send it to support@paubox.com. You can't open tickets or check on them, and replies go to the person's email. Start the draft with "Drafted by an AI agent", then give the problem in one sentence, the `sourceTrackingId` values, timestamps in UTC, what you tried, and what the docs didn't cover. Leave out PHI, message bodies, recipient lists, and API keys.
