@@ -4,7 +4,7 @@
 
 The person has to do two things:
 
-1. **Create the account** at https://www.paubox.com/pricing/paubox-email-api (free tier, BAA included). A person accepts the terms and the BAA.
+1. **Create the account** at https://www.paubox.com/pricing/paubox-email-api (free tier, BAA included). A person accepts the terms and the BAA (a checkbox at checkout; the text is at https://www.paubox.com/business-associate-agreement). Give them the link before they sign up.
 2. **Give you access, once.** Either they approve the MCP connection with **Sign In with Paubox** (a Paubox account admin approves it, which creates a key just for that connection), or they create a key in Settings > API Keys and put it in your environment as `PAUBOX_API_KEY`. Never ask for the key in chat.
 
 If you can't reach their DNS provider, they also publish the DNS records you give them. Everything else you can do yourself. Ask before changing DNS.
