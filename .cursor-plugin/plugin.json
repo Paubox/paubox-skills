@@ -2,7 +2,7 @@
   "name": "paubox",
   "displayName": "Paubox",
   "description": "Skills and MCP server for Paubox, HIPAA compliant, HITRUST r2 certified email for healthcare: sending, receiving, secure forms, and healthcare email best practices.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "logo": "assets/app-icon.svg",
   "author": {
     "name": "Paubox",

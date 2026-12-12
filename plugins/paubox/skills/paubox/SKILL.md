@@ -4,7 +4,7 @@ description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 c
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.0"
+  version: "0.4.1"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -118,8 +118,8 @@ Details are in `references/errors-and-retries.md`.
 Only two steps need the person: creating the account (they accept the terms and the BAA), and giving you access once, by approving the MCP connection with Sign In with Paubox or by putting a key in your environment. You can do the rest yourself, with their approval for DNS changes:
 
 - Check access with `validate_credentials` (MCP).
-- Add the sending domain (`add_sending_domain`, `paubox domains add`, or `POST /domains`; needs a full-access key), publish the DKIM and SPF records it returns, then verify and read back each record's status.
-- Test from the sandbox sender `onboarding@paubox.dev` while DNS propagates.
+- Send a first test from the sandbox sender `onboarding@paubox.dev` to the account's own email address. No domain is needed, but the key must not be restricted to a domain (**All Domains**).
+- Then add the sending domain (`add_sending_domain`, `paubox domains add`, or `POST /domains`; needs a full-access key), publish the DKIM and SPF records it returns, verify, read back each record's status, and switch `from` to the verified domain.
 
 Details are in `references/setup.md`. The agent setup guide at https://www.paubox.com/setup.md covers the same flow with approval gates for the person.
 
