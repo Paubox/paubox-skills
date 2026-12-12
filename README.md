@@ -30,9 +30,17 @@ You sign in the first time Claude uses a Paubox tool: a "Configure Paubox" page 
 
 Planned: `paubox-setup` (built from [`setup.md`](./setup.md)), `migrate-to-paubox`, `paubox-agent-inbox`, `paubox-forms`, and `paubox-cli` (to be synced from the CLI repo).
 
-## Agent setup guide
+## Files served from paubox.com
 
-[`setup.md`](./setup.md) is the source of the agent setup guide served at https://www.paubox.com/setup.md. Edit it here, not in HubSpot. Until a sync is in place, after a change merges, replace `agent-files/setup.txt` in HubSpot File Manager with this file (paubox.com/setup.md proxies to it).
+These files are the source of the agent-facing files on paubox.com. Edit them here, not in HubSpot. HubSpot proxies each URL to a file in File Manager under `agent-files/`; until a sync is in place, after a change merges, replace that file with the one from this repo.
+
+| File | Served at | HubSpot file |
+| :-- | :-- | :-- |
+| [`setup.md`](./setup.md) | https://www.paubox.com/setup.md | `agent-files/setup.txt` |
+| [`pricing.md`](./pricing.md) | https://www.paubox.com/pricing.md | `agent-files/pricing.txt` |
+| [`llms.txt`](./llms.txt) | https://www.paubox.com/llms.txt | `agent-files/llms.txt` |
+
+`pricing.md` and `llms.txt` are Engineering-owned facts files: pb_agent_visibility grades AI answers against them. Prices must match the pricing pages and billing.
 
 ## Talks
 
