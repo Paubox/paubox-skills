@@ -1,6 +1,6 @@
 # Paubox
 
-> Paubox is a leader in HIPAA compliant email security for healthcare organizations across the United States. Trusted by more than 9,000 healthcare organizations, Paubox works with your existing platform to secure every email sent and received — no portals, passwords, or plugins required. The product suite includes Paubox Email Suite (outbound encryption, inbound threat protection, archiving, and DLP), Paubox Mailbox (a Paubox-hosted HIPAA compliant email address for people without Google Workspace or Microsoft 365), Paubox Security Awareness Training (phishing simulations for staff), Paubox Marketing (HIPAA compliant email campaigns), Paubox Forms (secure patient data collection), and the Paubox Email API for developers. Paubox is HITRUST certified and holds multiple patents on its email encryption approach. This file contains product documentation, developer API references, and Paubox's original research database on healthcare email security.
+> Paubox is a leader in HIPAA compliant email security for healthcare organizations across the United States. Trusted by more than 9,000 healthcare organizations, Paubox works with your existing platform to secure every email sent and received — no portals, passwords, or plugins required. The product suite includes Paubox Email Suite (outbound encryption, inbound threat protection, archiving, and DLP), Paubox Mailbox (a Paubox-hosted HIPAA compliant email address for people without Google Workspace or Microsoft 365), Paubox Security Awareness Training (phishing simulations for staff), Paubox Marketing (HIPAA compliant email campaigns), Paubox Forms (secure patient data collection), and the Paubox Email API, Forms API, Marketing API, CLI, and MCP Server for developers and AI agents. Paubox is HITRUST certified and holds multiple patents on its email encryption approach. This file contains product documentation, developer API references, and Paubox's original research database on healthcare email security.
 
 Paubox Email Suite is the core HIPAA compliant email product for healthcare organizations — works inside Gmail and Microsoft Outlook with no plugins, portals, or passwords required. Three plans: Standard (outbound encryption, SPF/DKIM/DMARC, calendar invites, forms, BAA, 99.99% SLA), Plus (adds AI-powered inbound threat protection: phishing, BEC, malware, QR code scanning, ExecProtect+, voicemail transcription), Premium (adds archiving and DLP). HITRUST certified. Customers include mental health practices, specialty clinics, hospitals, home health agencies, pharmaceutical companies, and medical device companies.
 
@@ -14,13 +14,28 @@ Does a healthcare provider need a HIPAA compliant email marketing platform? Yes,
 
 Paubox Forms is a HIPAA compliant online form builder included free with any paid Paubox subscription — supports intake forms, consent forms, file uploads (up to 150 MB per web form submission, or 250 MB per Forms API request), and e-signatures.
 
-Paubox APIs allow developers to programmatically send HIPAA compliant encrypted email without recipient portals or passwords. The Email API supports REST and SMTP (host: smtp.paubox.com, port 587, 465, or 25), API key authentication, a free tier of 300 emails/month, and 10 official SDKs: C#, Go, Java, Node.js, Perl, PHP, Python, Rails, Ruby, and Rust. Paubox also offers a CLI and an MCP Server that gives AI assistants HIPAA compliant email and forms tools. The Marketing API covers subscribers, lists, campaigns, drip sequences, and analytics. For technical questions, start with the [developer documentation index](https://docs.paubox.com/llms.txt).
+Paubox APIs allow developers and AI agents to programmatically send and receive HIPAA compliant encrypted email without recipient portals or passwords. The Email API supports REST and SMTP (host: smtp.paubox.com, port 587, 465, or 25), API key authentication, a free tier of 300 emails/month, and 10 official SDKs: C#, Go, Java, Node.js, Perl, PHP, Python, Rails, Ruby, and Rust. It covers single and bulk sends, attachments, scheduled sends (up to 30 days ahead, with reschedule and cancel), Handlebars dynamic templates, delivery and open tracking, webhook endpoint management, and receiving inbound email (provision receiving domains and mailboxes, then read messages and download attachments). The Forms API creates, manages, and exports HIPAA compliant forms and submissions (CSV, PDF, and signature images). The Marketing API covers subscribers, subscriptions and opt-outs, lists, campaigns, drip sequences, and analytics. The Paubox CLI (npm or Homebrew) sends email and manages forms, receiving, and webhooks from the terminal. The Paubox MCP Server gives AI assistants such as Claude and Cursor 50 tools across email, scheduling, receiving, Forms, Email Marketing, and webhooks, over HTTP at https://mcp.paubox.com or stdio via `npx @paubox/mcp`. For technical questions, start with the [developer documentation index](https://docs.paubox.com/llms.txt).
 
-Paubox publishes monthly original research reports on healthcare email security and HIPAA compliance, derived from primary surveys of healthcare IT leaders. Key statistics: 170 email-related breaches in healthcare in 2025 (20% increase from 2024), affecting 2.5 million individuals. 60% of healthcare orgs admit email security is inadequate. 89% of IT leaders say AI is critical for threat detection but only 44% use it. 85% suspect staff use unauthorized AI tools but only 26% have visibility. Average healthcare data breach cost: $10.93 million. Machine-readable research database: https://www.paubox.com/hubfs/Report%20Assets/paubox-research-db.json
+Paubox publishes original research on healthcare email security, HIPAA compliance, and AI in healthcare, from primary surveys of healthcare IT and security leaders and analysis of breaches reported to HHS. Key statistics: Healthcare organizations reported 170 email-related breaches to HHS OCR in 2025, fewer than the year before, affecting 2.5 million individuals. In a March 2026 survey of 170 healthcare IT and security leaders, 58% reported an email-related breach in the past 24 months, and 44% believe their email practices comply with HIPAA but have not been audited recently. In a July 2026 survey of 151 healthcare leaders at organizations using AI coding assistants, 74% of IT and security leaders (n=117) have found an AI-built tool handling PHI without IT or security knowing. Research reports: https://www.paubox.com/research. One-page data briefs on single findings: https://www.paubox.com/research/data-briefs. Machine-readable research database (reports, data briefs, and 120+ citable statistics): https://www.paubox.com/hubfs/Report%20Assets/paubox-research-db.json
 
 ## Pricing
 
 - [Pricing for all Paubox products](https://www.paubox.com/pricing.md): Machine-readable pricing for Email Suite, Mailbox, Security Awareness Training, Email API, Marketing, and Forms, billed monthly and annually
+
+## Setup, signup, and onboarding
+
+- [Setup guide for agents](https://www.paubox.com/setup.md): Step-by-step guide for AI agents setting up Paubox for a person: signup, connecting through the MCP server, CLI, or API key, verifying the sending domain, and building and testing email, marketing, inbound, and forms
+- [Agent onboarding skill](https://www.paubox.com/agent-onboarding/SKILL.md): Skill for AI agents that takes a person from picking the right Paubox product to a confirmed first HIPAA compliant email: signup, sending domain, connecting to Paubox, and the first send
+- [Email API setup](https://www.paubox.com/setup/email-api.md): Sign up for and set up the Paubox Email API
+- [Email Suite setup for Google Workspace](https://www.paubox.com/setup/google-workspace.md): Set up Paubox Email Suite with Google Workspace
+- [Email Suite setup for Microsoft 365](https://www.paubox.com/setup/microsoft-365.md): Set up Paubox Email Suite with Microsoft 365
+- [Connect Paubox to Claude](https://www.paubox.com/setup/mcp/claude.md): Connect the Paubox MCP server to Claude
+- [Connect Paubox to Claude Code](https://www.paubox.com/setup/mcp/claude-code.md): Connect the Paubox MCP server to Claude Code
+- [Connect Paubox to ChatGPT](https://www.paubox.com/setup/mcp/chatgpt.md): Connect the Paubox MCP server to ChatGPT
+- [Connect Paubox to Gemini](https://www.paubox.com/setup/mcp/gemini.md): Connect the Paubox MCP server to Gemini
+- [Connect Paubox to Microsoft 365 Copilot](https://www.paubox.com/setup/mcp/copilot.md): Connect the Paubox MCP server to Microsoft 365 Copilot
+- [Connect Paubox to Cursor or Windsurf](https://www.paubox.com/setup/mcp/cursor-windsurf.md): Connect the Paubox MCP server to Cursor or Windsurf
+- [Agent skills index](https://www.paubox.com/.well-known/agent-skills/index.json): Installable Paubox agent skills (paubox and hipaa-email) in Agent Skills Discovery format
 
 ## Use cases
 
@@ -77,9 +92,16 @@ Paubox publishes monthly original research reports on healthcare email security 
 
 ## Paubox Email API
 
+- [Product page](https://www.paubox.com/products/paubox-email-api): HIPAA compliant transactional email API overview, plans, and features
 - [Quickstart guide](https://docs.paubox.com/email-api/quickstart.md): Send your first HIPAA compliant email with the Paubox Email API in under 5 minutes
 - [General information](https://docs.paubox.com/email-api.md): Base URL, authentication, date formats, and response codes
 - [Authentication](https://docs.paubox.com/email-api/authentication.md): Find your API key and pass it in requests, plus key rotation best practices
+- [Send a message](https://docs.paubox.com/email-api/messages.md): Send a single email with cc, bcc, custom headers, attachments, and tracking overrides
+- [Send bulk messages](https://docs.paubox.com/email-api/bulk-messages.md): Send multiple messages in one request
+- [Attachments](https://docs.paubox.com/email-api/attachments.md): Attachment fields and Base64 content, with REST API, SDK, and CLI examples
+- [Scheduled send](https://docs.paubox.com/email-api/scheduled-send/schedule.md): Schedule an email up to 30 days ahead, then check, reschedule, or cancel it
+- [Dynamic templates](https://docs.paubox.com/email-api/dynamic-templates-guide.md): Reusable Handlebars templates for personalized messages
+- [Receiving email](https://docs.paubox.com/email-api/receiving.md): Provision receiving domains and mailboxes, and retrieve inbound email and attachments programmatically
 - [SMTP API](https://docs.paubox.com/email-api/smtp.md): Send over SMTP via smtp.paubox.com on port 587, 465, or 25, with TLS options and rate limits
 - [Webhooks](https://docs.paubox.com/email-api/webhooks.md): Real-time events for delivery, opens, failures, and inbound mail, with payloads, retries, and signature verification
 - [Limits and overage rates](https://docs.paubox.com/email-api/limits.md): Sending limits, rate limits, and overage pricing
@@ -90,21 +112,44 @@ Paubox publishes monthly original research reports on healthcare email security 
 - [Migrate from Mailgun](https://docs.paubox.com/email-api/migrate-from-mailgun.md): Switch from Mailgun to the Paubox Email API
 - [Migrate from Postmark](https://docs.paubox.com/email-api/migrate-from-postmark.md): Switch from Postmark to the Paubox Email API
 - [Migrate from Resend](https://docs.paubox.com/email-api/migrate-from-resend.md): Switch from Resend to the Paubox Email API
-- [Paubox CLI](https://docs.paubox.com/cli/index.md): Send HIPAA compliant email and manage Paubox Forms from the terminal
-- [Paubox MCP Server](https://docs.paubox.com/mcp-server/index.md): HIPAA compliant email and forms tools for AI assistants through the Model Context Protocol
+
+## Paubox Forms API
+
+- [Overview](https://docs.paubox.com/forms/index.md): Build, host, and process HIPAA compliant forms inside your application
+- [Authentication](https://docs.paubox.com/forms/authentication.md): Authenticate with an API key that has the forms scope
+- [Submit a form response](https://docs.paubox.com/forms/submit-form.md): Submit a respondent's answers and file attachments, up to 250 MB per request
+- [List form submissions](https://docs.paubox.com/forms/list-submissions.md): Retrieve submissions for a form, with CSV and PDF export endpoints
 
 ## Paubox Marketing API
 
 - [Overview](https://docs.paubox.com/marketing.md): Base URL, authentication, core concepts, and conventions for the Marketing API
 - [Campaign mailings](https://docs.paubox.com/marketing/campaigns.md): Create, send, schedule, and test campaign emails
+- [Create a campaign](https://docs.paubox.com/marketing/campaigns/create.md): Create a campaign mailing with the Marketing API
+- [Send a test email](https://docs.paubox.com/marketing/campaigns/send-test-email.md): Send a one-off preview of a campaign mailing to a single address before sending it to a list
 - [Drip campaigns](https://docs.paubox.com/marketing/drip-campaigns.md): Manage, start, and pause automated drip sequences
 - [Subscribers](https://docs.paubox.com/marketing/subscribers.md): Create, update, and bulk manage subscriber records
+- [Subscriptions](https://docs.paubox.com/marketing/subscriptions.md): List-level subscriptions, unsubscribes, and global opt-outs
 - [Subscription lists](https://docs.paubox.com/marketing/lists.md): Create and manage lists
 - [Tracking links](https://docs.paubox.com/marketing/tracking-links.md): Every link in a campaign send, with its tracking info
 - [Campaign analytics](https://docs.paubox.com/marketing/analytics/campaigns.md): Stats on campaigns sent
 
+## Paubox CLI
+
+- [Paubox CLI](https://docs.paubox.com/cli/index.md): Send HIPAA compliant email and manage Paubox Forms from the terminal
+- [Quickstart](https://docs.paubox.com/cli/quickstart.md): Install, authenticate, and send your first email in under five minutes
+- [Installation](https://docs.paubox.com/cli/installation.md): Install the Paubox CLI with npm or Homebrew, then verify the install
+- [Commands](https://docs.paubox.com/cli/commands.md): Every command, including send, schedule, status, receiving, forms, and webhooks
+
+## Paubox MCP Server
+
+- [Paubox MCP Server](https://docs.paubox.com/mcp-server/index.md): 50 HIPAA compliant tools for AI assistants across email, scheduling, receiving, Forms, Email Marketing, and webhooks
+- [Quickstart](https://docs.paubox.com/mcp-server/quickstart.md): Connect Claude, Claude Desktop, Claude Code, Cursor, or any MCP-compatible client
+- [MCP tools](https://docs.paubox.com/mcp-server/tools.md): Parameter reference for every tool
+- [Authentication](https://docs.paubox.com/mcp-server/authentication.md): Connect with the OAuth connector, a request header, or an environment variable
+
 ## Research Reports
 
+- [Paubox research](https://www.paubox.com/research): All Paubox research reports on healthcare email security, HIPAA, and AI
 - [The Healthcare Email Security Report (March 2025)](https://www.paubox.com/hubfs/Report%20Assets/2025-03-07_REPORT_StateofSecurity.pdf): Email security, phishing, breach causes, encryption, HIPAA
 - [Healthcare Email Security Report — Executive Summary (March 2025)](https://www.paubox.com/hubfs/Report%20Assets/2025-03-07_REPORT_StateofSecurity_Exec.pdf): Executive summary of the March 2025 report
 - [60% of Healthcare Orgs Admit Email Security Failure (April 2025)](https://www.paubox.com/hubfs/Report%20Assets/IT%20Survey%20Report/2025-03-31_REPORT_The%20hidden%20cost%20of%20inaction-3.pdf): Email security inadequacy, PHI exposure, IT infrastructure, operational burden
@@ -120,27 +165,50 @@ Paubox publishes monthly original research reports on healthcare email security 
 - [2025 Mid-Year Breach Report (September 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202509.MidYearBreachRecap/RPT.202508.MidYearBreachRecap.pdf): Breach analysis, breach landscape, SMB vulnerability, enterprise healthcare risk
 - [Mid-Year Breach Report — Executive Summary (September 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202509.MidYearBreachRecap/RPT.202508.MidYearBreachRecap%20ES.pdf): Executive summary of the mid-year breach report
 - [Shadow AI Is Outpacing Healthcare Email Security (October 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202510.ShadowAI/RPT.202510.ShadowAI.pdf): Shadow AI, unauthorized AI tools, AI governance, compliance risk, visibility gaps
+- [Shadow AI Is Outpacing Healthcare Email Security: report page](https://www.paubox.com/resources/shadow-ai-is-outpacing-healthcare-email-security): Summary, key findings, and downloads for the report
 - [Shadow AI Report — Executive Summary (October 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202510.ShadowAI/RPT.202510.ShadowAI%20ES.pdf): Executive summary of the shadow AI report
 - [What Healthcare Gets Wrong About HIPAA and Email Security (November 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202511.HIPAACompliance/RPT.202511.HIPAACompliance.pdf): HIPAA requirements, compliance failures, 2025 regulation changes, email compliance
+- [What Healthcare Gets Wrong About HIPAA and Email Security: report page](https://www.paubox.com/resources/what-healthcare-gets-wrong-about-hipaa-and-email-security): Summary, key findings, and downloads for the report
 - [HIPAA Compliance Report — Executive Summary (November 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202511.HIPAACompliance/RPT.202511.HIPAACompliance%20ES.pdf): Executive summary of the HIPAA compliance report
 - [Healthcare Email Security Certificate Crisis (December 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202512.Certificates/RPT.202511.Certificates.pdf): TLS certificates, encryption failures, Microsoft, Google, certificate expiration risks
+- [Healthcare Email Security Certificate Crisis: report page](https://www.paubox.com/resources/healthcares-email-security-certificate-crisis): Summary, key findings, and downloads for the report
 - [Certificate Crisis — Executive Summary (December 2025)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202512.Certificates/RPT.202511.Certificates%20ES.pdf): Executive summary of the certificate crisis report
 - [Top 3 Healthcare Attacks in 2025 and How to Defend Against Them (January 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202601.TopAttacks/RPT.202601.TopAttacks.pdf): Phishing, BEC, vendor risk, credential theft, attack defense strategies
 - [Top 3 Attacks Report — Executive Summary (January 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202601.TopAttacks/RPT.202601.TopAttacks%20ES.pdf): Executive summary of the top attacks report
 - [2026 Healthcare Email Security Report (February 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202602.HealthcareEmailSecurity/RPT.202602.HealthcareEmailSecurity.pdf): 2025 breach data, Microsoft 365 risk, vendor risk, email security trends, predictions
+- [2026 Healthcare Email Security Report: report page](https://www.paubox.com/resources/the-2026-healthcare-email-security-report): Summary, key findings, and downloads for the report
 - [2026 Report — Executive Summary (February 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202602.HealthcareEmailSecurity/RPT.202602.HealthcareEmailSecurity%20ES.pdf): Executive summary of the 2026 healthcare email security report
 - [Healthcare's Email Security Maturity Gap (April 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202604.MaturityIndex/RPT.202604.MaturityIndex.pdf): Maturity benchmarking, encryption gap, portal friction, AI email attacks, perception vs. performance, 170 healthcare IT leaders
+- [Healthcare's Email Security Maturity Gap: report page](https://www.paubox.com/resources/healthcare-email-security-maturity-index-2026): Summary, key findings, and downloads for the report
 - [Maturity Gap Report — Executive Summary (April 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202604.MaturityIndex/RPT.202604.MaturityIndex.ExecutiveSummary.pdf): Executive summary of the Healthcare Email Security Maturity Index
 - [How Amazon SES puts PHI at risk (June 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202606.AmazonSES/RPT.202605.AmazonSESv2.pdf): Amazon SES, TLS encryption, certificate validation, plaintext delivery, transactional email, PHI exposure
+- [How Amazon SES puts PHI at risk: report page](https://www.paubox.com/research/how-amazon-ses-puts-phi-at-risk): Summary, key findings, and downloads for the report
 - [Amazon SES Report — Executive Summary (June 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202606.AmazonSES/RPT.202605.AmazonSES.ExecutiveSummary.pdf): Executive summary of the Amazon SES PHI risk report
 - [The 2026 benchmark for building with AI in healthcare (August 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202608.AIBuildBenchmark/RPT.202608.AIBuildBenchmark.pdf): AI-assisted development, AI coding assistants, citizen developers, patient-facing AI, MCP servers, API integrations, 151 healthcare leaders
+- [The 2026 benchmark for building with AI in healthcare: report page](https://www.paubox.com/research/2026-benchmark-building-with-ai-in-healthcare): Summary, key findings, and downloads for the report
 - [AI Build Benchmark — Executive Summary (August 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202608.AIBuildBenchmark/RPT.202608.AIBuildBenchmark.ExecutiveSummary.pdf): Executive summary of The 2026 benchmark for building with AI in healthcare
 - [The CISO's guide to healthcare AI governance (October 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202610.AIGovernance/RPT.202610.AIGovernance.FullReport.pdf): AI governance, AI-assisted development, AI coding assistants, PHI exposure, shadow IT, BAAs, HIPAA risk analysis, 151 healthcare leaders
+- [The CISO's guide to healthcare AI governance: report page](https://www.paubox.com/research/2026-cisos-guide-to-healthcare-ai-governance): Summary, key findings, and downloads for the report
 - [AI Governance Report — Executive Summary (October 2026)](https://www.paubox.com/hubfs/Report%20Assets/RPT.202610.AIGovernance/RPT.202610.AIGovernance.ExecutiveSummary.pdf): Executive summary of The CISO's guide to healthcare AI governance
+
+## Data Briefs
+
+- [Paubox data briefs](https://www.paubox.com/research/data-briefs): One-page briefs, each on a single finding from Paubox survey research, paired with current news
+- [Healthcare email compliance often rests on belief without a recent audit (December 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202612.brief.compliance-unaudited-email-risk-analysis.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 44% said they believe their organization's email practices comply with HIPAA but have not been audited recently.
+- [PHI exposure through AI assistants connected to healthcare systems (December 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202612.brief.it-director-ai-assistant-phi-exposure.pdf): Paubox July 2026 survey of 151 healthcare leaders at organizations that use AI coding assistants: 82% of IT and security leaders (n=117) said their organization connects AI assistants to internal systems or applications through Model Context Protocol (MCP) servers or connections at least moderately.
+- [Fake secure-message links targeting healthcare staff (November 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202611.brief.security-team-secure-message-phishing.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 94% said their encrypted email process requires recipients to log into a portal or create an account to read messages at least some of the time.
+- [Email breach detection and alert tuning for healthcare CISOs (November 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202611.brief.ciso-untuned-email-detection.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 60% of IT and security executives (CIO, CTO, CISO or VP, n=45) rated their organization's ability to detect an email security breach in real time as "Excellent," compared with 36% of IT and security managers (n=59).
+- [Phishing defense beyond DMARC for healthcare IT directors (November 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202611.brief.it-director-dmarc-passing-phishing.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 18% use link or URL rewriting and sandboxing for inbound email, fewer than use six other inbound email security measures; among IT directors the figure is 15%.
+- [Mitigating calendar-invite phishing risk for healthcare security teams (October 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202610.brief.security-team-calendar-invite-phishing.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 39% said their organization is heavily reliant on its email platform's built-in security features as its primary layer of defense.
+- [Email breach workload for healthcare IT directors (October 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202610.brief.it-director-email-breach-workload.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 48% at organizations with an email-related breach in the past 24 months said the operational burden of email security delayed or deprioritized other IT security projects, compared with 19% at organizations with no breach.
+- [AI-built tool governance for healthcare CISOs (October 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202610.brief.ciso-ai-built-tools.pdf): Paubox July 2026 survey of 151 healthcare leaders at organizations that use AI coding assistants: 74% of IT and security leaders (n=117) said their organization has discovered an AI-built tool that handled PHI without the knowledge of IT or security teams.
+- [Email incident response for healthcare security teams (October 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202610.brief.security-team-email-tabletop.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 39% did not have a documented, tested, and regularly updated incident response plan that specifically covers email security breaches.
+- [Outbound email encryption for healthcare IT directors (October 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202610.brief.it-director-encryption-proof.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 73% of organizations that rely on senders to trigger encryption reported an email-related breach in the past 24 months, compared with 52% of organizations that encrypt all outbound email by default.
+- [The healthcare CISO's guide to vendor vetting (October 2026)](https://www.paubox.com/hubfs/data%20briefs/RB.202610.brief.ciso-vendor-vetting.pdf): Paubox March 2026 survey of 170 healthcare IT and security leaders: 56% of mid-market respondents (51 to 3,000 employees, n=135) said a business associate's or vendor's email security practices directly contributed to a breach or security incident at their organization.
 
 ## Optional
 
 - [GitHub SDKs](https://github.com/paubox): Open source SDKs for the Paubox Email API
-- [Paubox MCP Server](https://mcp.paubox.com): MCP server for AI agents to send HIPAA compliant email
+- [Paubox MCP Server endpoint](https://mcp.paubox.com): Hosted MCP server giving AI agents HIPAA compliant email, receiving, Forms, Email Marketing, and webhook tools
 - [Support](https://support.paubox.com): Paubox help center and support documentation
 - [Main site](https://www.paubox.com): Paubox homepage
