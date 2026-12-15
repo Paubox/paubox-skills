@@ -1,6 +1,6 @@
 # Paubox Skills
 
-Agent skills and an MCP server for [Paubox](https://www.paubox.com), HIPAA compliant, HITRUST r2 certified email for healthcare. The skills follow the [Agent Skills](https://agentskills.io) format, and the repo works as a plugin for Claude Code, Cursor, and any [Agent Plugins](https://agent-plugins.org) client.
+Agent skills and an MCP server for [Paubox](https://www.paubox.com), HIPAA compliant, HITRUST r2 certified email for healthcare. The skills follow the [Agent Skills](https://agentskills.io) format, and the repo works as a plugin for Claude Code, Cursor, Gemini, Grok Build, and any [Agent Plugins](https://agent-plugins.org) client.
 
 ## Install
 
@@ -26,6 +26,14 @@ gemini extensions install https://github.com/Paubox/paubox-skills
 ```
 
 The extension loads both skills and the Paubox MCP server. Run `/mcp auth paubox` to Sign In with Paubox. Antigravity CLI can import it as a plugin.
+
+Grok Build:
+
+```bash
+grok plugin install paubox --trust
+```
+
+Or type `/marketplace` in Grok Build, select **paubox** and press `i`. The plugin installs both skills and the Paubox MCP server, and the Sign In with Paubox page opens the first time Grok uses a Paubox tool.
 
 `npx skills add` installs the skills only. To use the MCP tools with it, add the server to your client as well: `https://mcp.paubox.com/mcp`.
 
@@ -65,6 +73,7 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 - Agent Plugins standard: `plugin.json` and `mcp.json` at the root, skills in `plugins/paubox/skills/`
 - Claude Code: `.claude-plugin/`
 - Cursor: `.cursor-plugin/`
+- Grok Build: `plugins/paubox/` with its `.claude-plugin/plugin.json`, listed in the [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) pinned to a commit SHA. After a release, open a PR there to bump the `sha`
 - Gemini Agent (Gemini Team and Enterprise): `.gemini-plugin/plugin.json`, with the MCP server in `.mcp.json`. Keep `.mcp.json` and `mcp.json` pointing at the same endpoint
 - Gemini CLI: `gemini-extension.json` and `GEMINI.md` at the root. `skills` at the root is a symlink to `plugins/paubox/skills/`, because Gemini CLI only loads skills from a root `skills/` folder. Listed in the [Gemini CLI extension gallery](https://geminicli.com/extensions/) through the `gemini-cli-extension` repo topic
 
