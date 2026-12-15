@@ -12,12 +12,9 @@ on:
       - "well-known/agent-skills/**"
       - "scripts/build_well_known.py"
       - ".github/workflows/well-known.yml"
+  # No paths filter on pull requests: "check" is a required status check on
+  # main, and a required check that never runs blocks the PR forever.
   pull_request:
-    paths:
-      - "plugins/paubox/skills/**"
-      - "well-known/agent-skills/**"
-      - "scripts/build_well_known.py"
-      - ".github/workflows/well-known.yml"
   workflow_dispatch:
 
 concurrency:
