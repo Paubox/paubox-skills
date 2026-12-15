@@ -52,6 +52,8 @@ You can't sign up for them. The person agrees to the terms and the BAA.
 
 ### 3b. Create a key
 
+If you'll connect through the Paubox MCP server (option 1 in 3c), the person doesn't create a key for that: Sign In with Paubox creates one for the connection. Create keys here for the CLI and app code.
+
 Keys are created in the dashboard (Settings > API Keys: https://next.paubox.com/settings/api_keys). A key doesn't need a verified domain, so have the person create one now. Ask them to choose:
 - Scope: **Paubox Email API**, plus **Paubox Forms** if the forms track is in use
 - Domain: **All Domains**. The sandbox sender in Step 4 only works with a key that isn't restricted to a domain.
@@ -65,7 +67,7 @@ After the domain is verified in Step 5, application code should get its own key 
 
 Use the first option that works in your environment:
 
-1. **Paubox MCP server (preferred in chat apps and IDEs).** Add `https://mcp.paubox.com/mcp` as a connector. The client shows a Paubox configuration form, and **the person** enters an API key there. The key travels with the connection, not through you. Docs: https://docs.paubox.com/mcp-server/quickstart.md
+1. **Paubox MCP server (preferred in chat apps and IDEs).** Add `https://mcp.paubox.com/mcp` as a connector and connect it. The Paubox approval page opens, and **the person**, who must be an admin of the Paubox account, uses **Sign In with Paubox**: they choose the scopes (**Email API** or **Marketing**, plus **Forms** with either) and the domain, and click **Approve**. Have them choose **All Domains** for the sandbox test in Step 4. Paubox creates a key for the connection, and the hosted connector doesn't accept a pasted key. The key travels with the connection, not through you. Docs: https://docs.paubox.com/mcp-server/quickstart.md
   - No MCP tool takes the key as a parameter, so it never passes through your context.
 2. **Paubox CLI (preferred in a terminal).** Ask the person to run these themselves, because `auth login` prompts for the key interactively and stores it in the OS keychain:
 ```bash
@@ -83,7 +85,7 @@ Before any DNS work, prove the connection works end to end. Every account can se
 - `from`: `onboarding@paubox.dev`
 - `recipients`: the email address on the person's Paubox account. Any other recipient returns `403 Sandbox Recipient Not Allowed`.
 - Up to 100 emails per account per day; past that, sends return `429 Daily Message Limit Reached` until midnight UTC.
-- Needs the All Domains key from Step 3b.
+- Needs the All Domains key from Step 3b, or an MCP connection approved for All Domains.
 - Delivery is real. Ask the person to confirm the email arrived, and check its status with the `sourceTrackingId`.
 
 Get approval before this first send. A brand-new account can do this test right away.
