@@ -58,7 +58,7 @@ Written talks that go with these skills:
 
 ## MCP server
 
-The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` (streamable HTTP). On first connect, your client shows a Paubox configuration form where you click Sign In with Paubox or enter an Email API key. The key travels with the connection, not through the model. Tools cover email (with idempotent sends), scheduling, sending domains, receiving, forms, marketing and webhooks. See the [MCP docs](https://docs.paubox.com/mcp-server/index.md).
+The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` (streamable HTTP). On first connect, your client shows a Paubox configuration form where you click Sign In with Paubox or enter an Email API key. The key travels with the connection, not through the model. Tools cover email (with idempotent sends), scheduling, sending domains, receiving, forms, webhooks and Marketing (contacts, segments, broadcasts, automations, templates and suppressions). See the [MCP docs](https://docs.paubox.com/mcp-server/index.md).
 
 ## Plugin manifests
 

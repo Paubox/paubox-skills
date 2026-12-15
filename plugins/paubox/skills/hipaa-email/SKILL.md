@@ -4,7 +4,7 @@ description: "Use when building, writing, or reviewing any email that a healthca
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.4"
+  version: "0.4.5"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
 ---
@@ -59,7 +59,7 @@ Whether an email counts as marketing under HIPAA is a compliance decision. Flag 
 
 - Appointment reminders, results notices, care instructions, refill reminders, and shipping updates are generally **treatment or operations** communications.
 - A communication that encourages the recipient to buy or use a product or service can be **marketing** under HIPAA, which generally requires the patient's written authorization. Flag it especially when a third party pays the organization for the communication, because that removes most of the exceptions.
-- Paubox Marketing supports personalized campaigns with PHI. Marketing email also needs a working unsubscribe link and a physical address (CAN-SPAM), and large senders need one-click unsubscribe to meet mailbox provider requirements. The sending organization is responsible for these. Get the person's approval for the audience and content before every send.
+- Marketing is part of the Paubox Email API and supports personalized campaigns with PHI. Marketing email also needs a working unsubscribe link and a physical address (CAN-SPAM), and large senders need one-click unsubscribe to meet mailbox provider requirements. The sending organization is responsible for these. Get the person's approval for the audience and content before every send.
 
 ## Deliverability is part of compliance
 
