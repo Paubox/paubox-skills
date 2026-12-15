@@ -4,7 +4,7 @@ description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 c
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.3"
+  version: "0.4.4"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt

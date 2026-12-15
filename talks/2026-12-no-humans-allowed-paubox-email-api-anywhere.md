@@ -42,6 +42,8 @@ If you can't reach their DNS provider, there's a third: publishing the DNS recor
 
 Marketing endpoints need a key with the **Paubox Marketing** scope. A key carries one scope, not both.
 
+*Update, December 15, 2026: Marketing is now part of the Email API at `https://api.paubox.com/v1/email`, and any Email API key works for it. A separate Paubox Marketing key is no longer needed.*
+
 ---
 
 ## 3. Pick your path: the decision table
