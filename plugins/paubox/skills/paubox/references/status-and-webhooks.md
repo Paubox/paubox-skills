@@ -58,7 +58,7 @@ export function verifyPauboxWebhook(rawBody, headers, secret) {
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
   const expected = crypto
     .createHmac("sha256", secret)
-    .update(`${timestamp}.${rawBody}`)
+    .update(timestamp + "." + rawBody)
     .digest("hex");
   return (
     expected.length === signature.length &&

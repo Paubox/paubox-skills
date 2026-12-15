@@ -2,11 +2,11 @@
 
 ## Check before changing anything
 
-```bash
-dig +short NS example.com              # which DNS provider
-dig +short TXT example.com             # existing SPF (v=spf1 ...)
-dig +short TXT _dmarc.example.com      # existing DMARC
-```
+Look up three things in DNS first:
+
+- The domain's NS records, which tell you the DNS provider.
+- Its TXT records, to find any existing SPF record (`v=spf1 ...`).
+- The TXT record at `_dmarc.<domain>`, to find any existing DMARC policy.
 
 Always get the person's approval before publishing a DNS change.
 
@@ -32,7 +32,7 @@ v=spf1 include:_spf.google.com include:spf.provider.example ~all
 
 ## DKIM
 
-When you add a sending domain, Paubox generates a DKIM key and gives you a DKIM TXT record to publish. It also proves you own the domain, so verification needs it. Publish it exactly as given, along with the SPF record. Get the records from Settings > Domains, the `add_sending_domain` MCP tool, or `paubox domains add`.
+When you add a sending domain, Paubox generates a DKIM key and gives you a DKIM TXT record to publish. It also proves you own the domain, so verification needs it. Publish it exactly as given, along with the SPF record. Get the records from Settings > Domains, the `add_sending_domain` MCP tool, or the Paubox CLI.
 
 Mailbox providers expect both SPF and DKIM from bulk senders, and DMARC alignment usually depends on DKIM.
 

@@ -12,7 +12,7 @@ If you can't reach their DNS provider, they also publish the DNS records you giv
 ## 1. Check access
 
 - MCP: `validate_credentials` (no parameters) makes a live check and returns a masked key, or says what's wrong.
-- CLI: `paubox auth status`, or `paubox doctor` for a fuller check.
+- CLI: its auth status check, or its doctor command for a fuller check.
 
 ## 2. Send a test from the sandbox first
 
@@ -27,15 +27,15 @@ To send to anyone other than the account's own address, or more than 100 a day, 
 Needs a **full-access** key. Use whichever you have:
 
 - MCP: `add_sending_domain` with `name`. Returns `created: false` if the domain was already on the account.
-- CLI: `paubox domains add mail.example.com`
+- CLI: its domains add command (see https://docs.paubox.com/cli)
 - REST:
 
-```bash
-curl --request POST \
-  --url https://api.paubox.com/v1/email/domains \
-  --header "Authorization: Bearer $PAUBOX_API_KEY" \
-  --header 'Content-Type: application/json' \
-  --data '{"name": "mail.example.com"}'
+```http
+POST https://api.paubox.com/v1/email/domains
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+
+{"name": "mail.example.com"}
 ```
 
 Adding a domain that's already there returns it again (`200` instead of `201`), so the call is safe to retry. The response's `dns_records` lists each record with `purpose` (`dkim`, `spf`, `dmarc`), `type`, `name` (the full host name), `value` and `required`.
@@ -51,7 +51,7 @@ If you have the DNS provider's API (Cloudflare, Route 53 and so on) and the pers
 ## 5. Verify
 
 - MCP: `verify_sending_domain` with `id`, then `get_sending_domain` with `id` for the result.
-- CLI: `paubox domains verify <id>`, then `paubox domains get <id>`.
+- CLI: its domains verify command, then domains get.
 - REST: `POST /domains/{id}/verify`, then `GET` the domain.
 
 Verify returns at once. The check runs in the background, usually within a minute. The first call opens a **72-hour window** in which Paubox keeps checking. Reading the domain never starts verification; only the verify call does.
@@ -77,4 +77,4 @@ Once the domain is `verified`, change `from` to an address on it and send to any
 ## 7. Optional: inbound mail and webhooks
 
 - Inbound: MCP `create_receiving_domain` (optional `slug`) creates a domain under `inbound.paubox.email` with DNS set up automatically. Then `create_receiving_mailbox`. See `status-and-webhooks.md`.
-- Delivery events: MCP `create_webhook_endpoint`, `paubox webhooks create`, or `POST /webhook_endpoints`. See `status-and-webhooks.md`.
+- Delivery events: MCP `create_webhook_endpoint`, the CLI, or `POST /webhook_endpoints`. See `status-and-webhooks.md`.
