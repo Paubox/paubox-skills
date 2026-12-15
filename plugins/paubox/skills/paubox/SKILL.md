@@ -4,7 +4,7 @@ description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 c
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.1"
+  version: "0.4.2"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -24,10 +24,10 @@ Paubox's BAA covers email delivery, not your context window. If the person is ab
 | :-- | :-- |
 | Chat app or IDE with the Paubox MCP server connected | MCP tools: `send_secure_email`, `check_email_status`, and the rest. See `references/mcp-and-cli.md` |
 | Writing application code | The official SDK for the project's language, otherwise REST |
-| Shell scripts, CI, a one-off send | The CLI: `paubox send`, `paubox status` |
+| Scripts, CI, a one-off send | The Paubox CLI. Its docs: https://docs.paubox.com/cli |
 | A system you can't change that has an outgoing mail (SMTP) setting: an EHR, a practice management system, WordPress | SMTP: `smtp.paubox.com:587`, username `apikey`, the key as password. See `references/smtp.md` |
 
-Base URL: `https://api.paubox.com/v1/email`. Auth header: `Authorization: Bearer $PAUBOX_API_KEY`.
+Base URL: `https://api.paubox.com/v1/email`. Auth header: `Authorization: Bearer YOUR_API_KEY`, where the real key comes from the environment or a secrets manager.
 
 ## Quick send (Node.js)
 
@@ -53,28 +53,30 @@ The SDK docs don't document `Idempotency-Key` yet. Where a duplicate send would 
 
 ## Quick send (REST)
 
-```bash
-curl --request POST \
-  --url https://api.paubox.com/v1/email/messages \
-  --header "Authorization: Bearer $PAUBOX_API_KEY" \
-  --header 'Content-Type: application/json' \
-  --header 'Idempotency-Key: lab-results-order-8812' \
-  --data '{
-    "data": {
-      "message": {
-        "recipients": ["recipient@example.com"],
-        "externalId": "patient-record-551",
-        "headers": {
-          "subject": "Your lab results from Example Clinic are ready",
-          "from": "no-reply@notify.example.com"
-        },
-        "content": {
-          "text/plain": "Your A1C result is 5.4%, within the normal range.",
-          "text/html": "<p>Your A1C result is 5.4%, within the normal range.</p>"
-        }
+```http
+POST https://api.paubox.com/v1/email/messages
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+Idempotency-Key: lab-results-order-8812
+
+{
+  "data": {
+    "message": {
+      "recipients": [
+        "recipient@example.com"
+      ],
+      "externalId": "patient-record-551",
+      "headers": {
+        "subject": "Your lab results from Example Clinic are ready",
+        "from": "no-reply@notify.example.com"
+      },
+      "content": {
+        "text/plain": "Your A1C result is 5.4%, within the normal range.",
+        "text/html": "<p>Your A1C result is 5.4%, within the normal range.</p>"
       }
     }
-  }'
+  }
+}
 ```
 
 A `200` with `"data": "Service OK"` means the message was accepted for delivery, not that it was delivered. Save `sourceTrackingId`.
@@ -87,7 +89,7 @@ A `200` with `"data": "Service OK"` means the message was accepted for delivery,
 1. **A retried send without an `Idempotency-Key` can email the patient twice.** A send can time out after Paubox accepted it. Put a key derived from the task on every send and reuse it on every retry. A new key per attempt is no protection at all.
 2. **The `from` address must be on a verified domain.** An unverified domain, or any `@gmail.com`-style address, returns `400 Invalid from domain`. Domains need DKIM and SPF records to verify. Each dashboard-created key is usually tied to **one** sending domain. The one exception is the sandbox sender `onboarding@paubox.dev`, which works before any domain is verified but only delivers to the address on the Paubox account, up to 100 a day.
 3. **Always send `content`.** A request with no `data.message.content` returns `500`, not `400`. Include `text/plain`, `text/html`, or both.
-4. **Accepted is not delivered.** Delivery status comes later from `GET /message_receipt?sourceTrackingId=...`, webhooks, `check_email_status` (MCP), or `paubox status <id>` (CLI).
+4. **Accepted is not delivered.** Delivery status comes later from `GET /message_receipt?sourceTrackingId=...`, webhooks, `check_email_status` (MCP), or the CLI's status command.
 5. **Recipients without TLS still get the email.** Paubox delivers those messages through the Paubox Secure Message Center. The API reports this with the status strings `TLS not offered`, `sending via Secure Portal` and `delivered via secure portal`, which are literal API values: match on them exactly, but call it the Secure Message Center when talking to people. These statuses are normal, not failures.
 6. **Outbound webhooks are not retried and not signed.** If your endpoint is down when an outbound event (delivered, bounced, opened) fires, the event is lost. Reconcile important messages with `message_receipt`, and protect the endpoint at the network level. Inbound-mail webhooks *are* signed and retried; see `references/status-and-webhooks.md`.
 7. **Webhooks are organization-wide.** Events from every domain in the organization go to every endpoint. Route by the `from` field (outbound) or `payload.data.domain` (inbound).
@@ -99,7 +101,7 @@ A `200` with `"data": "Service OK"` means the message was accepted for delivery,
 
 ## Retries (summary)
 
-- Put an `Idempotency-Key` on every send (`POST /messages` and `POST /templated_messages`; MCP `idempotencyKey`; CLI `--idempotency-key`). Build it from the task, such as `results-<record id>`, and reuse it on every retry. The same key returns the original `sourceTrackingId` instead of sending again.
+- Put an `Idempotency-Key` on every send (`POST /messages` and `POST /templated_messages`; MCP `idempotencyKey`; the CLI's idempotency key option). Build it from the task, such as `results-<record id>`, and reuse it on every retry. The same key returns the original `sourceTrackingId` instead of sending again.
 - With a key, retry timeouts, connection resets, `429`, `502`, `503` and `504` with exponential backoff and jitter.
 - Don't retry `400`, `401`, `403`, `404` or `422`. Fix the request. A `422` on a retry means the key was already used for a different message.
 - Bulk and scheduled sends take no key yet. After an ambiguous failure, check status before sending again.
@@ -119,7 +121,7 @@ Only two steps need the person: creating the account (they accept the terms and 
 
 - Check access with `validate_credentials` (MCP).
 - Send a first test from the sandbox sender `onboarding@paubox.dev` to the account's own email address. No domain is needed, but the key must not be restricted to a domain (**All Domains**).
-- Then add the sending domain (`add_sending_domain`, `paubox domains add`, or `POST /domains`; needs a full-access key), publish the DKIM and SPF records it returns, verify, read back each record's status, and switch `from` to the verified domain.
+- Then add the sending domain (`add_sending_domain`, the CLI, or `POST /domains`; needs a full-access key), publish the DKIM and SPF records it returns, verify, read back each record's status, and switch `from` to the verified domain.
 
 Details are in `references/setup.md`. The agent setup guide at https://www.paubox.com/setup.md covers the same flow with approval gates for the person.
 
@@ -135,7 +137,7 @@ Details are in `references/setup.md`. The agent setup guide at https://www.paubo
 1. Check https://status.paubox.com
 2. Match the status code and `errors[].title` against `references/errors-and-retries.md`
 3. Look up the message by `sourceTrackingId`
-4. Check the key's scope and domain (`validate_credentials` over MCP, or `paubox auth status`)
+4. Check the key's scope and domain (`validate_credentials` over MCP, or the CLI's auth status check)
 5. Draft a support request for the person to send to support@paubox.com. Start it with "Drafted by an AI agent" and include tracking IDs and UTC timestamps. Leave out PHI, message bodies, and keys.
 
 To report a problem with this skill, the MCP server, or the CLI, email agent-feedback@paubox.com.
