@@ -147,7 +147,7 @@ Paubox Marketing is 100% HIPAA compliant and includes a business associate agree
 
 If you're a healthcare provider emailing your patients, you need a HIPAA compliant email marketing platform. Your patient list is protected health information (PHI) because it shows who your patients are. Any email platform you upload those contacts to must sign a BAA, even if all you send is a generic newsletter.
 
-Paubox Email API and Paubox Marketing are purchased separately, but both run from the same Paubox account. Emails sent through Paubox Marketing do not count toward your Email API volume.
+Since December 15, 2026, marketing is part of the Paubox Email API, and the pricing page lists these plans as Paubox Email API Marketing emails, next to Transactional emails. Paubox Email API and Paubox Marketing are purchased separately, but both run from the same Paubox account. Emails sent through Paubox Marketing do not count toward your Email API volume.
 
 ## Paubox Forms
 
