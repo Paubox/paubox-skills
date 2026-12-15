@@ -1,0 +1,12 @@
+{
+  "name": "paubox",
+  "version": "0.4.4",
+  "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+  "mcpServers": {
+    "paubox": {
+      "type": "http",
+      "url": "https://mcp.paubox.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -20,13 +20,17 @@ certain files from organizations that aren't Verified. Keep it to `.claude-plugi
 
 Run the directory's validation on a branch before releasing a change to this folder.
 
+## Gemini CLI extension
+
+`gemini-extension.json`, `GEMINI.md` and the `skills` symlink (to `plugins/paubox/skills`) make the repo root a Gemini CLI extension. Keep the symlink relative and don't replace it with a copy. Check changes with `gemini extensions validate .`.
+
 ## Rules for skill content
 
 - Every factual claim about Paubox (endpoints, limits, statuses, error codes) must match docs.paubox.com. When the docs change, update the skill in the same week.
 - No PHI anywhere, including examples. Use made-up names and generic clinics ("Example Clinic").
 - Never show an API key in an example other than as an env var or a placeholder.
 - Keep SKILL.md short. Put detail in `references/` and load it only when it's needed.
-- Bump `metadata.version` in SKILL.md and `version` in all three manifests on every release.
+- Bump `metadata.version` in SKILL.md and `version` in all four manifests (`plugin.json`, `.cursor-plugin/plugin.json`, `plugins/paubox/.claude-plugin/plugin.json`, `gemini-extension.json`) on every release.
 
 ## Before merging
 
