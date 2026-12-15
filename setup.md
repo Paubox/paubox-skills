@@ -5,9 +5,9 @@
 ## Rules that apply to every step
 
 - **Never ask for an API key in chat.** If the person pastes one anyway, don't use it. Tell them to delete that key in Settings > API Keys and make a new one, then continue with one of the methods in Step 3.
-- **No PHI during setup.** Test emails, form submissions, and subscriber records use made-up data only. No patient names, dates of birth, MRNs, diagnoses, or appointment details.
-- **Get approval before anything with external effects:** DNS changes, the first real send, any marketing send, changes to existing subscribers or lists, and creating or deleting webhooks.
-- **Least privilege.** Credentials that go into application code should be scoped to one product and one sending domain. A key with broad access, including the All Domains key used for the sandbox test, stays out of the codebase.
+- **No PHI during setup.** Test emails, form submissions, and marketing contacts use made-up data only. No patient names, dates of birth, MRNs, diagnoses, or appointment details.
+- **Get approval before anything with external effects:** DNS changes, the first real send, any marketing send, changes to existing contacts or segments, and creating or deleting webhooks.
+- **Least privilege.** Credentials that go into application code should be scoped to one product and, where the product allows it, one sending domain. A key with broad access, including the All Domains key used for the sandbox test, stays out of the codebase.
 - **Open docs only when a step needs them.** The index is the [developer docs index](https://docs.paubox.com/llms.txt). Don't read all of it up front.
 - **Be honest about what you did.** When you finish, say what is done, what isn't, and anything the person has to do themselves.
 
@@ -29,7 +29,7 @@ Ask everything in one message. Suggest a default for each question so the person
 
 1. **What is this for?** Pick one or more:
   - **App email:** transactional email sent from their software, such as appointment reminders, password resets, and portal notifications. Product: Email API.
-  - **Marketing:** newsletters and campaigns to patients or customers who opted in. Product: Paubox Marketing.
+  - **Marketing:** newsletters and campaigns to patients or customers who opted in. Product: Paubox Marketing, part of the Email API.
   - **Inbound / agent inbox:** receiving email at an address so software or an agent can act on it. Product: Email API receiving.
   - **Intake forms:** secure forms whose submissions are encrypted. Product: Paubox Forms.
 2. **Sending domain.** Which domain will email come from? Suggest the main domain unless they already send marketing email from it. In that case suggest a subdomain such as `notify.example.com`.
@@ -56,6 +56,8 @@ Keys are created in the dashboard (Settings > API Keys: https://next.paubox.com/
 - Scope: **Paubox Email API**, plus **Paubox Forms** if the forms track is in use
 - Domain: **All Domains**. The sandbox sender in Step 4 only works with a key that isn't restricted to a domain.
 - Name: something like `agent-setup`
+
+If the marketing track is in use, have the person also create a key with the **Paubox Marketing** scope, named like `marketing`. A key carries either the Paubox Email API scope or the Paubox Marketing scope, not both, and a Marketing key isn't tied to a domain. Docs: https://docs.paubox.com/email-api/authentication.md
 
 After the domain is verified in Step 5, application code should get its own key restricted to that domain, named like `prod-app-sending`.
 
@@ -118,9 +120,13 @@ The sandbox only reaches the person's own inbox. To send to anyone else, or more
 ### Marketing (Paubox Marketing)
 
 - Add only contacts who **opted in**. Ask the person how consent was collected before you import anyone.
-- Every campaign needs a working unsubscribe link. Respect unsubscribes across all lists.
-- Show the person the list, the segment, and the final content, and get explicit approval **before any campaign is sent**. Never send to an entire list as a test.
-- Marketing API overview: https://docs.paubox.com/marketing.md
+- Marketing is part of the Email API. Base URL: `https://api.paubox.com/v1/email`, the same as app email. Auth: `Authorization: Bearer` with the **Paubox Marketing** key from Step 3b.
+- Add contacts, group them into segments (static or dynamic), and use topics for kinds of email a contact can opt out of. A broadcast goes to one segment: create it as a draft, check its audience, then send it in a second call.
+- A broadcast send needs a `from` address on a verified domain (Step 5) and a physical mailing address in the Email API account settings: https://next.paubox.com/settings/email_api/account
+- Every campaign needs a working unsubscribe link. Respect unsubscribes: `unsubscribed` on a contact stops all marketing email, and a topic opt-out stops email sent with that topic.
+- Show the person the segment, the audience count, and the final content, and get explicit approval **before any broadcast is sent**. Never send to an entire segment as a test; use a test send to the person's own addresses.
+- Docs: overview https://docs.paubox.com/email-api/marketing.md and quickstart https://docs.paubox.com/email-api/marketing/quickstart.md
+- If the person has an integration on the legacy Marketing API (`https://api.paubox.com/v1/marketing`), it can no longer send or schedule campaigns and is retired on January 31, 2027. Move it with https://docs.paubox.com/email-api/migrate-from-legacy-marketing.md
 
 ### Inbound / agent inbox (Email API receiving)
 
