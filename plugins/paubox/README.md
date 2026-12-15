@@ -12,15 +12,10 @@ run secure intake forms, and follow healthcare email best practices.
   including idempotent retries, sending domains and webhooks.
 - **`hipaa-email` skill**: healthcare email practices, reviewed by Paubox compliance.
 
-## Install
+## Getting started
 
-```
-/plugin marketplace add Paubox/paubox-skills
-/plugin install paubox@paubox-skills
-```
-
-The Paubox sign-in page opens the first time Claude calls a Paubox tool, not at install. Approve the
-connection with **Sign In with Paubox** (a Paubox account admin), or paste an API key from
+Add the plugin from the Claude directory. The Paubox sign-in page opens the first time Claude calls
+a Paubox tool. Approve the connection with **Sign In with Paubox** (a Paubox account admin), or paste an API key from
 Settings > API Keys.
 
 ## Requirements
@@ -28,4 +23,4 @@ Settings > API Keys.
 A Paubox account with Email API, Email Marketing or Forms. Signing in requires a Paubox admin or
 partner admin role. Sending needs a verified sending domain, which the agent can add and verify for you.
 
-Source, other install options and support: https://github.com/Paubox/paubox-skills
+Source and support: https://github.com/Paubox/paubox-skills

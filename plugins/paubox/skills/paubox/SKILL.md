@@ -4,7 +4,7 @@ description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 c
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.2"
+  version: "0.4.3"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -32,8 +32,8 @@ Base URL: `https://api.paubox.com/v1/email`. Auth header: `Authorization: Bearer
 ## Quick send (Node.js)
 
 ```javascript
-// paubox-node package; install it as shown at https://docs.paubox.com/node-sdk/quickstart
-// The SDK reads API_KEY from process.env (it does not load .env itself).
+// Paubox Node SDK. Setup steps: https://docs.paubox.com/node-sdk/quickstart
+// The SDK reads the key from the API_KEY environment variable and does not load env files itself.
 const pbMail = require('paubox-node');
 
 const service = pbMail.emailService();
