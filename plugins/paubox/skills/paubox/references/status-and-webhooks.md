@@ -51,7 +51,7 @@ Headers: `X-Paubox-Timestamp` (Unix seconds) and `X-Paubox-Signature`, which is 
 ```javascript
 import crypto from "node:crypto";
 
-export function verifyPauboxWebhook(rawBody, headers, secret) {
+function verifyPauboxWebhook(rawBody, headers, secret) {
   const timestamp = headers["x-paubox-timestamp"];
   const signature = headers["x-paubox-signature"];
   if (!timestamp || !signature) return false;

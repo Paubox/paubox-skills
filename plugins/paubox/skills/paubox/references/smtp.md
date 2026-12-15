@@ -22,7 +22,7 @@ Use SMTP for software you can't change but that has an outgoing mail server ("SM
 const transporter = nodemailer.createTransport({
   host: 'smtp.paubox.com',
   port: 587,
-  auth: { user: 'apikey', pass: process.env.PAUBOX_API_KEY },
+  auth: { user: 'apikey', pass: PAUBOX_API_KEY } // the key, loaded from the environment or a secrets manager,
 });
 ```
 
