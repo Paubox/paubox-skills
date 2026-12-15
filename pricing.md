@@ -104,7 +104,7 @@ To get a mailbox, request one on the Paubox Mailbox pricing page at [paubox.com/
 
 ## Paubox Security Awareness Training
 
-Realistic phishing simulations for your staff, plus the records you need for the security awareness training program HIPAA requires. Priced per user.
+Realistic phishing simulations for your staff, plus the records you need for the security awareness training program HIPAA requires. Priced per user. Available as an add-on to Paubox Email Suite Plus and Premium.
 
 | Users  | Billed annually                     | Billed monthly     |
 | ------ | ----------------------------------- | ------------------ |
@@ -158,6 +158,7 @@ Forms includes e-signatures with time stamps, file uploads (up to 150 MB per web
 ## Add-ons
 
 - **Salesforce CRM integration**: Send HIPAA compliant email from Salesforce. Optional add-on on Email Suite Plus and Premium. Contact sales for pricing.
+- **Security Awareness Training**: Phishing simulations for your staff. Optional add-on on Email Suite Plus and Premium. Priced per user; see Paubox Security Awareness Training above.
 
 ## Credits & Discounts
 
