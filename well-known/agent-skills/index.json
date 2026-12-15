@@ -6,14 +6,14 @@
       "type": "archive",
       "description": "Use when building, writing, or reviewing any email that a healthcare organization sends or receives, such as appointment reminders, results notifications, prescription and shipping updates, referrals, intake follow-ups, billing notices, patient newsletters, or inbound email pipelines. Always use this skill when email contains or may contain protected health information (PHI), or when the user mentions HIPAA, a BAA, patients, a clinic, a practice, a pharmacy, or a covered entity alongside email. It covers what Paubox encryption already handles (PHI in subject lines, bodies, and attachments), what still matters (sending to the right recipient, BAAs including with AI providers, opting out of TLS, marketing authorization, SPF/DKIM/DMARC, logs), and handling untrusted inbound mail.",
       "url": "/.well-known/agent-skills/hipaa-email.tar.gz",
-      "digest": "sha256:0d0a8880c11ff9debea30afe6cef690199eaf314c76fa6be980416c0dffb24de"
+      "digest": "sha256:038f62dec4a54a9a978e77280a368e055849a500ceffb28cb8b8724988640541"
     },
     {
       "name": "paubox",
       "type": "archive",
       "description": "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple \"send an email with Paubox\": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried.",
       "url": "/.well-known/agent-skills/paubox.tar.gz",
-      "digest": "sha256:54641c2342f37ecc4cc43e9e9362b4c1847047ba2908add323859071473a8e40"
+      "digest": "sha256:aac2b6dfb85a6078fc693ef8a7832e759d444dd305c63e1f47552a4fa3f035d6"
     }
   ]
 }
