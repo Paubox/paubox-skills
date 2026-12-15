@@ -3,7 +3,20 @@
   "mcpServers": {
     "paubox": {
       "type": "streamable-http",
-      "url": "https://mcp.paubox.com/mcp"
+      "url": "https://mcp.paubox.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.paubox.com/oauth/authorize",
+            "tokenUrl": "https://mcp.paubox.com/oauth/token",
+            "registrationUrl": "https://mcp.paubox.com/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
