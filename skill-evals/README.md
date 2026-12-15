@@ -14,9 +14,18 @@ Run these on every skill change, and weekly alongside the agent-visibility harne
 # from the repo root
 python3 skill-evals/convert.py .
 
+# --eval-dir must be inside the plugin folder, and skill-evals can't live in plugins/paubox
+# (the directory allows only plugin files there), so run from a scratch copy with both side by side
+mkdir /tmp/paubox-eval
+cp -R plugins/paubox/. /tmp/paubox-eval/
+rsync -a --exclude results skill-evals /tmp/paubox-eval/
+cd /tmp/paubox-eval
+
 # eval runs don't use your /login session, so they need an API key in the environment
-ANTHROPIC_API_KEY=... claude plugin eval plugins/paubox --eval-dir skill-evals -j 4 --no-publish --threshold 0
+ANTHROPIC_API_KEY=... claude plugin eval . --eval-dir skill-evals -j 4 --no-publish --threshold 0 --trust-plugin
 ```
+
+Results then land in `/tmp/paubox-eval/skill-evals/results/`.
 
 - Each case runs 3 times with the plugin and 3 times without it, and the report shows the difference. A full run costs about $11 and takes about 15 minutes.
 - The real Paubox MCP server is never started, so nothing is sent. Instead the plugin's `paubox` server is replaced by the mock in `mocks/paubox/` (see below).

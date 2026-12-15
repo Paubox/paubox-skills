@@ -29,28 +29,6 @@ Paubox's BAA covers email delivery, not your context window. If the person is ab
 
 Base URL: `https://api.paubox.com/v1/email`. Auth header: `Authorization: Bearer YOUR_API_KEY`, where the real key comes from the environment or a secrets manager.
 
-## Quick send (Node.js)
-
-```javascript
-// Paubox Node SDK. Setup steps: https://docs.paubox.com/node-sdk/quickstart
-// The SDK reads the key from the API_KEY environment variable and does not load env files itself.
-const pbMail = require('paubox-node');
-
-const service = pbMail.emailService();
-const message = pbMail.message({
-  from: 'no-reply@notify.example.com',   // must be on a verified domain
-  to: ['recipient@example.com'],
-  subject: 'Your lab results from Example Clinic are ready', // PHI is fine: Paubox encrypts the subject too
-  text_content: 'Your A1C result is 5.4%, within the normal range.',
-});
-
-const res = await service.sendMessage(message);
-// Store this: it is the only handle for status checks and support.
-const trackingId = res.sourceTrackingId;
-```
-
-The SDK docs don't document `Idempotency-Key` yet. Where a duplicate send would matter and the SDK can't set the header, send through REST below.
-
 ## Quick send (REST)
 
 ```http
@@ -83,6 +61,8 @@ A `200` with `"data": "Service OK"` means the message was accepted for delivery,
 
 - `Idempotency-Key` makes the send safe to retry: the same key never sends twice. Build it from the task, not at random. See Retries below.
 - `externalId` is your own record ID, returned with the delivery status. It must be an opaque ID, never a name, MRN or date of birth.
+
+The SDKs send the same request; their docs are linked in `references/sending.md`. They don't document `Idempotency-Key` yet, so where a duplicate send would matter and the SDK can't set the header, send through REST. Whatever the interface, store `sourceTrackingId`: it is the only handle for status checks and support.
 
 ## Gotchas that break production
 

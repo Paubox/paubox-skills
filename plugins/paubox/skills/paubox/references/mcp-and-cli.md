@@ -14,7 +14,7 @@
 - `message` (plain text) is required. Pass `html` separately for real markup: markup placed in `message` gets escaped and shows up as literal text. `html` isn't sanitized, so send only markup you control.
 - `idempotencyKey` makes the call safe to retry: calling again with the same key returns the original tracking ID instead of sending a second email. Build it from the task (`results-<record id>`) and pass the same key if you retry after an error or timeout. Reusing a key with different content is rejected.
 - `externalId` is the recipient's record ID in the person's system. `check_email_status` returns it. Never put PHI in it.
-- `idempotencyKey` and `externalId` are in `@paubox/mcp` 2.4.0 and later. If your connection's `send_secure_email` doesn't list `idempotencyKey`, it's an older server: don't auto-retry an ambiguous failure, check status first. `schedule_email` takes no key.
+- `idempotencyKey` and `externalId` are in current versions of the MCP server. If your connection's `send_secure_email` doesn't list `idempotencyKey`, it's an older server: don't auto-retry an ambiguous failure, check status first. `schedule_email` takes no key.
 - `forceSecureNotification: true` delivers through the Paubox Secure Message Center no matter what the recipient's settings are.
 - Attachments: `fileName` must be a bare filename (not a path) and `content` is Base64 with no `data:` prefix. The limit is 25 MB in total, which is lower than the REST API's.
 
@@ -36,6 +36,6 @@ For scripts and agents:
 - The JSON output option gives machine-readable results. Results go to stdout and errors to stderr, even in JSON mode, so stdout always parses.
 - Exit codes are stable: `0` success, `2` auth, `3` validation (fix the command; nothing was sent), `4` API error, `5` network, `6` config.
 - Every failure that reached Paubox prints a `Request ID: pbcli-…`. Report it to the person; support can find the request with it.
-- From `paubox-cli` 2.3.0, every send carries an idempotency key (a new one per run unless you set one) and retries timeouts, connection errors, `429`, `502`, `503` and `504` on its own without sending twice.
+- In current versions of the CLI, every send carries an idempotency key (a new one per run unless you set one) and retries timeouts, connection errors, `429`, `502`, `503` and `504` on its own without sending twice.
 - In scripts and CI, set the idempotency key from your own data (for example `shipped-` plus the order ID), so re-running the whole script is safe too. If a run gives up on a network error, run it again with the same key.
 - Scheduling a send takes no idempotency key. After a timed-out schedule request, check the schedule's status before trying again.

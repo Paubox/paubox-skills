@@ -71,7 +71,7 @@ Every account can send from `onboarding@paubox.dev` without a verified domain. I
 
 | Language | Package / docs |
 | :-- | :-- |
-| Node.js | `paubox-node`, https://docs.paubox.com/node-sdk/quickstart.md |
+| Node.js | https://docs.paubox.com/node-sdk/quickstart.md |
 | Python | https://docs.paubox.com/python-sdk/quickstart.md |
 | Ruby / Rails | https://docs.paubox.com/rails-sdk/quickstart.md (Action Mailer delivery method; the tracking ID is on `delivery.source_tracking_id` after `deliver_now`) |
 | PHP, Java, C#, Go, Perl, Rust | https://docs.paubox.com/sdks.md |
