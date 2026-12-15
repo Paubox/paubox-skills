@@ -30,7 +30,7 @@ Run the directory's validation on a branch before releasing a change to this fol
 - No PHI anywhere, including examples. Use made-up names and generic clinics ("Example Clinic").
 - Never show an API key in an example other than as an env var or a placeholder.
 - Keep SKILL.md short. Put detail in `references/` and load it only when it's needed.
-- Bump `metadata.version` in SKILL.md and `version` in all four manifests (`plugin.json`, `.cursor-plugin/plugin.json`, `plugins/paubox/.claude-plugin/plugin.json`, `gemini-extension.json`) on every release.
+- Bump `metadata.version` in SKILL.md and `version` in all five manifests (`plugin.json`, `.cursor-plugin/plugin.json`, `plugins/paubox/.claude-plugin/plugin.json`, `gemini-extension.json`, `.gemini-plugin/plugin.json`) on every release.
 
 ## Before merging
 

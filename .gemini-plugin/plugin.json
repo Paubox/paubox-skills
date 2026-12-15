@@ -1,0 +1,19 @@
+{
+  "name": "paubox",
+  "displayName": "Paubox",
+  "version": "0.4.4",
+  "description": "Paubox connects Gemini to HIPAA compliant, HITRUST r2 certified email for healthcare. Send encrypted email, check delivery status, set up sending domains, receive inbound mail, run secure intake forms with Paubox Forms, and manage webhooks, with skills that cover healthcare email best practices.",
+  "author": {
+    "name": "Paubox",
+    "url": "https://www.paubox.com"
+  },
+  "homepage": "https://docs.paubox.com/mcp-server/index",
+  "repository": "https://github.com/Paubox/paubox-skills",
+  "license": "Apache-2.0",
+  "keywords": ["email", "hipaa", "healthcare", "phi", "encryption", "baa", "paubox", "forms"],
+  "skills": [
+    "./plugins/paubox/skills/paubox/SKILL.md",
+    "./plugins/paubox/skills/hipaa-email/SKILL.md"
+  ],
+  "mcpServers": "./.mcp.json"
+}

@@ -65,6 +65,7 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 - Agent Plugins standard: `plugin.json` and `mcp.json` at the root, skills in `plugins/paubox/skills/`
 - Claude Code: `.claude-plugin/`
 - Cursor: `.cursor-plugin/`
+- Gemini Agent (Gemini Team and Enterprise): `.gemini-plugin/plugin.json`, with the MCP server in `.mcp.json`. Keep `.mcp.json` and `mcp.json` pointing at the same endpoint
 - Gemini CLI: `gemini-extension.json` and `GEMINI.md` at the root. `skills` at the root is a symlink to `plugins/paubox/skills/`, because Gemini CLI only loads skills from a root `skills/` folder. Listed in the [Gemini CLI extension gallery](https://geminicli.com/extensions/) through the `gemini-cli-extension` repo topic
 
 ## Prerequisites
