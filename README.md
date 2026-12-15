@@ -19,6 +19,14 @@ The plugin installs the skills and registers the Paubox MCP server in one step.
 
 You sign in the first time Claude uses a Paubox tool: a "Configure Paubox" page opens, you click **Sign In with Paubox**, and an admin of your Paubox account approves the connection. To sign in right away instead, run `/mcp`, choose **paubox** and select **Authenticate**.
 
+Gemini CLI:
+
+```bash
+gemini extensions install https://github.com/Paubox/paubox-skills
+```
+
+The extension loads both skills and the Paubox MCP server. Run `/mcp auth paubox` to Sign In with Paubox. Antigravity CLI can import it as a plugin.
+
 `npx skills add` installs the skills only. To use the MCP tools with it, add the server to your client as well: `https://mcp.paubox.com/mcp`.
 
 ## Skills
@@ -57,6 +65,8 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 - Agent Plugins standard: `plugin.json` and `mcp.json` at the root, skills in `plugins/paubox/skills/`
 - Claude Code: `.claude-plugin/`
 - Cursor: `.cursor-plugin/`
+- Gemini Agent (Gemini Team and Enterprise): `.gemini-plugin/plugin.json`, with the MCP server in `.mcp.json`. Keep `.mcp.json` and `mcp.json` pointing at the same endpoint
+- Gemini CLI: `gemini-extension.json` and `GEMINI.md` at the root. `skills` at the root is a symlink to `plugins/paubox/skills/`, because Gemini CLI only loads skills from a root `skills/` folder. Listed in the [Gemini CLI extension gallery](https://geminicli.com/extensions/) through the `gemini-cli-extension` repo topic
 
 ## Prerequisites
 
