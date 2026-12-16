@@ -59,7 +59,7 @@ Keys are created in the dashboard (Settings > API Keys: https://next.paubox.com/
 - Domain: **All Domains**. The sandbox sender in Step 4 only works with a key that isn't restricted to a domain.
 - Name: something like `agent-setup`
 
-If the marketing track is in use, have the person also create a key with the **Paubox Marketing** scope, named like `marketing`. A key carries either the Paubox Email API scope or the Paubox Marketing scope, not both, and a Marketing key isn't tied to a domain. Docs: https://docs.paubox.com/email-api/authentication.md
+If the marketing track is in use, the same Paubox Email API key works for marketing, so there's no separate Marketing key to create. When Marketing is turned on, Paubox creates a key with the **Paubox Marketing** scope on the account and sends marketing email with it; tell the person not to revoke that key. Docs: https://docs.paubox.com/email-api/marketing.md
 
 After the domain is verified in Step 5, application code should get its own key restricted to that domain, named like `prod-app-sending`.
 
@@ -122,7 +122,7 @@ The sandbox only reaches the person's own inbox. To send to anyone else, or more
 ### Marketing (Paubox Marketing)
 
 - Add only contacts who **opted in**. Ask the person how consent was collected before you import anyone.
-- Marketing is part of the Email API. Base URL: `https://api.paubox.com/v1/email`, the same as app email. Auth: `Authorization: Bearer` with the **Paubox Marketing** key from Step 3b.
+- Marketing is part of the Email API. Base URL: `https://api.paubox.com/v1/email`, the same as app email. Auth: `Authorization: Bearer` with the Paubox Email API key from Step 3b.
 - Add contacts, group them into segments (static or dynamic), and use topics for kinds of email a contact can opt out of. A broadcast goes to one segment: create it as a draft, check its audience, then send it in a second call.
 - A broadcast send needs a `from` address on a verified domain (Step 5) and a physical mailing address in the Email API account settings: https://next.paubox.com/settings/email_api/account
 - Every campaign needs a working unsubscribe link. Respect unsubscribes: `unsubscribed` on a contact stops all marketing email, and a topic opt-out stops email sent with that topic.
