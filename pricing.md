@@ -2,7 +2,7 @@
 
 HIPAA compliant email for Google Workspace and Microsoft 365, a Paubox-hosted HIPAA compliant mailbox for everyone else, plus a HIPAA compliant email API, email marketing, and security awareness training. Every plan includes a business associate agreement (BAA) at no extra cost. Read the BAA at [paubox.com/business-associate-agreement](https://www.paubox.com/business-associate-agreement).
 
-Paubox sells five subscriptions, each priced separately. Every Paubox product is part of one of them:
+Paubox sells four subscriptions, each priced separately, plus security awareness training as an add-on to Paubox Email Suite Plus and Premium. Every Paubox product is part of one of them:
 
 | Product                  | How to get it                                 | Priced by        |
 | ------------------------ | --------------------------------------------- | ---------------- |
@@ -10,10 +10,10 @@ Paubox sells five subscriptions, each priced separately. Every Paubox product is
 | Inbound email security   | Paubox Email Suite Plus or Premium            | Senders          |
 | Data loss prevention     | Paubox Email Suite Premium                    | Senders          |
 | Email archiving          | Paubox Email Suite Premium                    | Senders          |
-| Email API                | Paubox Email API                              | Emails per month |
-| Email marketing          | Paubox Marketing                              | Contacts stored  |
+| Email API                | Transactional emails (Paubox Email API)       | Emails per month |
+| Email marketing          | Marketing emails (Paubox Marketing)           | Contacts stored  |
 | Hosted HIPAA compliant mailbox | Paubox Mailbox                          | Mailboxes        |
-| Security awareness training | Paubox Security Awareness Training        | Users            |
+| Security awareness training | Add-on to Email Suite Plus or Premium     | Users            |
 | HIPAA compliant forms    | Included free with every paid plan            | —                |
 
 All prices are in USD. Annual prices are shown as a monthly amount, billed annually.
@@ -116,38 +116,38 @@ Above 50 users, every user is billed at the 51–100 rate. For more than 100 use
 
 To get started, talk to a Paubox expert at [paubox.com/contact-us](https://www.paubox.com/contact-us). Pricing is on the Security Awareness Training pricing page at [paubox.com/pricing/security-awareness-training](https://www.paubox.com/pricing/security-awareness-training).
 
-## Paubox Email API
+## Transactional emails
 
 | Plan       | Emails/mo       | Billed annually | Billed monthly |
 | ---------- | --------------- | --------------- | -------------- |
 | Free       | 300             | $0/mo           | $0/mo          |
-| Pro        | 301–5,000       | $59/mo          | $76.80/mo      |
-| Pro        | 5,001–9,999     | $104/mo         | $135/mo        |
-| Pro        | 10,000–29,999   | $208/mo         | $271/mo        |
-| Pro        | 30,000–49,999   | $313/mo         | $406/mo        |
-| Pro        | 50,000–99,999   | $471/mo         | $612/mo        |
+| Pro        | 301–4,999       | $59/mo          | $76.70/mo      |
+| Pro        | 5,000–9,999     | $104.17/mo      | $135.42/mo     |
+| Pro        | 10,000–29,999   | $208.33/mo      | $270.83/mo     |
+| Pro        | 30,000–49,999   | $312.50/mo      | $406.25/mo     |
+| Pro        | 50,000–99,999   | $470.83/mo      | $612.08/mo     |
 | Enterprise | 100,000+        | Custom          | Custom         |
 
 One email sent to one recipient counts as one email, whether the receiving server delivers it, defers it, or files it as spam. If you send more emails than your plan allows in a billing period, a per-email overage fee applies and is added to a new invoice. The Free plan requires a verified account.
 
-## Paubox Marketing
+## Marketing emails
 
 | Plan       | Contacts        | Billed annually | Billed monthly |
 | ---------- | --------------- | --------------- | -------------- |
 | Free       | 500             | $0/mo           | $0/mo          |
-| Pro        | 501–5,000       | $99/mo          | $128.70/mo     |
-| Pro        | 5,001–9,999     | $199/mo         | $259/mo        |
-| Pro        | 10,000–24,999   | $489/mo         | $636/mo        |
+| Pro        | 501–4,999       | $99/mo          | $129/mo        |
+| Pro        | 5,000–9,999     | $199/mo         | $259/mo        |
+| Pro        | 10,000–24,999   | $489/mo         | $635.70/mo     |
 | Pro        | 25,000–49,999   | $969/mo         | $1,260/mo      |
 | Enterprise | 50,000+         | Custom          | Custom         |
 
 Marketing plans are priced by contacts stored, not emails sent. The Free plan includes up to 1,000 emails per month. Pro plans include unlimited sending.
 
-Paubox Marketing is 100% HIPAA compliant and includes a business associate agreement (BAA) on every plan, including the Free plan. Most other email marketing platforms are not HIPAA compliant.
+Marketing emails are 100% HIPAA compliant and include a business associate agreement (BAA) on every plan, including the Free plan. Most other email marketing platforms are not HIPAA compliant.
 
 If you're a healthcare provider emailing your patients, you need a HIPAA compliant email marketing platform. Your patient list is protected health information (PHI) because it shows who your patients are. Any email platform you upload those contacts to must sign a BAA, even if all you send is a generic newsletter.
 
-Paubox Email API and Paubox Marketing are purchased separately, but both run from the same Paubox account. Emails sent through Paubox Marketing do not count toward your Email API volume.
+Transactional emails and Marketing emails are purchased separately, but both run from the same Paubox account. Marketing emails do not count toward your transactional email volume.
 
 ## Paubox Forms
 
@@ -173,7 +173,7 @@ Contact sales at [paubox.com/contact-us](https://www.paubox.com/contact-us).
 
 ## Billing
 
-Every paid Paubox product can be billed monthly or annually. Month-to-month billing costs roughly 30% more than annual billing. Paubox Email Suite plans and Paubox Mailbox include a 14-day free trial. Paubox Email API and Paubox Marketing each have a free plan.
+Every paid Paubox product can be billed monthly or annually. Month-to-month billing costs roughly 30% more than annual billing. Paubox Email Suite plans and Paubox Mailbox include a 14-day free trial. Transactional emails and Marketing emails each have a free plan.
 
 ## Feature Highlights
 
@@ -183,14 +183,14 @@ Every paid Paubox product can be billed monthly or annually. Month-to-month bill
 - **Plus**: All Standard features, AI-powered inbound security (phishing, malware, virus, and business email compromise detection), spam filtering, analysis of sender behavior and intent, ExecProtect+ display name spoofing protection, Paubox Tags for trusted senders, link and attachment scanning, QR code scanning, custom rules by domain, IP address, or keyword, quarantine management with plain-language explanations, voicemail and audio attachment transcription, Salesforce integration with add-on
 - **Premium**: All Plus features, inbound and outbound data loss prevention (DLP) with custom keyword and content rules, DLP notifications for admins, compliance users, and senders, inbound and outbound email archiving with unlimited storage at no extra cost for volume, automatic archive enrollment for new senders, archive search, view, and export
 
-### Paubox Email API
+### Transactional emails
 
 - **Free**: 300 emails/mo, REST API and SMTP API, dynamic email templates, deliverability setup (SPF, DKIM, DMARC)
 - **Pro**: All Free features, higher sending volume, Paubox Forms
 
 Both plans include real-time analytics, delivery webhooks, and official SDKs for Node.js, Ruby, Rails, Python, C#, Java, PHP, Perl, Go, and Rust.
 
-### Paubox Marketing
+### Marketing emails
 
 - **Free**: 500 contacts and up to 1,000 emails per month, personalized email containing PHI, audience segmentation
 - **Pro**: All Free features, more contacts, Paubox Forms
