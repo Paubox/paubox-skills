@@ -147,7 +147,7 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 
 ## Paubox MCP Server
 
-- [Paubox MCP Server](https://docs.paubox.com/mcp-server/index.md): 59 HIPAA compliant tools for AI assistants across email, scheduling, sending domains, receiving, Forms, Email Marketing, webhooks, account as code, and feedback
+- [Paubox MCP Server](https://docs.paubox.com/mcp-server/index.md): 122 HIPAA compliant tools for AI assistants across email, scheduling, sending domains, receiving, Forms, Marketing, webhooks, account as code, and feedback
 - [Quickstart](https://docs.paubox.com/mcp-server/quickstart.md): Connect Claude, Claude Desktop, Claude Code, Cursor, or any MCP-compatible client
 - [MCP tools](https://docs.paubox.com/mcp-server/tools.md): Parameter reference for every tool
 - [Authentication](https://docs.paubox.com/mcp-server/authentication.md): Connect with the OAuth connector, a request header, or an environment variable
@@ -214,6 +214,6 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 ## Optional
 
 - [GitHub SDKs](https://github.com/paubox): Open source SDKs for the Paubox Email API
-- [Paubox MCP Server endpoint](https://mcp.paubox.com/mcp): Hosted MCP server giving AI agents HIPAA compliant email, receiving, Forms, Email Marketing, and webhook tools
+- [Paubox MCP Server endpoint](https://mcp.paubox.com/mcp): Hosted MCP server giving AI agents HIPAA compliant email, receiving, Forms, Marketing, and webhook tools
 - [Support](https://support.paubox.com): Paubox help center and support documentation
 - [Main site](https://www.paubox.com): Paubox homepage
