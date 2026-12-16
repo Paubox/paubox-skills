@@ -103,7 +103,7 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 - [Dynamic templates](https://docs.paubox.com/email-api/dynamic-templates-guide.md): Reusable Handlebars templates for personalized messages
 - [Receiving email](https://docs.paubox.com/email-api/receiving.md): Provision receiving domains and mailboxes, and retrieve inbound email and attachments programmatically
 - [SMTP API](https://docs.paubox.com/email-api/smtp.md): Send over SMTP via smtp.paubox.com on port 587, 465, or 25, with TLS options and rate limits
-- [Webhooks](https://docs.paubox.com/email-api/webhooks.md): Real-time events for delivery, opens, failures, and inbound mail, with payloads, retries, and signature verification
+- [Webhooks](https://docs.paubox.com/email-api/webhooks.md): Real-time events for delivery, opens, failures, inbound mail, and contact unsubscribes and resubscribes, with payloads, retries, and signature verification
 - [Limits and overage rates](https://docs.paubox.com/email-api/limits.md): Sending limits, rate limits, and overage pricing
 - [Errors](https://docs.paubox.com/email-api/errors.md): HTTP error codes returned by the Email API, with common causes and fixes
 - [SDKs](https://docs.paubox.com/sdks.md): Official client libraries in C#, Go, Java, Node.js, Perl, PHP, Python, Rails, Ruby, and Rust
