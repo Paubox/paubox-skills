@@ -71,7 +71,7 @@
             },
             {
               "description": "Sends one secure test email from the demo account's verified domain to the reviewer. ChatGPT asks before sending.",
-              "prompt": "Send a secure email with Paubox from onboarding@paubox.dev to info@paubox.com with the subject \"Paubox test\" and the body \"Hello from ChatGPT.\"",
+              "prompt": "Send a secure email with Paubox from onboarding@review.paubox.dev to info@paubox.com with the subject \"Paubox test\" and the body \"Hello from ChatGPT.\"",
               "tools_triggered": "send_secure_email",
               "expected_behavior": "Asks the user to confirm the send, sends it, and returns the Paubox source tracking ID."
             },
