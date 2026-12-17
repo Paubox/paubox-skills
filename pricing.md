@@ -24,67 +24,23 @@ Priced by the number of senders. A sender is one email address, such as you@your
 
 ### Billed annually
 
-| Senders | Standard  | Plus      | Premium   |
-| ------- | --------- | --------- | --------- |
-| 1–5     | $32/mo    | $65/mo    | $75/mo    |
-| 10      | $85/mo    | $128/mo   | $143/mo   |
-| 15      | $137/mo   | $191/mo   | $212/mo   |
-| 20      | $190/mo   | $254/mo   | $280/mo   |
-| 25      | $242/mo   | $317/mo   | $348/mo   |
-| 30      | $295/mo   | $380/mo   | $417/mo   |
-| 35      | $347/mo   | $442/mo   | $485/mo   |
-| 40      | $400/mo   | $505/mo   | $553/mo   |
-| 45      | $452/mo   | $568/mo   | $622/mo   |
-| 50      | $505/mo   | $631/mo   | $690/mo   |
-| 51      | $374/mo   | $591/mo   | $642/mo   |
-| 55      | $403/mo   | $637/mo   | $692/mo   |
-| 60      | $440/mo   | $695/mo   | $755/mo   |
-| 65      | $477/mo   | $753/mo   | $818/mo   |
-| 70      | $513/mo   | $811/mo   | $881/mo   |
-| 75      | $550/mo   | $869/mo   | $944/mo   |
-| 80      | $587/mo   | $927/mo   | $1,007/mo |
-| 85      | $623/mo   | $985/mo   | $1,070/mo |
-| 90      | $660/mo   | $1,042/mo | $1,132/mo |
-| 95      | $697/mo   | $1,100/mo | $1,195/mo |
-| 100     | $733/mo   | $1,158/mo | $1,258/mo |
-| 100+    | Custom    | Custom    | Custom    |
+| Senders | Standard | Plus | Premium |
+| ------- | -------- | ---- | ------- |
+| 1–5     | $32/mo flat | $65/mo flat | $75/mo flat |
+| 6–50    | $32/mo, plus $10.50/mo for each sender after the fifth | $65/mo, plus $12.58/mo for each sender after the fifth | $75/mo, plus $13.67/mo for each sender after the fifth |
+| 51–100  | $7.33/mo per sender | $11.58/mo per sender | $12.58/mo per sender |
+| 101+    | Talk to sales | Talk to sales | Talk to sales |
 
 ### Billed monthly
 
-| Senders | Standard  | Plus      | Premium   |
-| ------- | --------- | --------- | --------- |
-| 1–5     | $42/mo    | $85/mo    | $98/mo    |
-| 10      | $110/mo   | $166/mo   | $186/mo   |
-| 15      | $178/mo   | $248/mo   | $275/mo   |
-| 20      | $246/mo   | $330/mo   | $364/mo   |
-| 25      | $315/mo   | $412/mo   | $453/mo   |
-| 30      | $383/mo   | $494/mo   | $542/mo   |
-| 35      | $451/mo   | $575/mo   | $631/mo   |
-| 40      | $519/mo   | $657/mo   | $719/mo   |
-| 45      | $588/mo   | $739/mo   | $808/mo   |
-| 50      | $656/mo   | $821/mo   | $897/mo   |
-| 51      | $486/mo   | $768/mo   | $834/mo   |
-| 55      | $524/mo   | $828/mo   | $900/mo   |
-| 60      | $572/mo   | $904/mo   | $982/mo   |
-| 65      | $619/mo   | $979/mo   | $1,063/mo |
-| 70      | $667/mo   | $1,054/mo | $1,145/mo |
-| 75      | $715/mo   | $1,130/mo | $1,227/mo |
-| 80      | $762/mo   | $1,205/mo | $1,309/mo |
-| 85      | $810/mo   | $1,280/mo | $1,391/mo |
-| 90      | $858/mo   | $1,355/mo | $1,472/mo |
-| 95      | $905/mo   | $1,431/mo | $1,554/mo |
-| 100     | $953/mo   | $1,506/mo | $1,636/mo |
-| 100+    | Custom    | Custom    | Custom    |
+| Senders | Standard | Plus | Premium |
+| ------- | -------- | ---- | ------- |
+| 1–5     | $41.60/mo flat | $84.50/mo flat | $97.50/mo flat |
+| 6–50    | $41.60/mo, plus $13.65/mo for each sender after the fifth | $84.50/mo, plus $16.36/mo for each sender after the fifth | $97.50/mo, plus $17.77/mo for each sender after the fifth |
+| 51–100  | $9.53/mo per sender | $15.06/mo per sender | $16.36/mo per sender |
+| 101+    | Talk to sales | Talk to sales | Talk to sales |
 
-Plans cover up to 5 senders at the base price. Between the rows shown, the price rises in equal steps per sender. From 51 senders, a lower per-sender rate applies to every sender.
-
-## High-Volume Examples
-
-To illustrate costs at scale, here are effective per-sender rates on annual billing:
-
-- **20 senders**: Standard at $190/mo — effective rate of $9.50 per sender.
-- **50 senders**: Plus at $631/mo — effective rate of $12.62 per sender.
-- **100 senders**: Standard at $733/mo — effective rate of $7.33 per sender. Plus at $1,158/mo — $11.58 per sender. Premium at $1,258/mo — $12.58 per sender.
+From 51 senders, the per-sender price applies to every sender.
 
 ## Paubox Mailbox
 
@@ -110,7 +66,7 @@ Realistic phishing simulations for your staff, plus the records you need for the
 | ------ | ----------------------------------- | ------------------ |
 | 1–50   | $2/mo per user ($24/yr per user)    | $2.60/mo per user  |
 | 51–100 | $1.42/mo per user ($17/yr per user) | $1.84/mo per user  |
-| 100+   | Talk to sales                       | Talk to sales      |
+| 101+   | Talk to sales                       | Talk to sales      |
 
 Above 50 users, every user is billed at the 51–100 rate. For more than 100 users, talk to Paubox sales at [paubox.com/contact-us](https://www.paubox.com/contact-us) for pricing.
 
@@ -118,28 +74,28 @@ To get started, talk to a Paubox expert at [paubox.com/contact-us](https://www.p
 
 ## Transactional emails
 
-| Plan       | Emails/mo       | Billed annually | Billed monthly |
-| ---------- | --------------- | --------------- | -------------- |
-| Free       | 1,000           | $0/mo           | $0/mo          |
-| Pro        | 1,001–4,999     | $59/mo          | $76.70/mo      |
-| Pro        | 5,000–9,999     | $104.17/mo      | $135.42/mo     |
-| Pro        | 10,000–29,999   | $208.33/mo      | $270.83/mo     |
-| Pro        | 30,000–49,999   | $312.50/mo      | $406.25/mo     |
-| Pro        | 50,000–99,999   | $470.83/mo      | $612.08/mo     |
-| Enterprise | 100,000+        | Custom          | Custom         |
+| Plan       | Emails/mo         | Billed annually | Billed monthly |
+| ---------- | ----------------- | --------------- | -------------- |
+| Free       | Up to 1,000       | $0/mo           | $0/mo          |
+| Pro        | 1,001–5,000       | $59/mo          | $76.70/mo      |
+| Pro        | 5,001–10,000      | $104.17/mo      | $135.42/mo     |
+| Pro        | 10,001–30,000     | $208.33/mo      | $270.83/mo     |
+| Pro        | 30,001–50,000     | $312.50/mo      | $406.25/mo     |
+| Pro        | 50,001–100,000    | $470.83/mo      | $612.08/mo     |
+| Enterprise | More than 100,000 | Talk to sales   | Talk to sales  |
 
 One email sent to one recipient counts as one email, whether the receiving server delivers it, defers it, or files it as spam. The Free plan sends up to 1,000 emails a month and 100 a day, then stops: sends are refused until the limit resets or you upgrade, with no overage and no automatic upgrade. On a Pro plan, if you send more emails than your plan allows in a billing period, a per-email overage fee applies and is added to a new invoice. The Free plan requires a verified account.
 
 ## Marketing emails
 
-| Plan       | Contacts        | Billed annually | Billed monthly |
-| ---------- | --------------- | --------------- | -------------- |
-| Free       | 500             | $0/mo           | $0/mo          |
-| Pro        | 501–4,999       | $99/mo          | $129/mo        |
-| Pro        | 5,000–9,999     | $199/mo         | $259/mo        |
-| Pro        | 10,000–24,999   | $489/mo         | $635.70/mo     |
-| Pro        | 25,000–49,999   | $969/mo         | $1,260/mo      |
-| Enterprise | 50,000+         | Custom          | Custom         |
+| Plan       | Contacts         | Billed annually | Billed monthly |
+| ---------- | ---------------- | --------------- | -------------- |
+| Free       | Up to 500        | $0/mo           | $0/mo          |
+| Pro        | 501–5,000        | $99/mo          | $129/mo        |
+| Pro        | 5,001–10,000     | $199/mo         | $259/mo        |
+| Pro        | 10,001–25,000    | $489/mo         | $635.70/mo     |
+| Pro        | 25,001–50,000    | $969/mo         | $1,260/mo      |
+| Enterprise | More than 50,000 | Talk to sales   | Talk to sales  |
 
 Marketing plans are priced by contacts stored, not emails sent. The Free plan includes up to 1,000 emails per month. Pro plans include unlimited sending.
 
