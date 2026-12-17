@@ -201,4 +201,4 @@ Both plans include a drag-and-drop email builder, dynamic text, an image and fil
 
 Six built-in phishing scenarios (including Microsoft login resets, DocuSign notifications, and package deliveries), AI variations of any scenario reviewed before sending, manual or automated monthly campaigns, sent, opened, and clicked tracking, an offenders list of who clicked or took action, one-click CSV export for audits, and campaign history with six-year audit logs.
 
-All plans include: a signed business associate agreement (BAA) at no charge, HITRUST certification, HIPAA compliance validated by third-party audits, TLS 1.2 and TLS 1.3 only, customer data encrypted at rest in U.S. data centers only, multi-factor authentication, U.S.-based support by phone and email, and a help center.
+All plans include: a signed business associate agreement (BAA) at no charge, HITRUST r2 certification, HIPAA compliance validated by third-party audits, TLS 1.2 and TLS 1.3 only, customer data encrypted at rest in U.S. data centers only, multi-factor authentication, U.S.-based support by phone and email, and a help center.
