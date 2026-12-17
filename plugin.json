@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "paubox",
   "version": "0.4.6",
-  "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+  "description": "Encrypted email for healthcare organizations: send secure email, check delivery, manage sending domains, receive inbound mail and run Paubox Forms",
   "author": {
     "name": "Paubox",
     "email": "support@paubox.com",
@@ -26,10 +26,10 @@
       "onboardingSkill": "./skills/paubox/SKILL.md",
       "interface": {
         "displayName": "Paubox",
-        "shortDescription": "HIPAA compliant secure email",
-        "longDescription": "Paubox is HIPAA compliant, HITRUST r2 certified email for healthcare. Connect your Paubox account to send encrypted email, check delivery, manage sending domains and run Paubox Forms from ChatGPT.\n\nWhat you can do:\n- Send secure email through the Paubox Email API. Every message is encrypted, and ChatGPT asks before anything is sent.\n- Check whether a message was delivered, opened or bounced.\n- See which sending domains are set up, which DNS records are still missing, and re-check verification.\n- List your Paubox Forms, their submission counts and statistics, and export submissions.\n- Manage Email API contacts, segments, templates and broadcasts, with an audience check before any broadcast goes out.\n\nBuilt for account work: this plugin doesn't ask for health information. Keep patient details out of your conversations unless your organization's agreement with OpenAI covers them.\n\nHow sign-in works: when you connect, you sign in to Paubox and an admin of your account approves the connection. You choose which products it can use (Email API, Marketing, Forms) and which sending domain, and ChatGPT only sees the tools those choices cover. Each connection gets its own key, which you can revoke at any time under Settings > Authorized Apps. Your API key is never pasted into the chat.\n\nRequires a Paubox account. Paubox is available to organizations in the United States.",
+        "shortDescription": "Encrypted email for healthcare",
+        "longDescription": "Paubox provides encrypted email and forms for healthcare organizations. Connect your Paubox account to send encrypted email, check delivery, manage sending domains and run Paubox Forms from ChatGPT.\n\nWhat you can do:\n- Send encrypted email through the Paubox Email API.\n- Check whether a message was delivered, opened or bounced.\n- See which sending domains are set up, which DNS records are still missing, and re-check verification.\n- List your Paubox Forms, their submission counts and statistics, and export submissions.\n- Manage Email API contacts, segments, templates and broadcasts, with an audience check before any broadcast goes out.\n\nBuilt for account work: this plugin doesn't ask for health information. Keep patient details out of your conversations unless your organization's agreement with OpenAI covers them.\n\nHow sign-in works: when you connect, you sign in to Paubox and an admin of your account approves the connection. You choose which products it can use (Email API, Marketing, Forms) and which sending domain, and ChatGPT only sees the tools those choices cover. Each connection gets its own key, which you can revoke at any time under Settings > Authorized Apps. Your API key is never pasted into the chat.\n\nRequires a Paubox account. Paubox is available to organizations in the United States.",
         "developerName": "Paubox, Inc.",
-        "category": "Productivity",
+        "category": "Communication",
         "capabilities": [
           "Send encrypted email",
           "Check delivery status",
