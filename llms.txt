@@ -217,5 +217,6 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 
 - [GitHub SDKs](https://github.com/paubox): Open source SDKs for the Paubox Email API
 - [Paubox MCP Server endpoint](https://mcp.paubox.com/mcp): Hosted MCP server giving AI agents HIPAA compliant email, receiving, Forms, Marketing, and webhook tools
+- [Trust Center](https://www.paubox.com/trust-center): Certifications, security documents and data handling at Paubox
 - [Support](https://support.paubox.com): Paubox help center and support documentation
 - [Main site](https://www.paubox.com): Paubox homepage
