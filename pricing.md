@@ -91,10 +91,10 @@ One email sent to one recipient counts as one email, whether the receiving serve
 | Plan       | Contacts         | Billed annually | Billed monthly |
 | ---------- | ---------------- | --------------- | -------------- |
 | Free       | Up to 500        | $0/mo           | $0/mo          |
-| Pro        | 501–5,000        | $99/mo          | $129/mo        |
-| Pro        | 5,001–10,000     | $199/mo         | $259/mo        |
+| Pro        | 501–5,000        | $99/mo          | $128.70/mo     |
+| Pro        | 5,001–10,000     | $199/mo         | $258.70/mo     |
 | Pro        | 10,001–25,000    | $489/mo         | $635.70/mo     |
-| Pro        | 25,001–50,000    | $969/mo         | $1,260/mo      |
+| Pro        | 25,001–50,000    | $969/mo         | $1,259.70/mo   |
 | Enterprise | More than 50,000 | Talk to sales   | Talk to sales  |
 
 Marketing plans are priced by contacts stored, not emails sent. The Free plan includes up to 1,000 emails per month. Pro plans include unlimited sending.
