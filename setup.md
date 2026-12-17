@@ -39,7 +39,7 @@ Ask everything in one message. Suggest a default for each question so the person
 
 Also tell the person:
 - You will send a first test email from the Paubox sandbox address before any DNS work, so they can see a working send in their own inbox within minutes.
-- The Email API free tier is 300 emails a month and **includes a BAA**. Over that, the account moves to a paid tier automatically. Prices: https://www.paubox.com/pricing.md
+- The Email API free tier is 1,000 emails a month and 100 a day, and **includes a BAA**. At either limit, sends are refused until it resets or the person upgrades; the account is never upgraded or billed automatically. Prices: https://www.paubox.com/pricing.md
 - If they plan to put PHI into *your* context (for example, asking you to send a specific patient's results), they need a BAA with your AI provider as well. Paubox's BAA covers email delivery, not your context window.
 
 ## Step 3: Get an account and connect
@@ -84,7 +84,7 @@ Before any DNS work, prove the connection works end to end. Every account can se
 
 - `from`: `onboarding@paubox.dev`
 - `recipients`: the email address on the person's Paubox account. Any other recipient returns `403 Sandbox Recipient Not Allowed`.
-- Up to 100 emails per account per day; past that, sends return `429 Daily Message Limit Reached` until midnight UTC.
+- Up to 100 emails per account per day; past that, sends return `429 Daily Message Limit Reached` until midnight UTC. On the free plan, sandbox sends count toward the plan's 100 a day and 1,000 a month instead.
 - Needs the All Domains key from Step 3b, or an MCP connection approved for All Domains.
 - Delivery is real. Ask the person to confirm the email arrived, and check its status with the `sourceTrackingId`.
 
@@ -92,7 +92,7 @@ Get approval before this first send. A brand-new account can do this test right 
 
 ## Step 5: Verify the sending domain
 
-The sandbox only reaches the person's own inbox. To send to anyone else, or more than 100 emails a day, the account needs its own verified domain. This is the step where setup most often stalls. Take it on yourself.
+The sandbox only reaches the person's own inbox. To send to anyone else, or (on a paid plan) more than 100 emails a day, the account needs its own verified domain. This is the step where setup most often stalls. Take it on yourself.
 
 1. **Add the domain.** Use MCP `add_sending_domain`, `paubox domains add <domain>`, or `POST /domains` (these need a full-access key), or have the person add it in Settings > Domains (https://next.paubox.com/settings/domains). Paubox returns the DKIM and SPF records to publish, plus a recommended DMARC record.
 2. **Check what's already there.** If you can do DNS lookups (`dig TXT example.com`), look for an existing SPF record. A domain may only have **one** SPF record. If one exists, the Paubox value must be **merged** into it, never published as a second record. Show the person the merged record before anything changes.
