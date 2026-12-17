@@ -120,15 +120,15 @@ To get started, talk to a Paubox expert at [paubox.com/contact-us](https://www.p
 
 | Plan       | Emails/mo       | Billed annually | Billed monthly |
 | ---------- | --------------- | --------------- | -------------- |
-| Free       | 300             | $0/mo           | $0/mo          |
-| Pro        | 301–4,999       | $59/mo          | $76.70/mo      |
+| Free       | 1,000           | $0/mo           | $0/mo          |
+| Pro        | 1,001–4,999     | $59/mo          | $76.70/mo      |
 | Pro        | 5,000–9,999     | $104.17/mo      | $135.42/mo     |
 | Pro        | 10,000–29,999   | $208.33/mo      | $270.83/mo     |
 | Pro        | 30,000–49,999   | $312.50/mo      | $406.25/mo     |
 | Pro        | 50,000–99,999   | $470.83/mo      | $612.08/mo     |
 | Enterprise | 100,000+        | Custom          | Custom         |
 
-One email sent to one recipient counts as one email, whether the receiving server delivers it, defers it, or files it as spam. If you send more emails than your plan allows in a billing period, a per-email overage fee applies and is added to a new invoice. The Free plan requires a verified account.
+One email sent to one recipient counts as one email, whether the receiving server delivers it, defers it, or files it as spam. The Free plan sends up to 1,000 emails a month and 100 a day, then stops: sends are refused until the limit resets or you upgrade, with no overage and no automatic upgrade. On a Pro plan, if you send more emails than your plan allows in a billing period, a per-email overage fee applies and is added to a new invoice. The Free plan requires a verified account.
 
 ## Marketing emails
 
@@ -185,7 +185,7 @@ Every paid Paubox product can be billed monthly or annually. Month-to-month bill
 
 ### Transactional emails
 
-- **Free**: 300 emails/mo, REST API and SMTP API, dynamic email templates, deliverability setup (SPF, DKIM, DMARC)
+- **Free**: 1,000 emails/mo (up to 100 a day), REST API and SMTP API, dynamic email templates, deliverability setup (SPF, DKIM, DMARC)
 - **Pro**: All Free features, higher sending volume, Paubox Forms
 
 Both plans include real-time analytics, delivery webhooks, and official SDKs for Node.js, Ruby, Rails, Python, C#, Java, PHP, Perl, Go, and Rust.
