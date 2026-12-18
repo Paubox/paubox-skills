@@ -55,7 +55,7 @@ You can't sign up for them. The person agrees to the terms and the BAA.
 If you'll connect through the Paubox MCP server (option 1 in 3c), the person doesn't create a key for that: Sign In with Paubox creates one for the connection. Create keys here for the CLI and app code.
 
 Keys are created in the dashboard (Settings > API Keys: https://next.paubox.com/settings/api_keys). A key doesn't need a verified domain, so have the person create one now. Ask them to choose:
-- Scope: **Paubox Email API**, plus **Paubox Forms** if the forms track is in use
+- Scope: **Email API**, plus **Forms** if the forms track is in use
 - Domain: **All Domains**. The sandbox sender in Step 4 only works with a key that isn't restricted to a domain.
 - Name: something like `agent-setup`
 
@@ -138,7 +138,7 @@ The sandbox only reaches the person's own inbox. To send to anyone else, or (on 
 
 ### Intake forms (Paubox Forms)
 
-- Creating and managing forms needs a key with the **forms** scope.
+- Creating and managing forms needs a key with the **Forms** scope.
 - Test with made-up submissions only. Export or delete test submissions before the form goes live.
 - Docs: https://docs.paubox.com/forms.md
 
