@@ -1,0 +1,35 @@
+# URLs allowed in plugins/paubox/. Checked by scripts/check_plugin_text.py.
+# Query strings, trailing punctuation and trailing slashes are ignored.
+#
+# New URLs are one of the things the Claude directory's text check refuses
+# on an update. Add one only when the skill needs it, batch new links into a
+# single release, and expect to explain them in an appeal.
+
+# In v0.4.4, the last version approved without an appeal
+https://api.paubox.com/v1/email
+https://api.paubox.com/v1/email/domains
+https://api.paubox.com/v1/email/message_receipt
+https://api.paubox.com/v1/email/messages
+https://docs.paubox.com/cli
+https://docs.paubox.com/cli/commands.md
+https://docs.paubox.com/email-api/idempotency.md
+https://docs.paubox.com/email-api/smtp.md
+https://docs.paubox.com/llms.txt
+https://docs.paubox.com/mcp-server/quickstart
+https://docs.paubox.com/mcp-server/tools.md
+https://docs.paubox.com/node-sdk/quickstart.md
+https://docs.paubox.com/python-sdk/quickstart.md
+https://docs.paubox.com/rails-sdk/quickstart.md
+https://docs.paubox.com/sdks.md
+https://github.com/Paubox/paubox-skills
+https://mcp.paubox.com/mcp
+https://status.paubox.com
+https://www.paubox.com
+https://www.paubox.com/pricing/paubox-email-api
+https://www.paubox.com/privacy-policy
+https://www.paubox.com/setup.md
+
+# Added in v0.4.5. Refused automatically, appeal filed 2026-12-15.
+# Remove these (and the text that uses them) if the appeal is denied.
+https://api.paubox.com/v1/marketing
+https://docs.paubox.com/email-api/marketing.md
