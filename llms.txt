@@ -37,6 +37,14 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 - [Connect Paubox to Cursor or Windsurf](https://www.paubox.com/setup/mcp/cursor-windsurf.md): Connect the Paubox MCP server to Cursor or Windsurf
 - [Agent skills index](https://www.paubox.com/.well-known/agent-skills/index.json): Installable Paubox agent skills (paubox and hipaa-email) in Agent Skills Discovery format
 
+## Agent skills
+
+- [Email API getting-started skill](https://www.paubox.com/paubox-email-api-start-SKILL.md): Skill for AI agents that takes a person from no account to a delivered email through the Paubox Email API: signup, the API key, connecting it, the sandbox sender, verifying the sending domain, and safe retries, attachments, scheduled sends, templates, and receiving
+- [MCP setup skill](https://www.paubox.com/paubox-mcp-setup-SKILL.md): Skill for AI agents that connects the agent to the Paubox MCP server: choosing the transport, Sign In with Paubox or a scoped API key, validating the connection, and a first test email
+- [Forms getting-started skill](https://www.paubox.com/paubox-forms-start-SKILL.md): Skill for AI agents that builds a first Paubox Form through the Forms API, from schema to activated form, test submissions, and a signed PDF export
+- [Marketing getting-started skill](https://www.paubox.com/paubox-marketing-start-SKILL.md): Skill for AI agents that sends a first Paubox Marketing broadcast to a test segment of one, reads delivery and click results, and explains the opt-out rules
+- [Agent inbox skill](https://www.paubox.com/paubox-agent-inbox-SKILL.md): Gives an AI agent its own email inbox on a Paubox receiving domain, processes each message under rules its human writes, and replies securely
+
 ## Use cases
 
 - [What can Paubox do for you?](https://www.paubox.com/solutions/use-cases.md): All 19 use cases, with the product behind each one
