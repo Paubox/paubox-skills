@@ -1,0 +1,29 @@
+name: Plugin text check
+
+# The Claude plugin directory refuses updates whose text matches its automated
+# check (install wording, package names, literal commands, env-var reads, new
+# URLs). This fails the PR on the patterns that have caused refusals, so they
+# are fixed before a release is submitted. See scripts/check_plugin_text.py.
+
+on:
+  # No paths filter, so the check can be made required without blocking PRs
+  # that don't touch the plugin.
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  plugin-text:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Check plugin text
+        run: python3 scripts/check_plugin_text.py
