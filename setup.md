@@ -59,7 +59,7 @@ Keys are created in the dashboard (Settings > API Keys: https://next.paubox.com/
 - Domain: **All Domains**. The sandbox sender in Step 4 only works with a key that isn't restricted to a domain.
 - Name: something like `agent-setup`
 
-If the marketing track is in use, the same Paubox Email API key works for marketing, so there's no separate Marketing key to create. When Marketing is turned on, Paubox creates a key with the **Paubox Marketing** scope on the account and sends marketing email with it; tell the person not to revoke that key. Docs: https://docs.paubox.com/email-api/marketing.md
+If the marketing track is in use, the same Paubox Email API key works for marketing, so there's no separate Marketing key to create. When Marketing is turned on, Paubox creates one more key on the account, listed as **Paubox Marketing** under Settings > API Keys, and sends marketing email with it; tell the person not to revoke that key. Docs: https://docs.paubox.com/email-api/marketing.md
 
 After the domain is verified in Step 5, application code should get its own key restricted to that domain, named like `prod-app-sending`.
 
@@ -67,7 +67,7 @@ After the domain is verified in Step 5, application code should get its own key 
 
 Use the first option that works in your environment:
 
-1. **Paubox MCP server (preferred in chat apps and IDEs).** Add `https://mcp.paubox.com/mcp` as a connector and connect it. The Paubox approval page opens, and **the person**, who must be an admin of the Paubox account, uses **Sign In with Paubox**: they choose the scopes (any of **Email API**, **Marketing**, and **Forms**) and the domain, and click **Approve**. Have them choose **All Domains** for the sandbox test in Step 4. Paubox creates a key for the connection, and the hosted connector doesn't accept a pasted key. The key travels with the connection, not through you. Docs: https://docs.paubox.com/mcp-server/quickstart.md
+1. **Paubox MCP server (preferred in chat apps and IDEs).** Add `https://mcp.paubox.com/mcp` as a connector and connect it. The Paubox approval page opens, and **the person**, who must be an admin of the Paubox account, uses **Sign In with Paubox**: they choose the scopes (**Email API**, **Forms**, or both; **Email API** covers Marketing) and the domain, and click **Approve**. Have them choose **All Domains** for the sandbox test in Step 4. Paubox creates a key for the connection, and the hosted connector doesn't accept a pasted key. The key travels with the connection, not through you. Docs: https://docs.paubox.com/mcp-server/quickstart.md
   - No MCP tool takes the key as a parameter, so it never passes through your context.
 2. **Paubox CLI (preferred in a terminal).** Ask the person to run these themselves, because `auth login` prompts for the key interactively and stores it in the OS keychain:
 ```bash
