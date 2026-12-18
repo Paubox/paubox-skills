@@ -27,6 +27,8 @@ gemini extensions install https://github.com/Paubox/paubox-skills
 
 The extension loads both skills and the Paubox MCP server. Run `/mcp auth paubox` to Sign In with Paubox. Antigravity CLI can import it as a plugin.
 
+ChatGPT and Codex (ChatGPT Directory): the repo root is also the Agent Plugins package OpenAI reviews. Its listing, review test cases and OAuth settings live under `extensions.com.openai` in `plugin.json` and `mcp.json`. Build the upload with `scripts/build_openai_package.sh`, which writes `dist/paubox-openai-plugin.zip`.
+
 `npx skills add` installs the skills only. To use the MCP tools with it, add the server to your client as well: `https://mcp.paubox.com/mcp`.
 
 ## Skills

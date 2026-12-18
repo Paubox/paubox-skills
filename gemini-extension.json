@@ -1,6 +1,6 @@
 {
   "name": "paubox",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
   "mcpServers": {
     "paubox": {

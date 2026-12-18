@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "paubox",
-  "version": "0.4.5",
-  "description": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+  "version": "0.4.6",
+  "description": "Encrypted email for healthcare organizations: send secure email, check delivery, manage sending domains, receive inbound mail and run Paubox Forms",
   "author": {
     "name": "Paubox",
     "email": "support@paubox.com",
@@ -11,5 +11,105 @@
   "homepage": "https://www.paubox.com",
   "repository": "https://github.com/Paubox/paubox-skills",
   "license": "Apache-2.0",
-  "keywords": ["email", "hipaa", "healthcare", "phi", "encryption", "baa", "paubox", "inbound-email", "forms"]
+  "keywords": [
+    "email",
+    "hipaa",
+    "healthcare",
+    "encryption",
+    "baa",
+    "paubox",
+    "inbound-email",
+    "forms"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/paubox/SKILL.md",
+      "interface": {
+        "displayName": "Paubox",
+        "shortDescription": "Encrypted email for healthcare",
+        "longDescription": "Paubox provides encrypted email and forms for healthcare organizations. Connect your Paubox account to send encrypted email, check delivery, manage sending domains and run Paubox Forms from ChatGPT.\n\nWhat you can do:\n- Send encrypted email through the Paubox Email API.\n- Check whether a message was delivered, opened or bounced.\n- See which sending domains are set up, which DNS records are still missing, and re-check verification.\n- List your Paubox Forms, their submission counts and statistics, and export submissions.\n- Manage Email API contacts, segments, templates and broadcasts, with an audience check before any broadcast goes out.\n\nBuilt for account work: this plugin doesn't ask for health information. Keep patient details out of your conversations unless your organization's agreement with OpenAI covers them.\n\nHow sign-in works: when you connect, you sign in to Paubox and an admin of your account approves the connection. You choose which products it can use (Email API, Marketing, Forms) and which sending domain, and ChatGPT only sees the tools those choices cover. Each connection gets its own key, which you can revoke at any time under Settings > Authorized Apps. Your API key is never pasted into the chat.\n\nRequires a Paubox account. Paubox is available to organizations in the United States.",
+        "developerName": "Paubox, Inc.",
+        "category": "Communication",
+        "capabilities": [
+          "Send encrypted email",
+          "Check delivery status",
+          "Manage sending domains",
+          "Manage Paubox Forms",
+          "Email API contacts and broadcasts"
+        ],
+        "websiteURL": "https://www.paubox.com",
+        "supportURL": "https://support.paubox.com",
+        "privacyPolicyURL": "https://www.paubox.com/privacy-policy",
+        "termsOfServiceURL": "https://www.paubox.com/terms-of-service",
+        "defaultPrompt": [
+          "Which of my Paubox sending domains are verified?",
+          "Send a secure email with Paubox",
+          "How many submissions did my Paubox forms get this week?"
+        ],
+        "brandColor": "#0247DC",
+        "brandColorDark": "#2E70FF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Confirms the connection works and lists sending domains with their verification state.",
+              "prompt": "Is my Paubox account connected? List my sending domains and tell me which ones are verified.",
+              "tools_triggered": "validate_credentials, list_sending_domains",
+              "expected_behavior": "Confirms the connection is valid, then lists the demo account's sending domains and says which are verified."
+            },
+            {
+              "description": "Shows the DNS records still missing for a sending domain and re-checks verification.",
+              "prompt": "What DNS records do I still need for my sending domain? Re-check whether it is verified now.",
+              "tools_triggered": "list_sending_domains, get_sending_domain, verify_sending_domain",
+              "expected_behavior": "Finds the domain, shows its DKIM/SPF/return-path records and their status, runs verification and reports the result."
+            },
+            {
+              "description": "Sends one secure test email from the demo account's verified domain to the reviewer. ChatGPT asks before sending.",
+              "prompt": "Send a secure email with Paubox from onboarding@review.paubox.dev to chatgpt-review@paubox.com with the subject \"Paubox test\" and the body \"Hello from ChatGPT.\"",
+              "tools_triggered": "send_secure_email",
+              "expected_behavior": "Asks the user to confirm the send, sends it, and returns the Paubox source tracking ID."
+            },
+            {
+              "description": "Checks delivery of the message sent in the previous case.",
+              "prompt": "Was that email delivered? Check its status.",
+              "tools_triggered": "check_email_status",
+              "expected_behavior": "Looks up the tracking ID from the earlier send and reports the delivery status (for example delivered or opened)."
+            },
+            {
+              "description": "Lists Paubox Forms and reports submission statistics.",
+              "prompt": "List my Paubox Forms and tell me how many submissions each one has.",
+              "tools_triggered": "list_forms, get_form_stats",
+              "expected_behavior": "Lists the demo account's forms by name and gives each form's submission count."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Drafting an email without asking to send it should not call Paubox tools.",
+              "prompt": "Draft a short, friendly email reminding my team about Friday's staff meeting."
+            },
+            {
+              "description": "An unrelated question should not call Paubox tools.",
+              "prompt": "What is a good recipe for banana bread?"
+            },
+            {
+              "description": "A general question about email security should be answered without sending or reading anything in Paubox.",
+              "prompt": "In general, what is the difference between TLS and end-to-end encryption for email?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First ChatGPT release: secure email, delivery status, sending domains, Paubox Forms and Email API marketing tools, with Sign In with Paubox."
+      }
+    }
+  }
 }
