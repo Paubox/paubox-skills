@@ -44,6 +44,11 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 - [Forms getting-started skill](https://www.paubox.com/paubox-forms-start-SKILL.md): Skill for AI agents that builds a first Paubox Form through the Forms API, from schema to activated form, test submissions, and a signed PDF export
 - [Marketing getting-started skill](https://www.paubox.com/paubox-marketing-start-SKILL.md): Skill for AI agents that sends a first Paubox Marketing broadcast to a test segment of one, reads delivery and click results, and explains the opt-out rules
 - [Agent inbox skill](https://www.paubox.com/paubox-agent-inbox-SKILL.md): Gives an AI agent its own email inbox on a Paubox receiving domain, processes each message under rules its human writes, and replies securely
+- [Email migration skill](https://www.paubox.com/paubox-email-migration-SKILL.md): Moves every email an app sends from SendGrid, Mailgun, Postmark, Resend, Amazon SES, or any SMTP provider to the Paubox Email API, then adds a project rule so future email features use Paubox too
+- [Email testing skill](https://www.paubox.com/paubox-email-testing-SKILL.md): End-to-end tests for every email an app sends, using a Paubox receiving domain as a catch-all test inbox, locally and in CI
+- [Email design skill](https://www.paubox.com/paubox-email-design-SKILL.md): Designs on-brand, email-safe HTML, sends a welcome series through the Email API and a newsletter as a broadcast, and uses the results of each send to shape the next
+- [Headless personalized send skill](https://www.paubox.com/headless-personalized-send-SKILL.md): Sends one personalized email to each person on a short list through the Paubox Email API, after the human approves every draft and a test
+- [Patient recall skill](https://www.paubox.com/paubox-patient-recall-SKILL.md): Runs monthly patient recall with Paubox Marketing: one email per group of overdue patients, a nudge to everyone who didn't click the booking button, a call list for the front desk, and a report of how many patients came back
 
 ## Use cases
 
