@@ -49,6 +49,11 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 - [Email design skill](https://www.paubox.com/paubox-email-design-SKILL.md): Designs on-brand, email-safe HTML, sends a welcome series through the Email API and a newsletter as a broadcast, and uses the results of each send to shape the next
 - [Headless personalized send skill](https://www.paubox.com/headless-personalized-send-SKILL.md): Sends one personalized email to each person on a short list through the Paubox Email API, after the human approves every draft and a test
 - [Patient recall skill](https://www.paubox.com/paubox-patient-recall-SKILL.md): Runs monthly patient recall with Paubox Marketing: one email per group of overdue patients, a nudge to everyone who didn't click the booking button, a call list for the front desk, and a report of how many patients came back
+- [Pre-visit paperwork skill](https://www.paubox.com/paubox-pre-visit-paperwork-SKILL.md): Turns a practice's new-patient packet into signable Paubox Forms, emails each new patient the link before their visit with a scheduled reminder, follows up on unfinished paperwork, and files each signed PDF
+- [Channel measurement skill](https://www.paubox.com/agent-channel-measurement-SKILL.md): Sets up outcome measurement for a marketing channel an agent is about to run, before the first send: individual attribution or population comparison, the eligible population, and a recurring report with its caveats
+- [AI build questions skill](https://www.paubox.com/ai-build-questions-SKILL.md): Puts five questions to an AI project, feature, or vendor that would touch a patient workflow, and writes a one-page scorecard of what was answered, the proof behind each answer, and the gaps
+- [Department context layer skill](https://www.paubox.com/department-context-layer-SKILL.md): Sets up a context layer for a department, with a router and context pages, so agents read shared facts instead of carrying their own copies
+- [Skill library review skill](https://www.paubox.com/skill-library-review-SKILL.md): Reviews a directory of skills for descriptions that never trigger, competing skills, duplicated facts, machine-specific paths, and missing failure behavior, and writes one report
 
 ## Use cases
 
