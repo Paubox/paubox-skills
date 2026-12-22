@@ -84,5 +84,5 @@ There are guides for SendGrid, Amazon SES, Mailgun, Postmark and Resend, linked 
 
 - Domain verification and scoped keys come first: one key per sending domain.
 - Status lookups are by `sourceTrackingId`.
-- Outbound webhooks aren't retried, so reconcile important messages with `message_receipt`.
+- Webhook deliveries are retried for 4 attempts and then dropped, so reconcile important messages with `message_receipt`.
 - Put an `Idempotency-Key` on every send from the start, even if the old provider didn't need one.

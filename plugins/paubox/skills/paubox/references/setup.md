@@ -77,4 +77,4 @@ Once the domain is `verified`, change `from` to an address on it and send to any
 ## 7. Optional: inbound mail and webhooks
 
 - Inbound: MCP `create_receiving_domain` (optional `slug`) creates a domain under `inbound.paubox.email` with DNS set up automatically. Then `create_receiving_mailbox`. See `status-and-webhooks.md`.
-- Delivery events: MCP `create_webhook_endpoint`, the CLI, or `POST /webhook_endpoints`. See `status-and-webhooks.md`.
+- Delivery events: MCP `create_webhook_endpoint`, the CLI, or `POST https://api.paubox.com/v1/webhooks/endpoints`. See `status-and-webhooks.md`.
