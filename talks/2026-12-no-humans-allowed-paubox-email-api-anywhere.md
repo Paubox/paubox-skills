@@ -12,7 +12,7 @@ The goal: you should be able to pick the right path in one step, ship a working 
 
 ## 1. Why Paubox, in one paragraph
 
-Paubox is HIPAA compliant, HITRUST r2 certified email infrastructure. Paubox encrypts the whole message, subject line included, and recipients read it in their normal inbox with no portal and no password. A Business Associate Agreement is included, even on the free tier (300 emails/month). That means the integration work is plumbing, not compliance theater.
+Paubox is HIPAA compliant, HITRUST r2 certified email infrastructure. Paubox encrypts the whole message, subject line included, and recipients read it in their normal inbox with no portal and no password. A Business Associate Agreement is included, even on the free tier (1,000 emails/month, up to 100 a day). That means the integration work is plumbing, not compliance theater.
 
 ---
 
