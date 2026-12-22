@@ -31,6 +31,7 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 - [Email Suite setup for Microsoft 365](https://www.paubox.com/setup/microsoft-365.md): Set up Paubox Email Suite with Microsoft 365
 - [Connect Paubox to Claude](https://www.paubox.com/setup/mcp/claude.md): Connect the Paubox MCP server to Claude
 - [Paubox in the Claude directory](https://claude.ai/directory/connectors/paubox): Listing page where a person connects Paubox to Claude
+- [Paubox in Perplexity connectors](https://www.perplexity.ai/plugins/connectors/paubox): Listing page where a person connects Paubox to Perplexity
 - [Connect Paubox to Claude Code](https://www.paubox.com/setup/mcp/claude-code.md): Connect the Paubox MCP server to Claude Code
 - [Connect Paubox to ChatGPT](https://www.paubox.com/setup/mcp/chatgpt.md): Connect the Paubox MCP server to ChatGPT
 - [Connect Paubox to Gemini](https://www.paubox.com/setup/mcp/gemini.md): Connect the Paubox MCP server to Gemini
