@@ -48,7 +48,7 @@ A Paubox-hosted, HIPAA compliant email address at @pauboxmail.com, for people wh
 
 | Plan           | Billed annually                          | Billed monthly     |
 | -------------- | ---------------------------------------- | ------------------ |
-| Paubox Mailbox | $20/mo per mailbox ($240/yr per mailbox) | $26/mo per mailbox |
+| Paubox Mailbox | $20/mo per mailbox                       | Not offered        |
 
 Every mailbox includes a 14-day free trial.
 
@@ -129,7 +129,7 @@ Contact sales at [paubox.com/contact-us](https://www.paubox.com/contact-us).
 
 ## Billing
 
-Every paid Paubox product can be billed monthly or annually. Month-to-month billing costs roughly 30% more than annual billing. Paubox Email Suite plans and Paubox Mailbox include a 14-day free trial. Transactional emails and Marketing emails each have a free plan.
+Every paid Paubox product except Paubox Mailbox can be billed monthly or annually; Paubox Mailbox is billed annually only. Month-to-month billing costs roughly 30% more than annual billing. Paubox Email Suite plans and Paubox Mailbox include a 14-day free trial. Transactional emails and Marketing emails each have a free plan.
 
 ## Feature Highlights
 
