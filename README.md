@@ -27,7 +27,7 @@ gemini extensions install https://github.com/Paubox/paubox-skills
 
 The extension loads both skills and the Paubox MCP server. Run `/mcp auth paubox` to Sign In with Paubox. Antigravity CLI can import it as a plugin.
 
-`npx skills add` installs the skills only. To use the MCP tools with it, add the server to your client as well: `https://mcp.paubox.com/mcp`.
+`npx skills add` installs the skills only. To use the MCP tools with it, add the server to your client as well: `https://mcp.paubox.com/mcp`. In Claude, connect from [Paubox in the Claude directory](https://claude.ai/directory/connectors/paubox).
 
 ## Skills
 
