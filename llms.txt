@@ -34,6 +34,7 @@ Paubox publishes original research on healthcare email security, HIPAA complianc
 - [Connect Paubox to Claude Code](https://www.paubox.com/setup/mcp/claude-code.md): Connect the Paubox MCP server to Claude Code
 - [Connect Paubox to ChatGPT](https://www.paubox.com/setup/mcp/chatgpt.md): Connect the Paubox MCP server to ChatGPT
 - [Connect Paubox to Gemini](https://www.paubox.com/setup/mcp/gemini.md): Connect the Paubox MCP server to Gemini
+- [Paubox in the Gemini CLI extension gallery](https://geminicli.com/extensions/?name=Pauboxpaubox-skills): Listing page for the Paubox extension for Gemini CLI, which adds the Paubox MCP server and agent skills
 - [Connect Paubox to Microsoft 365 Copilot](https://www.paubox.com/setup/mcp/copilot.md): Connect the Paubox MCP server to Microsoft 365 Copilot
 - [Connect Paubox to Cursor or Windsurf](https://www.paubox.com/setup/mcp/cursor-windsurf.md): Connect the Paubox MCP server to Cursor or Windsurf
 - [Agent skills index](https://www.paubox.com/.well-known/agent-skills/index.json): Installable Paubox agent skills (paubox and hipaa-email) in Agent Skills Discovery format
