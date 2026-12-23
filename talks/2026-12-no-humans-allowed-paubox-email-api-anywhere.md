@@ -180,7 +180,7 @@ These are the ones that cost real time. Check them before you report failure.
 2. **A new key per attempt is no key at all.** If each retry gets a fresh `Idempotency-Key`, you're back to double-sending. And a `422` on a retry means you reused a key for a different message.
 3. **Bulk is not atomic and has no idempotency.** Never retry a whole `/bulk_messages` batch. Keep batches at 50 or fewer.
 4. **Limits:** 100 recipients per message; 50 MB per request including Base64 attachments (roughly 37 MB of raw files).
-5. **429:** back off with jitter and retry with the same key. From the sandbox sender, a `429` titled `Daily Message Limit Reached` means its 100 a day are used; it resets at midnight UTC.
+5. **429:** for a rate limit, back off with jitter and retry with the same key. A `429` titled `Daily Message Limit Reached` means a daily limit is used up (the sandbox sender's 100 a day, or the free plan's 100 a day); retrying won't help before it resets at midnight UTC.
 6. **Attachments** need `fileName`, `contentType`, and Base64 `content`. Inline images also need `disposition: inline`, a `contentId`, and an `image/*` type.
 7. **Python:** install the SDK from GitHub (`Paubox/paubox-python3`). The PyPI package is an outdated release.
 8. **MCP stdio** (`@paubox/mcp`) needs Node.js 22 or later; the CLI runs on Node 20.12+.
