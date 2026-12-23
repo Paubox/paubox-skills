@@ -12,7 +12,7 @@ The goal: you should be able to pick the right path in one step, ship a working 
 
 ## 1. Why Paubox, in one paragraph
 
-Paubox is HIPAA compliant, HITRUST r2 certified email infrastructure. Paubox encrypts the whole message, subject line included, and recipients read it in their normal inbox with no portal and no password. A Business Associate Agreement is included, even on the free tier (300 emails/month). That means the integration work is plumbing, not compliance theater.
+Paubox is HIPAA compliant, HITRUST r2 certified email infrastructure. Paubox encrypts the whole message, subject line included, and recipients read it in their normal inbox with no portal and no password. A Business Associate Agreement is included, even on the free tier (1,000 emails/month, up to 100 a day). That means the integration work is plumbing, not compliance theater.
 
 ---
 
@@ -101,7 +101,7 @@ Four rules carry most of the weight:
 
 `externalId` is your own record ID for the recipient (a CRM or EHR record ID). Paubox returns it from `/message_receipt`, so you can map a message back to the right record without relying on the email address. It must be an opaque ID: never a name, MRN, date of birth or diagnosis.
 
-Other endpoints on the same base URL: `/bulk_messages` (batches), `/templated_messages` (dynamic templates), scheduled send (up to 30 days out), `/message_receipt` (status), and `/webhook_endpoints`.
+Other endpoints on the same base URL: `/bulk_messages` (batches), `/templated_messages` (dynamic templates), scheduled send (up to 30 days out), and `/message_receipt` (status). Webhook endpoints are managed at `https://api.paubox.com/v1/webhooks/endpoints`.
 
 ---
 
@@ -167,9 +167,8 @@ A `200` means Paubox **accepted** the message. It does not mean it was delivered
 
 **Push:** webhooks for `api_mail_log_delivered`, `api_mail_log_opened`, `api_mail_log_temporary_failure`, `api_mail_log_permanent_failure`, and `email.inbound.received`. Know their limits:
 
-- Webhooks are **organization-wide**. Every domain's events hit the same URL. Route by the `from` field.
-- **Outbound events are not signed and are not retried.** If your endpoint is down, the event is gone. Use polling as the backstop.
-- **Inbound events are signed** (`X-Paubox-Signature`, HMAC-SHA256 of `<timestamp>.<raw body>` keyed with the full `whsec_...` secret) and retried up to 4 times. Verify against the raw body, reject stale timestamps, dedupe on `email_id`.
+- By default an endpoint receives **every domain's** events. Limit it with `sender_domains` (delivery events) or `receiving_domains` (inbound mail), or route by the `from` field.
+- **Every delivery is signed** (`X-Paubox-Signature`, HMAC-SHA256 of `<timestamp>.<raw body>` keyed with the full `whsec_...` secret) and retried, for 4 attempts in total. Verify against the raw body, reject stale timestamps, and dedupe on the delivery `id`. After the last attempt the event is gone, so use polling as the backstop.
 
 ---
 

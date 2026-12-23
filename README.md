@@ -70,7 +70,7 @@ The plugin registers Paubox's hosted MCP server at `https://mcp.paubox.com/mcp` 
 
 ## Prerequisites
 
-- A Paubox account (the free tier includes 300 emails a month and a BAA): https://www.paubox.com/pricing/paubox-email-api
+- A Paubox account (the free tier includes 1,000 emails a month, up to 100 a day, and a BAA): https://www.paubox.com/pricing/paubox-email-api
 - An Email API key, or a Paubox MCP connection approved with Sign In with Paubox. An agent can add and verify the sending domain itself (see `plugins/paubox/skills/paubox/references/setup.md`) and test from the sandbox sender `onboarding@paubox.dev` before the domain is verified. The agent setup guide at https://www.paubox.com/setup.md covers the same flow
 
 ## HIPAA note

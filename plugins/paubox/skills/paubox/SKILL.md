@@ -1,10 +1,10 @@
 ---
 name: paubox
-description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple \"send an email with Paubox\": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, unsigned outbound webhooks, and webhook events that are not retried."
+description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 certified email API for healthcare. Covers setup (sending domains, the sandbox sender), sending encrypted transactional email (single, bulk, templated) with idempotent retries, checking delivery status, webhooks, receiving inbound email, Paubox Forms, the Paubox MCP server, the Paubox CLI, SMTP, and the SDKs (Node, Python, Ruby/Rails, PHP, Java, C#, Go, Perl, Rust). Always use this skill when the user mentions Paubox, even for a simple \"send an email with Paubox\": it covers gotchas that cause production failures, such as retries that send twice without an idempotency key, unverified from domains, webhooks handled without checking the signature or deduplicating, and webhook endpoints created with the retired API."
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.5"
+  version: "0.4.6"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -12,7 +12,7 @@ metadata:
 
 # Paubox
 
-Paubox sends HIPAA compliant, HITRUST r2 certified, encrypted email for healthcare organizations. Every plan, including the free tier (300 emails a month), comes with a BAA.
+Paubox sends HIPAA compliant, HITRUST r2 certified, encrypted email for healthcare organizations. Every plan, including the free tier (1,000 emails a month, up to 100 a day), comes with a BAA.
 
 Paubox encrypts the whole message, subject line and attachments included, so PHI can go anywhere in the email. For what still matters (sending to the right recipient, BAAs, TLS opt-out, marketing authorization), also load the `hipaa-email` skill.
 
@@ -71,12 +71,12 @@ The SDKs send the same request; their docs are linked in `references/sending.md`
 3. **Always send `content`.** A request with no `data.message.content` returns `500`, not `400`. Include `text/plain`, `text/html`, or both.
 4. **Accepted is not delivered.** Delivery status comes later from `GET /message_receipt?sourceTrackingId=...`, webhooks, `check_email_status` (MCP), or the CLI's status command.
 5. **Recipients without TLS still get the email.** Paubox delivers those messages through the Paubox Secure Message Center. The API reports this with the status strings `TLS not offered`, `sending via Secure Portal` and `delivered via secure portal`, which are literal API values: match on them exactly, but call it the Secure Message Center when talking to people. These statuses are normal, not failures.
-6. **Outbound webhooks are not retried and not signed.** If your endpoint is down when an outbound event (delivered, bounced, opened) fires, the event is lost. Reconcile important messages with `message_receipt`, and protect the endpoint at the network level. Inbound-mail webhooks *are* signed and retried; see `references/status-and-webhooks.md`.
-7. **Webhooks are organization-wide.** Events from every domain in the organization go to every endpoint. Route by the `from` field (outbound) or `payload.data.domain` (inbound).
+6. **Webhooks are signed and retried, but only for 4 attempts.** Verify `X-Paubox-Signature` against the raw body, respond `2xx` once you've accepted the event, and deduplicate on the delivery `id`. After the last attempt the event is lost, so reconcile important messages with `message_receipt`. Create endpoints with the webhooks API (`/v1/webhooks/endpoints`), the dashboard or the MCP tool: the older `/v1/email/webhook_endpoints` API no longer delivers events. See `references/status-and-webhooks.md`.
+7. **An endpoint gets every domain's events unless you limit it.** Set `sender_domains` (delivery events) or `receiving_domains` (inbound mail) on the endpoint to keep one environment's mail out of another's receiver. Without a limit, route by the `from` field (outbound) or `payload.data.domain` (inbound).
 8. **Limits:** at most 100 recipients per message and 50 MB per request (Base64 adds about a third to attachment size). For volume, use `/bulk_messages` with 50 messages or fewer per request instead of looping over `/messages`. Bulk has no idempotency key and isn't atomic: messages that passed validation may already be sent even when the response has errors, so never retry a whole batch.
 9. **Don't set `allowNonTLS` on messages with PHI.** It turns off encryption and the Secure Message Center fallback for that message.
 10. **Template variables aren't rendered in the subject.** With `/templated_messages`, put the final subject in `headers.subject`.
-11. **Going over 300 emails a month on the free tier** moves the account to a paid tier automatically. Tell the person before running a large test or backfill.
+11. **The free tier stops sending at 100 emails a day and 1,000 a month.** Past the daily limit sends return `429`; past the monthly limit they return `402`. Retrying won't work until the limit resets (the day at midnight UTC, the month on the first) or the person upgrades. The account is never upgraded or billed automatically. Tell the person before running a large test or backfill.
 12. **A verified domain can stop working.** If a required DNS record disappears, the domain goes to `failed` with `records_missing`, and sending from it stops 72 hours later unless the record comes back. When sends from a domain that used to work start failing, check the domain.
 
 ## Retries (summary)

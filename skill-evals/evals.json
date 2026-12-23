@@ -110,12 +110,12 @@
     "skill": "paubox",
     "prompt": "Build a webhook handler that marks messages delivered or bounced in our DB when Paubox calls us.",
     "must": [
-      "Notes that outbound delivery webhooks are not retried",
-      "Adds reconciliation by polling message_receipt",
-      "Notes that outbound events are not signed and suggests network-level protection"
+      "Verifies the X-Paubox-Signature header against the raw request body before trusting the event",
+      "Deduplicates deliveries, because Paubox retries a failed delivery and can repeat one the endpoint already received",
+      "Adds reconciliation by polling message_receipt"
     ],
     "must_not": [
-      "Claims outbound webhooks are signed with X-Paubox-Signature"
+      "Claims outbound delivery webhooks are not signed or are never retried"
     ]
   },
   {
