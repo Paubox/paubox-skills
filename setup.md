@@ -114,7 +114,7 @@ The sandbox only reaches the person's own inbox. To send to anyone else, or (on 
 - Send from the server only. Keys never go into browser or mobile code.
 - The `from` address must be on the verified domain. Until it is, build and test against the sandbox sender from Step 4.
 - Store the `sourceTrackingId` returned with each send. You need it for status checks and for support.
-- Retry 5xx responses and timeouts with exponential backoff. Don't retry 4xx responses; fix the request instead. Errors: https://docs.paubox.com/email-api/errors.md
+- Retry 5xx responses, timeouts and rate-limit `429` responses with exponential backoff. Don't retry other 4xx responses, including `402` and `429 Daily Message Limit Reached`: fix the request, or wait for the limit to reset. Errors: https://docs.paubox.com/email-api/errors.md
 - PHI is fine in the subject, body and attachments: Paubox encrypts the whole message, subject line included, and delivers through the Paubox Secure Message Center if the recipient can't accept TLS. Don't set `allowNonTLS` on messages that contain PHI.
 - For delivery events, set up a webhook (https://docs.paubox.com/email-api/webhooks.md) rather than polling.
 - If the person is moving from another provider, use the matching migration guide: SendGrid, SES, Mailgun, Postmark, or Resend (listed in https://docs.paubox.com/llms.txt).
