@@ -4,7 +4,7 @@ description: "Use when working with Paubox, the HIPAA compliant and HITRUST r2 c
 license: Apache-2.0
 metadata:
   author: paubox
-  version: "0.4.6"
+  version: "0.4.7"
   homepage: https://www.paubox.com
   source: https://github.com/Paubox/paubox-skills
   documentation: https://docs.paubox.com/llms.txt
@@ -70,7 +70,7 @@ The SDKs send the same request; their docs are linked in `references/sending.md`
 2. **The `from` address must be on a verified domain.** An unverified domain, or any `@gmail.com`-style address, returns `400 Invalid from domain`. Domains need DKIM and SPF records to verify. Each dashboard-created key is usually tied to **one** sending domain. The one exception is the sandbox sender `onboarding@paubox.dev`, which works before any domain is verified but only delivers to the address on the Paubox account, up to 100 a day.
 3. **Always send `content`.** A request with no `data.message.content` returns `500`, not `400`. Include `text/plain`, `text/html`, or both.
 4. **Accepted is not delivered.** Delivery status comes later from `GET /message_receipt?sourceTrackingId=...`, webhooks, `check_email_status` (MCP), or the CLI's status command.
-5. **Recipients without TLS still get the email.** Paubox delivers those messages through the Paubox Secure Message Center. The API reports this with the status strings `TLS not offered`, `sending via Secure Portal` and `delivered via secure portal`, which are literal API values: match on them exactly, but call it the Secure Message Center when talking to people. These statuses are normal, not failures.
+5. **Recipients without TLS still get the email.** Paubox delivers those messages through the Paubox Secure Message Center. The API reports this with the status strings `TLS not offered, sending via Secure Portal` and `delivered via secure portal`, which are literal API values: match on them exactly, but call it the Secure Message Center when talking to people. These statuses are normal, not failures.
 6. **Webhooks are signed and retried, but only for 4 attempts.** Verify `X-Paubox-Signature` against the raw body, respond `2xx` once you've accepted the event, and deduplicate on the delivery `id`. After the last attempt the event is lost, so reconcile important messages with `message_receipt`. Create endpoints with the webhooks API (`/v1/webhooks/endpoints`), the dashboard or the MCP tool: the older `/v1/email/webhook_endpoints` API no longer delivers events. See `references/status-and-webhooks.md`.
 7. **An endpoint gets every domain's events unless you limit it.** Set `sender_domains` (delivery events) or `receiving_domains` (inbound mail) on the endpoint to keep one environment's mail out of another's receiver. Without a limit, route by the `from` field (outbound) or `payload.data.domain` (inbound).
 8. **Limits:** at most 100 recipients per message and 50 MB per request (Base64 adds about a third to attachment size). For volume, use `/bulk_messages` with 50 messages or fewer per request instead of looping over `/messages`. Bulk has no idempotency key and isn't atomic: messages that passed validation may already be sent even when the response has errors, so never retry a whole batch.
