@@ -12,9 +12,9 @@ Each recipient appears in `data.message.message_deliveries[]` with `status.deliv
 | :-- | :-- | :-- |
 | `processing` | Not finished yet | Check again later |
 | `delivered` | Delivered over TLS | Done |
-| `TLS not offered` / `sending via Secure Portal` / `delivered via secure portal` | The recipient's server lacks TLS, so Paubox delivered through the Paubox Secure Message Center | Normal; not a failure |
-| `soft bounced` / `soft bounced - mailbox full` | Temporary failure | Paubox handles retries; tell the person if it persists |
-| `hard bounced` | Permanent failure | Stop sending to this address and flag it |
+| `TLS not offered, sending via Secure Portal` / `delivered via secure portal` | The recipient's server lacks TLS, so Paubox delivered through the Paubox Secure Message Center | Normal; not a failure |
+| `soft bounced` | Temporary failure | Paubox handles retries; tell the person if it persists |
+| `hard bounced` | Permanent failure, including a full mailbox (DSN 5.2.2) | Stop sending to this address and flag it |
 | `Internal error. Please check back later.` | Transient error on Paubox's side | Check again later |
 
 Open, click and unsubscribe data appear only if the matching tracking setting is enabled on the account.
