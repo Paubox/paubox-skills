@@ -119,7 +119,7 @@ Forms includes e-signatures with time stamps, file uploads (up to 150 MB per web
 ## Credits & Discounts
 
 - **$250 referral credit**: For every customer you refer to Paubox.
-- **$100 off your renewal**: For adding a Paubox Badge to your website.
+- **$100 off your next invoice**: A one-time credit for adding a Paubox Badge to your website, applied to your next bill whether that is your first bill or a renewal.
 
 ## Enterprise
 
