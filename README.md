@@ -45,6 +45,7 @@ These files are the source of the agent-facing files on paubox.com. Edit them he
 | File | Served at | HubSpot file |
 | :-- | :-- | :-- |
 | [`setup.md`](./setup.md) | https://www.paubox.com/setup.md | `agent-files/setup.txt` |
+| [`auth.md`](./auth.md) | https://www.paubox.com/auth.md (not live yet) | `agent-files/auth.txt` (to be created) |
 | [`pricing.md`](./pricing.md) | https://www.paubox.com/pricing.md | `agent-files/pricing.txt` |
 | [`llms.txt`](./llms.txt) | https://www.paubox.com/llms.txt | `agent-files/llms.txt` |
 
