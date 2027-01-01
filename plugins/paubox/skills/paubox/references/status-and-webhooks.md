@@ -34,7 +34,7 @@ Open, click and unsubscribe data appear only if the matching tracking setting is
 | `contact.added_to_segment` / `contact.removed_from_segment` | A contact joins or leaves a static segment |
 | `contact_import.completed` / `contact_import.failed` | A contact import ends |
 | `broadcast.sent` / `broadcast.canceled` / `broadcast.failed` | A broadcast reaches that status |
-| `forms.submission.created` | A Paubox Forms submission is received (needs the `forms` scope) |
+| `forms.submission.created` | A Paubox Forms submission is received (needs the `forms` scope). Not sent for a form in a form group |
 
 - Create endpoints in the dashboard, with `POST https://api.paubox.com/v1/webhooks/endpoints`, or with the MCP `create_webhook_endpoint` tool. The response includes the endpoint's signing secret (`whsec_...`) once: store it then.
 - The older Webhook Endpoints API at `/v1/email/webhook_endpoints` no longer delivers events. An endpoint created through it never fires.
